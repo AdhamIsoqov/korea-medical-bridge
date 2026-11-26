@@ -1,0 +1,362 @@
+{
+  "common": {
+    "siteName": "K-Travel Agency | Korea Medical Bridge (KMB)",
+    "brandShort": "KMB",
+    "slogan": "Your Health, Our Bridge",
+    "freeConsultation": "Free Consultation",
+    "learnMore": "Learn More",
+    "readMore": "Read More",
+    "backToHome": "Back to Home",
+    "retry": "Try Again",
+    "close": "Close",
+    "loading": "Loading...",
+    "submit": "Submit",
+    "back": "Back",
+    "continue": "Continue",
+    "viewAll": "View All",
+    "search": "Search",
+    "noResults": "No results found",
+    "minutesRead": "{count} min read",
+    "popular": "Popular",
+    "all": "All",
+    "countries": {
+      "uz": "Uzbekistan",
+      "ru": "Russia",
+      "kz": "Kazakhstan",
+      "kg": "Kyrgyzstan",
+      "tj": "Tajikistan",
+      "kr": "South Korea",
+      "other": "Other Country"
+    },
+    "messengers": {
+      "telegram": "Telegram",
+      "whatsapp": "WhatsApp",
+      "kakaotalk": "KakaoTalk",
+      "call": "Phone Call"
+    },
+    "directions": {
+      "check-up": "Comprehensive Check-up",
+      "oncology": "Oncology",
+      "orthopedics": "Orthopedics",
+      "plastic-surgery": "Plastic Surgery",
+      "general-treatment": "General Treatment",
+      "travel-escort": "Medical Travel & Escort",
+      "other": "Not Sure / Other",
+      "b2b": "Partnership (B2B)"
+    }
+  },
+  "nav": {
+    "home": "Home",
+    "directions": "Medical Directions",
+    "tariffs": "Packages",
+    "library": "Medical Library",
+    "reviews": "Reviews",
+    "about": "About Us",
+    "partners": "Partners",
+    "contact": "Contact",
+    "privacy": "Privacy Policy",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "languageLabel": "Language",
+    "localeLabels": {
+      "uz": "O‘Z",
+      "ru": "РУ",
+      "en": "EN",
+      "ko": "한국어"
+    }
+  },
+  "footer": {
+    "companyDesc": "An officially registered medical tourism facilitator coordinating diagnostics and care at leading South Korean hospitals.",
+    "ministryNotice": "Officially registered with the Ministry of Health and Welfare of the Republic of Korea (보건복지부)",
+    "quickLinks": "Quick Links",
+    "contactsTitle": "Korea Office Contacts",
+    "officePhone": "Office Phone",
+    "mobilePhone": "Mobile / Telegram",
+    "addressLabel": "Address",
+    "copyright": "© 2026 K-Travel Agency | Korea Medical Bridge (KMB). All rights reserved.",
+    "privacyPolicy": "Privacy Policy",
+    "partnersLink": "Partners (B2B)"
+  },
+  "disclaimer": {
+    "title": "Medical Disclaimer",
+    "text": "Information on this website is provided for informational purposes only and does not replace professional medical diagnosis or treatment. Always consult a qualified physician before making any medical decision."
+  },
+  "floatingWidget": {
+    "openLabel": "Open quick contact menu",
+    "closeLabel": "Close quick contact menu",
+    "telegram": "Chat on Telegram",
+    "whatsapp": "Chat on WhatsApp",
+    "kakaotalk": "Chat on KakaoTalk"
+  },
+  "leadModal": {
+    "title": "Request a Free Consultation",
+    "subtitle": "Leave your contact details — our coordinator in South Korea will reach out shortly.",
+    "closeAria": "Close modal",
+    "preselectedTariff": "Selected Package",
+    "preselectedDirection": "Selected Direction"
+  },
+  "forms": {
+    "stepOf": "Step {step} of {total}",
+    "step1Title": "Contact Details",
+    "step2Title": "Direction & Details",
+    "name": "Your Name",
+    "namePlaceholder": "Enter your full name",
+    "country": "Country",
+    "countryPlaceholder": "Select your country",
+    "phone": "Phone Number",
+    "phonePlaceholder": "+82 10 1234 5678",
+    "phoneHint": "Use international format (+998, +7, +82)",
+    "messenger": "Preferred Messenger",
+    "messengerPlaceholder": "Select messenger",
+    "direction": "Medical Direction",
+    "directionPlaceholder": "Select direction",
+    "message": "Message / Condition",
+    "messagePlaceholder": "Briefly describe your symptoms, question, or travel plans",
+    "privacyLabel": "I agree to the processing of my personal data",
+    "privacyLinkText": "Privacy Policy",
+    "confidentialNote": "Your medical details are kept strictly confidential.",
+    "submit": "Submit Inquiry",
+    "submitting": "Submitting...",
+    "submitB2B": "Submit Partnership Inquiry",
+    "successTitle": "Your inquiry has been received!",
+    "successSubtitle": "Our coordinator will contact you shortly via your preferred messenger.",
+    "writeTelegram": "Message on Telegram →",
+    "resetNotice": "This form will reset automatically in a few seconds.",
+    "companyName": "Company / Clinic Name",
+    "contactPerson": "Contact Person",
+    "email": "Email Address",
+    "activityType": "Activity Type",
+    "activityOptions": {
+      "clinic": "Clinic / Hospital",
+      "travelAgency": "Travel Agency",
+      "medicalFacilitator": "Medical Facilitator",
+      "other": "Other"
+    },
+    "errors": {
+      "nameRequired": "Please enter your name",
+      "nameMin": "Name must be at least 2 characters",
+      "countryRequired": "Please select your country",
+      "phoneRequired": "Please enter your phone number",
+      "phoneInvalid": "Phone number must be in international format (+ and 10–15 digits)",
+      "emailRequired": "Please enter an email address",
+      "emailInvalid": "Please enter a valid email address",
+      "companyRequired": "Please enter your company name",
+      "activityRequired": "Please select an activity type",
+      "privacyRequired": "Please accept the privacy policy to continue",
+      "messageMax": "Message must not exceed 1000 characters",
+      "turnstileFailed": "Security verification failed",
+      "rateLimited": "Too many requests. Please try again in a few minutes.",
+      "serverError": "Failed to submit inquiry. Please reach out via Telegram."
+    }
+  },
+  "home": {
+    "heroBadge": "Officially Registered by the Korean Ministry of Health and Welfare (보건복지부)",
+    "heroTitle": "Quality Healthcare and Trusted Coordination in South Korea",
+    "heroSubtitle": "K-Travel Agency | Korea Medical Bridge (KMB) transparently coordinates health check-ups, hospital appointments, and interpretation services across Korea.",
+    "heroCtaPrimary": "Get Free Consultation",
+    "heroCtaSecondary": "Explore Directions",
+    "advantagesTitle": "Why Choose KMB?",
+    "advantages": {
+      "1": { "title": "Official Registration", "desc": "Licensed foreign patient facilitator under the Korean Ministry of Health and Welfare." },
+      "2": { "title": "Direct Hospital Access", "desc": "Appointments scheduled directly at official hospital rates in Seoul and Gyeonggi-do." },
+      "3": { "title": "Medical Interpreters", "desc": "Dedicated on-site interpretation in Uzbek, Russian, English, and Korean." },
+      "4": { "title": "Fast Pre-Evaluation", "desc": "Preliminary review of translated records before you travel." },
+      "5": { "title": "Full Travel Logistics", "desc": "Medical invitation support, Incheon Airport transfers, and hotel booking." },
+      "6": { "title": "Strict Privacy", "desc": "Patient information protected in line with Korea PIPA standards." }
+    },
+    "finderTitle": "Find the Right Medical Direction",
+    "finderSubtitle": "Answer three quick questions to navigate to the best-fit program.",
+    "finderQ1": "What is your primary goal?",
+    "finderQ2": "Which specialty interests you?",
+    "finderQ3": "Do you need travel escort support?",
+    "finderOpenDirection": "Open Direction Page",
+    "finderOpenModal": "Request Custom Plan",
+    "directionsTitle": "Medical Directions",
+    "processTitle": "How It Works — 5 Steps",
+    "steps": {
+      "1": { "title": "Inquiry", "desc": "Submit a brief request via our form or messenger." },
+      "2": { "title": "Record Review", "desc": "We translate your reports for preliminary hospital review." },
+      "3": { "title": "Plan & Invitation", "desc": "Confirm appointment schedule, estimate, and visa invitation." },
+      "4": { "title": "Arrival & Care", "desc": "Airport pickup, transfers, and full interpreter escort." },
+      "5": { "title": "Post-Visit Support", "desc": "Continued online communication with your care team after returning home." }
+    },
+    "tariffsTitle": "Service Packages",
+    "tariffsPriceNote": "Costs are calculated individually based on your clinical needs and hospital schedule.",
+    "tariffsCalcBtn": "Calculate Cost",
+    "tariffsViewAll": "View All Packages",
+    "clinicsTitle": "Partner Hospitals",
+    "reviewsTitle": "Patient Stories",
+    "reviewsViewAll": "View All Reviews",
+    "libraryTitle": "Medical Library",
+    "libraryViewAll": "Visit Library",
+    "quickFormTitle": "Book Your Free Consultation",
+    "quickFormSubtitle": "Our Korea-based coordinator responds within 24 hours."
+  },
+  "directions": {
+    "title": "Medical Directions",
+    "subtitle": "Core medical specialties and coordination programs available across South Korean partner hospitals.",
+    "detailsBtn": "View Details",
+    "quickFormTitle": "Need help choosing a direction?",
+    "breadcrumbHome": "Home",
+    "breadcrumbList": "Medical Directions",
+    "partnerClinicsTitle": "Partner Hospitals for This Specialty",
+    "requiredDocsTitle": "Required Documents Checklist",
+    "docsPrivacyNote": "Do not upload medical files to the website — after connecting with your coordinator, records are shared via a secure channel.",
+    "faqTitle": "Frequently Asked Questions",
+    "directionFormTitle": "Inquire About This Direction",
+    "otherDirectionsTitle": "Other Medical Directions"
+  },
+  "tariffs": {
+    "title": "Packages & Coordination Tiers",
+    "subtitle": "Choose the coordination level that fits your trip. Clinical fees are paid directly according to official hospital pricing.",
+    "popularBadge": "Most Popular",
+    "defaultPriceNote": "Calculated individually",
+    "includedTitle": "Included",
+    "excludedTitle": "Not Included",
+    "durationLabel": "Typical Duration",
+    "calculateBtn": "Calculate Cost",
+    "bottomNote": "Request a free consultation based on your medical records for an accurate estimate.",
+    "whichPackageTitle": "Not sure which package fits best?",
+    "whichPackageText": "Send us a brief request and our coordinator will recommend the right option.",
+    "freeConsultBtn": "Free Consultation"
+  },
+  "library": {
+    "title": "Medical Library",
+    "subtitle": "Guides, specialist insights, pre-travel checklists, and video overviews about care in South Korea.",
+    "categories": {
+      "all": "All",
+      "article": "Articles",
+      "advice": "Doctor Advice",
+      "video": "Videos",
+      "travel-guide": "Travel Guide"
+    },
+    "searchPlaceholder": "Search articles and topics...",
+    "emptyState": "No articles matched your search criteria.",
+    "readBtn": "Read Article",
+    "relatedTitle": "Related Articles",
+    "ctaTitle": "Have Questions?",
+    "ctaText": "Get free guidance on Korean hospitals and screening preparation.",
+    "ctaBtn": "Get Consultation",
+    "watchOnYoutube": "Watch on YouTube",
+    "authorLabel": "Author"
+  },
+  "reviews": {
+    "title": "Patient Reviews",
+    "subtitle": "Experiences shared by international patients who visited South Korea with KMB support.",
+    "stats": {
+      "avgRating": "Average Rating",
+      "totalReviews": "Total Reviews",
+      "countries": "Countries",
+      "directions": "Specialties"
+    },
+    "filters": {
+      "allDirections": "All Directions",
+      "allCountries": "All Countries",
+      "sortNewest": "Newest First",
+      "sortHighest": "Highest Rated",
+      "sortLowest": "Lowest Rated"
+    },
+    "anonymousPatient": "Anonymous Patient",
+    "readFull": "Read full review",
+    "showLess": "Show less",
+    "videoReview": "Video Review",
+    "privacyNote": "Patient names may be abbreviated or published anonymously with consent to protect privacy.",
+    "ctaTitle": "Planning Diagnostics or Care in Korea?",
+    "ctaBtn": "Free Consultation"
+  },
+  "about": {
+    "title": "About K-Travel Agency | Korea Medical Bridge (KMB)",
+    "subtitle": "Your officially registered medical tourism partner in South Korea.",
+    "missionTitle": "Our Mission",
+    "licenseTitle": "Official License & Accreditation",
+    "agencyNotice": "KMB is not a medical clinic; we operate as an officially registered medical tourism agency connecting patients with Korean hospitals.",
+    "regNumber": "Registration Number",
+    "certExpiry": "Valid Until",
+    "businessNumber": "Business Registration",
+    "statsTitle": "Key Figures",
+    "teamTitle": "Our Team",
+    "ctaTitle": "Get in Touch",
+    "ctaBtn": "Free Consultation"
+  },
+  "partners": {
+    "title": "Partnership Program (B2B)",
+    "subtitle": "Collaboration opportunities for international clinics, travel agencies, and medical facilitators.",
+    "benefitsTitle": "Partnership Benefits",
+    "benefits": {
+      "1": { "title": "Official Agreement", "desc": "Transparent contracting with a registered Korean legal entity." },
+      "2": { "title": "B2B Commission", "desc": "Clear, structured referral terms for partner organizations." },
+      "3": { "title": "Direct Hospital Network", "desc": "Priority coordination with top Korean university hospitals." },
+      "4": { "title": "Transparent Reporting", "desc": "Dedicated updates for every referred patient journey." }
+    },
+    "hospitalsTitle": "Partner Hospitals in Korea",
+    "visitSite": "Official Website",
+    "formTitle": "Apply for Partnership",
+    "formSubtitle": "Our B2B team will contact you within 1 business day."
+  },
+  "contact": {
+    "title": "Contact Us",
+    "subtitle": "Leave your inquiry and our specialist will respond within 24 hours.",
+    "noUzOfficeTitle": "Important Notice",
+    "noUzOfficeText": "Note: We currently operate exclusively from our Korea office and have no branch office in Uzbekistan. All consultations are conducted online (Telegram, WhatsApp, KakaoTalk) or by phone.",
+    "koreaOfficeTitle": "Korea Office",
+    "addressLabel": "Address",
+    "addressKoLabel": "Korean Address",
+    "officePhone": "Office Phone",
+    "mobilePhone": "Mobile / Telegram",
+    "workHoursLabel": "Working Hours",
+    "kstHours": "Korea Time (KST, UTC+9): Mon–Fri, 09:00–18:00",
+    "uztHours": "Uzbekistan Time (UZT, UTC+5): Mon–Fri, 04:00–13:00",
+    "support247": "Messages on Telegram and WhatsApp are accepted 24/7.",
+    "quickContactTitle": "Instant Messaging",
+    "telegramBtn": "Message on Telegram",
+    "whatsappBtn": "Message on WhatsApp",
+    "kakaoBtn": "Message on KakaoTalk",
+    "mapTitle": "Office Location",
+    "openGoogleMaps": "Open in Google Maps →",
+    "openKakaoMaps": "Open in Kakao Map →"
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "subtitle": "Personal Data Protection Policy of K-Travel Agency | Korea Medical Bridge (KMB) aligned with Korea PIPA and GDPR principles.",
+    "sections": {
+      "s1": {
+        "title": "1. Data We Collect",
+        "content": "We collect only information voluntarily submitted through inquiry forms: name, phone number, country, preferred messenger, brief inquiry notes, and for B2B inquiries, company name and email."
+      },
+      "s2": {
+        "title": "2. Purpose of Processing",
+        "content": "Collected data is used solely to contact you, provide preliminary guidance, and coordinate hospital appointments in South Korea."
+      },
+      "s3": {
+        "title": "3. Third-Party Sharing",
+        "content": "Personal data is never sold or disclosed to unauthorized parties. Information is shared with partner Korean hospitals only with your explicit consent."
+      },
+      "s4": {
+        "title": "4. Cookie Policy",
+        "content": "This site uses essential cookies to remember your selected language (NEXT_LOCALE) and secure administrator authentication sessions."
+      },
+      "s5": {
+        "title": "5. Your Rights",
+        "content": "You may request access to, correction of, or deletion of your personal data at any time."
+      },
+      "s6": {
+        "title": "6. Contact Details",
+        "content": "For privacy requests, contact our Korea office at +82-31-884-5101 / +82-10-6780-5101 or via our official Telegram."
+      },
+      "s7": {
+        "title": "7. PIPA & GDPR Compliance",
+        "content": "Data processing adheres to the Personal Information Protection Act (PIPA) of the Republic of Korea and international GDPR principles."
+      }
+    }
+  },
+  "errors": {
+    "notFoundCode": "404",
+    "notFoundTitle": "Page Not Found",
+    "notFoundDesc": "The page you are looking for may have been moved or does not exist.",
+    "backHome": "Return to Home",
+    "serverErrorCode": "500",
+    "serverErrorTitle": "Something Went Wrong",
+    "serverErrorDesc": "Please refresh the page or try again shortly.",
+    "tryAgain": "Try Again"
+  }
+}

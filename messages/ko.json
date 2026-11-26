@@ -1,0 +1,362 @@
+{
+  "common": {
+    "siteName": "K-Travel Agency | Korea Medical Bridge (KMB)",
+    "brandShort": "KMB",
+    "slogan": "건강을 위한 든든한 다리",
+    "freeConsultation": "무료 상담",
+    "learnMore": "자세히 보기",
+    "readMore": "더 보기",
+    "backToHome": "홈으로 돌아가기",
+    "retry": "다시 시도",
+    "close": "닫기",
+    "loading": "불러오는 중...",
+    "submit": "제출하기",
+    "back": "이전",
+    "continue": "다음 단계",
+    "viewAll": "전체 보기",
+    "search": "검색",
+    "noResults": "검색 결과가 없습니다",
+    "minutesRead": "약 {count}분 소요",
+    "popular": "인기",
+    "all": "전체",
+    "countries": {
+      "uz": "우즈베키스탄",
+      "ru": "러시아",
+      "kz": "카자흐스탄",
+      "kg": "키르기스스탄",
+      "tj": "타지키스탄",
+      "kr": "대한민국",
+      "other": "기타 국가"
+    },
+    "messengers": {
+      "telegram": "텔레그램 (Telegram)",
+      "whatsapp": "왓츠앱 (WhatsApp)",
+      "kakaotalk": "카카오톡 (KakaoTalk)",
+      "call": "전화 상담"
+    },
+    "directions": {
+      "check-up": "종합 건강검진 (Check-up)",
+      "oncology": "종양내과 / 암 치료",
+      "orthopedics": "정형외과 / 척추·관절",
+      "plastic-surgery": "성형외과 / 재건 성형",
+      "general-treatment": "일반 진료 / 협진",
+      "travel-escort": "의료 관광 및 동행",
+      "other": "잘 모름 / 기타",
+      "b2b": "파트너십 (B2B)"
+    }
+  },
+  "nav": {
+    "home": "홈",
+    "directions": "진료 분야",
+    "tariffs": "서비스 패키지",
+    "library": "의학 정보실",
+    "reviews": "환자 후기",
+    "about": "회사 소개",
+    "partners": "파트너스",
+    "contact": "문의하기",
+    "privacy": "개인정보처리방침",
+    "openMenu": "메뉴 열기",
+    "closeMenu": "메뉴 닫기",
+    "languageLabel": "언어",
+    "localeLabels": {
+      "uz": "O‘Z",
+      "ru": "РУ",
+      "en": "EN",
+      "ko": "한국어"
+    }
+  },
+  "footer": {
+    "companyDesc": "대한민국 주요 병원의 건강검진, 진료 예약 및 다국어 의료 통역을 지원하는 정식 등록 외국인환자 유치 기관입니다.",
+    "ministryNotice": "대한민국 보건복지부 외국인환자 유치업자 정식 등록 기관",
+    "quickLinks": "바로가기",
+    "contactsTitle": "한국 본사 연락처",
+    "officePhone": "사무실 전화",
+    "mobilePhone": "휴대전화 / 텔레그램",
+    "addressLabel": "주소",
+    "copyright": "© 2026 K-Travel Agency | Korea Medical Bridge (KMB). All rights reserved.",
+    "privacyPolicy": "개인정보처리방침",
+    "partnersLink": "파트너스 (B2B)"
+  },
+  "disclaimer": {
+    "title": "의료 면책 안내",
+    "text": "본 웹사이트의 정보는 일반적인 안내 목적이며 의학적 진단이나 치료를 대체하지 않습니다. 모든 의학적 결정 전 반드시 전문의와 상담하시기 바랍니다."
+  },
+  "floatingWidget": {
+    "openLabel": "빠른 상담 메뉴 열기",
+    "closeLabel": "빠른 상담 메뉴 닫기",
+    "telegram": "텔레그램으로 문의하기",
+    "whatsapp": "왓츠앱으로 문의하기",
+    "kakaotalk": "카카오톡으로 문의하기"
+  },
+  "leadModal": {
+    "title": "무료 상담 신청",
+    "subtitle": "연락처를 남겨주시면 한국 코디네이터가 신속히 연락드리겠습니다.",
+    "closeAria": "모달 닫기",
+    "preselectedTariff": "선택한 패키지",
+    "preselectedDirection": "선택한 진료 분야"
+  },
+  "forms": {
+    "stepOf": "{total}단계 중 {step}단계",
+    "step1Title": "연락처 정보",
+    "step2Title": "진료 분야 및 상세 내용",
+    "name": "성함",
+    "namePlaceholder": "성함을 입력해 주세요",
+    "country": "거주 국가",
+    "countryPlaceholder": "국가를 선택해 주세요",
+    "phone": "전화번호",
+    "phonePlaceholder": "+82 10 1234 5678",
+    "phoneHint": "국가번호 포함 국제 형식으로 입력 (+998, +7, +82)",
+    "messenger": "선호 메신저",
+    "messengerPlaceholder": "메신저 선택",
+    "direction": "희망 진료 분야",
+    "directionPlaceholder": "진료 분야 선택",
+    "message": "문의 내용 / 증상",
+    "messagePlaceholder": "증상, 궁금한 점 또는 방문 일정을 간단히 작성해 주세요",
+    "privacyLabel": "개인정보 수집 및 이용에 동의합니다",
+    "privacyLinkText": "개인정보처리방침",
+    "confidentialNote": "작성하신 정보는 철저히 비밀이 보장됩니다.",
+    "submit": "상담 신청하기",
+    "submitting": "전송 중...",
+    "submitB2B": "파트너십 문의 제출",
+    "successTitle": "상담 신청이 접수되었습니다!",
+    "successSubtitle": "담당 코디네이터가 선택하신 메신저로 곧 연락드리겠습니다.",
+    "writeTelegram": "텔레그램으로 바로 대화하기 →",
+    "resetNotice": "잠시 후 양식이 자동으로 초기화됩니다.",
+    "companyName": "기관 / 회사명",
+    "contactPerson": "담당자 성함",
+    "email": "이메일 주소",
+    "activityType": "업종",
+    "activityOptions": {
+      "clinic": "병원 / 클리닉",
+      "travelAgency": "여행사",
+      "medicalFacilitator": "의료 에이전시",
+      "other": "기타"
+    },
+    "errors": {
+      "nameRequired": "성함을 입력해 주세요",
+      "nameMin": "성함은 최소 2자 이상이어야 합니다",
+      "countryRequired": "국가를 선택해 주세요",
+      "phoneRequired": "전화번호를 입력해 주세요",
+      "phoneInvalid": "국제 전화번호 형식(+ 및 10~15자리 숫자)으로 입력해 주세요",
+      "emailRequired": "이메일을 입력해 주세요",
+      "emailInvalid": "올바른 이메일 주소를 입력해 주세요",
+      "companyRequired": "회사명을 입력해 주세요",
+      "activityRequired": "업종을 선택해 주세요",
+      "privacyRequired": "진행하려면 개인정보처리방침에 동의해 주세요",
+      "messageMax": "문의 내용은 1000자를 초과할 수 없습니다",
+      "turnstileFailed": "보안 확인에 실패했습니다",
+      "rateLimited": "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.",
+      "serverError": "전송 중 오류가 발생했습니다. 텔레그램으로 문의해 주세요."
+    }
+  },
+  "home": {
+    "heroBadge": "대한민국 보건복지부 정식 등록 외국인환자 유치 기관",
+    "heroTitle": "대한민국에서의 체계적인 의료 서비스와 신뢰할 수 있는 동행",
+    "heroSubtitle": "K-Travel Agency | Korea Medical Bridge (KMB)는 한국 주요 병원의 검진, 진료 예약 및 전문 의료 통역을 투명하게 지원합니다.",
+    "heroCtaPrimary": "무료 상담 신청",
+    "heroCtaSecondary": "진료 분야 보기",
+    "advantagesTitle": "왜 KMB인가요?",
+    "advantages": {
+      "1": { "title": "공식 등록 기관", "desc": "대한민국 보건복지부에 정식 등록된 합법적 유치 사업자입니다." },
+      "2": { "title": "병원 직접 연계", "desc": "서울 및 경기 주요 병원의 공식 수가 기준으로 투명하게 안내합니다." },
+      "3": { "title": "전문 의료 통역", "desc": "우즈베크어, 러시아어, 영어, 한국어 전담 통역이 동행합니다." },
+      "4": { "title": "신속한 사전 검토", "desc": "방한 전 의무기록 번역 및 전문의 사전 의견 확인을 지원합니다." },
+      "5": { "title": "원스톱 체류 지원", "desc": "의료 비자 초청 서류, 인천공항 픽업, 숙소 예약을 돕습니다." },
+      "6": { "title": "철저한 개인정보 보호", "desc": "한국 개인정보보호법(PIPA) 기준에 따라 환자 정보를 안전하게 관리합니다." }
+    },
+    "finderTitle": "맞춤 진료 분야 찾기",
+    "finderSubtitle": "간단한 선택으로 적합한 진료 분야와 상담을 바로 연결해 드립니다.",
+    "finderQ1": "방문 목적이 무엇인가요?",
+    "finderQ2": "어떤 진료 분야에 관심이 있으신가요?",
+    "finderQ3": "체류 및 통역 동행이 필요하신가요?",
+    "finderOpenDirection": "해당 분야 상세 보기",
+    "finderOpenModal": "맞춤 일정 상담 요청",
+    "directionsTitle": "주요 진료 분야",
+    "processTitle": "진행 절차 — 5단계",
+    "steps": {
+      "1": { "title": "상담 접수", "desc": "웹사이트 또는 메신저로 문의를 남깁니다." },
+      "2": { "title": "서류 검토", "desc": "의무기록을 번역해 협력 병원에 전달합니다." },
+      "3": { "title": "일정 및 초청", "desc": "진료 일정, 예상 비용 및 초청 서류를 안내합니다." },
+      "4": { "title": "입국 및 동행", "desc": "공항 픽업부터 병원 진료 통역까지 함께합니다." },
+      "5": { "title": "귀국 후 관리", "desc": "귀국 후에도 의료진과의 온라인 소통을 지원합니다." }
+    },
+    "tariffsTitle": "서비스 패키지",
+    "tariffsPriceNote": "비용은 환자 상태와 병원 프로그램에 따라 개별 산정됩니다.",
+    "tariffsCalcBtn": "비용 문의하기",
+    "tariffsViewAll": "전체 패키지 보기",
+    "clinicsTitle": "협력 병원",
+    "reviewsTitle": "환자 후기",
+    "reviewsViewAll": "후기 전체 보기",
+    "libraryTitle": "의학 정보실",
+    "libraryViewAll": "정보실 바로가기",
+    "quickFormTitle": "무료 상담 예약하기",
+    "quickFormSubtitle": "한국 본사 코디네이터가 24시간 이내에 답변드립니다."
+  },
+  "directions": {
+    "title": "진료 분야",
+    "subtitle": "한국 협력 병원에서 진행되는 주요 진료 및 의료 코디네이션 분야입니다.",
+    "detailsBtn": "자세히 보기",
+    "quickFormTitle": "분야 선택에 도움이 필요하신가요?",
+    "breadcrumbHome": "홈",
+    "breadcrumbList": "진료 분야",
+    "partnerClinicsTitle": "해당 분야 협력 병원",
+    "requiredDocsTitle": "필요 서류 안내",
+    "docsPrivacyNote": "웹사이트에 의료 파일을 업로드하지 마세요. 코디네이터 연결 후 안전한 채널로 전달해 드립니다.",
+    "faqTitle": "자주 묻는 질문",
+    "directionFormTitle": "해당 분야 상담 신청",
+    "otherDirectionsTitle": "다른 진료 분야"
+  },
+  "tariffs": {
+    "title": "서비스 패키지 안내",
+    "subtitle": "방문 목적에 맞는 코디네이션 패키지를 선택하세요. 병원 진료비는 병원의 공식 기준에 따라 별도 납부됩니다.",
+    "popularBadge": "인기 패키지",
+    "defaultPriceNote": "개별 상담 후 안내",
+    "includedTitle": "포함 항목",
+    "excludedTitle": "미포함 항목",
+    "durationLabel": "예상 기간",
+    "calculateBtn": "비용 문의하기",
+    "bottomNote": "정확한 안내를 위해 보유하신 진료 자료를 바탕으로 무료 상담을 받아보세요.",
+    "whichPackageTitle": "어떤 패키지가 적합할지 고민되시나요?",
+    "whichPackageText": "간단한 문의를 남겨주시면 상황에 맞는 프로그램을 추천해 드립니다.",
+    "freeConsultBtn": "무료 상담"
+  },
+  "library": {
+    "title": "의학 정보실",
+    "subtitle": "한국 의료 이용, 건강검진 준비, 방한 체크리스트 및 안내 영상을 확인하세요.",
+    "categories": {
+      "all": "전체",
+      "article": "아티클",
+      "advice": "전문의 조언",
+      "video": "영상",
+      "travel-guide": "방한 가이드"
+    },
+    "searchPlaceholder": "주제 또는 키워드 검색...",
+    "emptyState": "조건에 맞는 게시물이 없습니다.",
+    "readBtn": "읽어보기",
+    "relatedTitle": "관련 게시물",
+    "ctaTitle": "궁금한 점이 있으신가요?",
+    "ctaText": "한국 병원 예약 및 검진 절차에 대해 무료로 상담받아 보세요.",
+    "ctaBtn": "상담 신청하기",
+    "watchOnYoutube": "YouTube에서 보기",
+    "authorLabel": "작성"
+  },
+  "reviews": {
+    "title": "환자 후기",
+    "subtitle": "KMB와 함께 한국에서 검진 및 치료를 받은 환자들의 생생한 경험입니다.",
+    "stats": {
+      "avgRating": "평균 평점",
+      "totalReviews": "총 후기 수",
+      "countries": "참여 국가",
+      "directions": "진료 분야"
+    },
+    "filters": {
+      "allDirections": "모든 분야",
+      "allCountries": "모든 국가",
+      "sortNewest": "최신순",
+      "sortHighest": "평점 높은순",
+      "sortLowest": "평점 낮은순"
+    },
+    "anonymousPatient": "익명 환자",
+    "readFull": "전체 보기",
+    "showLess": "접기",
+    "videoReview": "영상 후기",
+    "privacyNote": "환자의 개인정보 보호를 위해 동의하에 성함을 약칭 또는 익명으로 게시합니다.",
+    "ctaTitle": "한국에서의 검진 또는 진료를 계획 중이신가요?",
+    "ctaBtn": "무료 상담 신청"
+  },
+  "about": {
+    "title": "K-Travel Agency | Korea Medical Bridge (KMB) 소개",
+    "subtitle": "대한민국에서의 건강한 회복을 돕는 공식 의료 관광 파트너입니다.",
+    "missionTitle": "우리의 미션",
+    "licenseTitle": "공식 등록 및 인증",
+    "agencyNotice": "KMB는 직접 진료를 수행하는 병원이 아니라 환자와 한국 병원을 연결하는 공식 등록 의료 관광 에이전시입니다.",
+    "regNumber": "유치업자 등록번호",
+    "certExpiry": "유효기간",
+    "businessNumber": "사업자등록번호",
+    "statsTitle": "주요 성과",
+    "teamTitle": "전문 코디네이터 팀",
+    "ctaTitle": "문의하기",
+    "ctaBtn": "무료 상담 신청"
+  },
+  "partners": {
+    "title": "파트너십 프로그램 (B2B)",
+    "subtitle": "해외 의료기관, 여행사 및 의료 에이전시를 위한 투명한 B2B 협력 프로그램입니다.",
+    "benefitsTitle": "파트너십 혜택",
+    "benefits": {
+      "1": { "title": "공식 계약 체결", "desc": "한국 정식 등록 법인과의 투명한 업무 협약." },
+      "2": { "title": "B2B 수수료 체계", "desc": "명확하고 합리적인 파트너 보상 기준 제공." },
+      "3": { "title": "병원 직접 네트워크", "desc": "한국 주요 상급종합병원 신속 예약 연계." },
+      "4": { "title": "진행 현황 공유", "desc": "의뢰 환자별 체계적인 코디네이션 피드백." }
+    },
+    "hospitalsTitle": "한국 협력 병원",
+    "visitSite": "공식 웹사이트",
+    "formTitle": "파트너십 문의",
+    "formSubtitle": "B2B 담당자가 영업일 기준 1일 이내에 연락드립니다."
+  },
+  "contact": {
+    "title": "문의하기",
+    "subtitle": "정보를 남겨주시면 전문 코디네이터가 24시간 이내에 연락드립니다.",
+    "noUzOfficeTitle": "중요 안내",
+    "noUzOfficeText": "안내: 현재 한국 사무실만 운영 중이며 우즈베키스탄 현지 사무실은 없습니다. 모든 상담은 온라인(텔레그램, 왓츠앱, 카카오톡) 또는 전화로 진행됩니다.",
+    "koreaOfficeTitle": "한국 사무실",
+    "addressLabel": "주소",
+    "addressKoLabel": "한국어 주소",
+    "officePhone": "사무실 전화",
+    "mobilePhone": "휴대전화 / 텔레그램",
+    "workHoursLabel": "운영 시간",
+    "kstHours": "한국 시간 (KST, UTC+9): 월–금, 09:00–18:00",
+    "uztHours": "우즈베키스탄 시간 (UZT, UTC+5): 월–금, 04:00–13:00",
+    "support247": "텔레그램 및 왓츠앱 메시지는 24시간 접수 가능합니다.",
+    "quickContactTitle": "빠른 메신저 연결",
+    "telegramBtn": "텔레그램으로 문의",
+    "whatsappBtn": "왓츠앱으로 문의",
+    "kakaoBtn": "카카오톡으로 문의",
+    "mapTitle": "오시는 길",
+    "openGoogleMaps": "Google 지도에서 열기 →",
+    "openKakaoMaps": "카카오맵에서 열기 →"
+  },
+  "privacy": {
+    "title": "개인정보처리방침",
+    "subtitle": "K-Travel Agency | Korea Medical Bridge (KMB)는 대한민국 개인정보보호법(PIPA) 및 GDPR 원칙을 준수합니다.",
+    "sections": {
+      "s1": {
+        "title": "1. 수집하는 개인정보 항목",
+        "content": "상담 신청 양식을 통해 자발적으로 제출된 성함, 전화번호, 국가, 선호 메신저, 간단한 문의 내용 및 B2B 신청 시 회사명과 이메일만 수집합니다."
+      },
+      "s2": {
+        "title": "2. 개인정보의 이용 목적",
+        "content": "수집된 정보는 상담 연락, 사전 안내 및 대한민국 협력 병원 진료 일정 조율 목적으로만 사용됩니다."
+      },
+      "s3": {
+        "title": "3. 제3자 제공에 관한 사항",
+        "content": "개인정보는 무단으로 판매되거나 외부에 제공되지 않으며, 환자의 명시적 동의가 있는 경우에만 한국 협력 병원에 전달됩니다."
+      },
+      "s4": {
+        "title": "4. 쿠키(Cookie) 사용 안내",
+        "content": "언어 설정 유지(NEXT_LOCALE) 및 관리자 인증 세션 보안을 위한 필수 쿠키만 사용합니다."
+      },
+      "s5": {
+        "title": "5. 정보주체의 권리",
+        "content": "이용자는 언제든지 본인 개인정보의 열람, 정정 및 삭제를 요청할 수 있습니다."
+      },
+      "s6": {
+        "title": "6. 개인정보 보호 문의처",
+        "content": "관련 문의는 한국 사무실(+82-31-884-5101 / +82-10-6780-5101) 또는 공식 텔레그램으로 연락해 주시기 바랍니다."
+      },
+      "s7": {
+        "title": "7. 법령 준수 (PIPA 및 GDPR)",
+        "content": "당사는 대한민국 개인정보보호법(PIPA) 및 국제 GDPR 기본 원칙을 준수하여 데이터를 관리합니다."
+      }
+    }
+  },
+  "errors": {
+    "notFoundCode": "404",
+    "notFoundTitle": "페이지를 찾을 수 없습니다",
+    "notFoundDesc": "요청하신 페이지가 이동되었거나 존재하지 않습니다.",
+    "backHome": "홈으로 돌아가기",
+    "serverErrorCode": "500",
+    "serverErrorTitle": "일시적인 오류가 발생했습니다",
+    "serverErrorDesc": "페이지를 새로고침하거나 잠시 후 다시 시도해 주세요.",
+    "tryAgain": "다시 시도"
+  }
+}

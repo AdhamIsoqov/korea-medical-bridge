@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="120" viewBox="0 0 360 120" fill="none">
+  <rect width="360" height="120" rx="16" fill="#F0F9FF"/>
+  <rect x="1" y="1" width="358" height="118" rx="15" stroke="#BAE6FD" stroke-width="2"/>
+  <rect x="24" y="34" width="52" height="52" rx="12" fill="#1E3A8A"/>
+  <path d="M47 45h6v12h12v6H53v12h-6V63H35v-6h12V45z" fill="#FFFFFF"/>
+  <text x="92" y="56" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#1E293B">Seoul National Univ. Hospital</text>
+  <text x="92" y="79" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#64748B">Seoul · National Referral Center</text>
+</svg>

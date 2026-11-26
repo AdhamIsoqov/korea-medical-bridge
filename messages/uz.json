@@ -1,0 +1,362 @@
+{
+  "common": {
+    "siteName": "K-Travel Agency | Korea Medical Bridge (KMB)",
+    "brandShort": "KMB",
+    "slogan": "Sog'lig'ingiz yo'lida ishonchli ko'prik",
+    "freeConsultation": "Bepul maslahat",
+    "learnMore": "Batafsil",
+    "readMore": "O'qish",
+    "backToHome": "Bosh sahifaga qaytish",
+    "retry": "Qayta urinish",
+    "close": "Yopish",
+    "loading": "Yuklanmoqda...",
+    "submit": "Yuborish",
+    "back": "Orqaga",
+    "continue": "Davom etish",
+    "viewAll": "Barchasini ko'rish",
+    "search": "Qidirish",
+    "noResults": "Ma'lumot topilmadi",
+    "minutesRead": "{count} daqiqa o'qish",
+    "popular": "Ommabop",
+    "all": "Barchasi",
+    "countries": {
+      "uz": "O'zbekiston",
+      "ru": "Rossiya",
+      "kz": "Qozog'iston",
+      "kg": "Qirg'iziston",
+      "tj": "Tojikiston",
+      "kr": "Koreya",
+      "other": "Boshqa davlat"
+    },
+    "messengers": {
+      "telegram": "Telegram",
+      "whatsapp": "WhatsApp",
+      "kakaotalk": "KakaoTalk",
+      "call": "Telefon qo'ng'iroq"
+    },
+    "directions": {
+      "check-up": "Kompleks tekshiruv (Check-up)",
+      "oncology": "Onkologiya",
+      "orthopedics": "Ortopediya",
+      "plastic-surgery": "Plastik jarrohlik",
+      "general-treatment": "Umumiy davolanish",
+      "travel-escort": "Tibbiy safar va hamrohlik",
+      "other": "Bilmayman / Boshqa",
+      "b2b": "Hamkorlik (B2B)"
+    }
+  },
+  "nav": {
+    "home": "Bosh sahifa",
+    "directions": "Tibbiy yo'nalishlar",
+    "tariffs": "Tariflar",
+    "library": "Tibbiy kutubxona",
+    "reviews": "Sharhlar",
+    "about": "Biz haqimizda",
+    "partners": "Hamkorlar",
+    "contact": "Aloqa",
+    "privacy": "Maxfiylik siyosati",
+    "openMenu": "Menyuni ochish",
+    "closeMenu": "Menyuni yopish",
+    "languageLabel": "Til",
+    "localeLabels": {
+      "uz": "O‘Z",
+      "ru": "РУ",
+      "en": "EN",
+      "ko": "한국어"
+    }
+  },
+  "footer": {
+    "companyDesc": "Janubiy Koreyaning yetakchi shifoxonalarida tekshiruv va davolanishni muvofiqlashtiruvchi rasmiy tibbiy turizm agentligi.",
+    "ministryNotice": "Koreya Respublikasi Sog'liqni saqlash va farovonlik vazirligi (보건복지부) tomonidan rasmiy ro'yxatdan o'tgan tashkilot",
+    "quickLinks": "Tezkor havolalar",
+    "contactsTitle": "Koreya ofisi aloqalari",
+    "officePhone": "Ofis telefoni",
+    "mobilePhone": "Mobil / Telegram",
+    "addressLabel": "Manzil",
+    "copyright": "© 2026 K-Travel Agency | Korea Medical Bridge (KMB). Barcha huquqlar himoyalangan.",
+    "privacyPolicy": "Maxfiylik siyosati",
+    "partnersLink": "Hamkorlar (B2B)"
+  },
+  "disclaimer": {
+    "title": "Tibbiy ogohlantirish",
+    "text": "Saytdagi ma'lumotlar faqat ma'lumot berish maqsadida taqdim etilgan bo'lib, tibbiy tashxis yoki davolash o'rnini bosmaydi. Har qanday qaror qabul qilishdan oldin shifokor bilan maslahatlashing."
+  },
+  "floatingWidget": {
+    "openLabel": "Tezkor aloqa menyusini ochish",
+    "closeLabel": "Tezkor aloqa menyusini yopish",
+    "telegram": "Telegram orqali yozish",
+    "whatsapp": "WhatsApp orqali yozish",
+    "kakaotalk": "KakaoTalk orqali yozish"
+  },
+  "leadModal": {
+    "title": "Bepul maslahat olish",
+    "subtitle": "Ma'lumotlaringizni qoldiring — Koreyadagi koordinatorimiz tez orada siz bilan bog'lanadi.",
+    "closeAria": "Modal oynani yopish",
+    "preselectedTariff": "Tanlangan tarif",
+    "preselectedDirection": "Tanlangan yo'nalish"
+  },
+  "forms": {
+    "stepOf": "{step} / {total} qadam",
+    "step1Title": "Aloqa ma'lumotlari",
+    "step2Title": "Yo'nalish va tafsilotlar",
+    "name": "Ismingiz",
+    "namePlaceholder": "To'liq ismingizni kiriting",
+    "country": "Davlatingiz",
+    "countryPlaceholder": "Davlatni tanlang",
+    "phone": "Telefon raqam",
+    "phonePlaceholder": "+998 90 123 45 67",
+    "phoneHint": "Xalqaro formatda kiriting (+998, +7, +82)",
+    "messenger": "Qulay messenjer",
+    "messengerPlaceholder": "Messenjerni tanlang",
+    "direction": "Tibbiy yo'nalish",
+    "directionPlaceholder": "Yo'nalishni tanlang",
+    "message": "Xabar / Holatingiz",
+    "messagePlaceholder": "Shikoyatingiz, savolingiz yoki rejangiz haqida qisqacha yozing",
+    "privacyLabel": "Shaxsiy ma'lumotlarimni qayta ishlashga roziman",
+    "privacyLinkText": "Maxfiylik siyosati",
+    "confidentialNote": "Tibbiy ma'lumotlaringiz qat'iy maxfiy saqlanadi.",
+    "submit": "Ariza yuborish",
+    "submitting": "Yuborilmoqda...",
+    "submitB2B": "Hamkorlik arizasi yuborish",
+    "successTitle": "Arizangiz qabul qilindi!",
+    "successSubtitle": "Mutaxassisimiz tez orada tanlangan messenjer orqali siz bilan bog'lanadi.",
+    "writeTelegram": "Telegram orqali yozish →",
+    "resetNotice": "Forma bir necha soniyadan so'ng avtomatik yangilanadi.",
+    "companyName": "Kompaniya / Klinika nomi",
+    "contactPerson": "Kontakt shaxs ismi",
+    "email": "Elektron pochta (Email)",
+    "activityType": "Faoliyat turi",
+    "activityOptions": {
+      "clinic": "Klinika / Shifoxona",
+      "travelAgency": "Sayohat agentligi",
+      "medicalFacilitator": "Tibbiy vositachi",
+      "other": "Boshqa"
+    },
+    "errors": {
+      "nameRequired": "Ismingizni kiriting",
+      "nameMin": "Ism kamida 2 ta belgidan iborat bo'lishi kerak",
+      "countryRequired": "Iltimos, davlatingizni tanlang",
+      "phoneRequired": "Telefon raqamingizni kiriting",
+      "phoneInvalid": "Telefon raqam xalqaro formatda bo'lishi kerak (+ va 10–15 raqam)",
+      "emailRequired": "Email manzilini kiriting",
+      "emailInvalid": "To'g'ri email manzilini kiriting",
+      "companyRequired": "Kompaniya nomini kiriting",
+      "activityRequired": "Faoliyat turini tanlang",
+      "privacyRequired": "Davom etish uchun maxfiylik siyosatiga rozilik bering",
+      "messageMax": "Xabar 1000 belgidan oshmasligi kerak",
+      "turnstileFailed": "Xavfsizlik tekshiruvidan o'tib bo'lmadi",
+      "rateLimited": "Juda ko'p so'rov yuborildi. Iltimos, birozdan keyin qayta urinib ko'ring.",
+      "serverError": "Arizani yuborishda xatolik yuz berdi. Iltimos, Telegram orqali bog'laning."
+    }
+  },
+  "home": {
+    "heroBadge": "Koreya SSV (보건복지부) tomonidan rasmiy ro'yxatdan o'tgan agentlik",
+    "heroTitle": "Janubiy Koreyada sifatli tibbiy xizmat va ishonchli hamrohlik",
+    "heroSubtitle": "K-Travel Agency | Korea Medical Bridge (KMB) — Koreyaning yetakchi shifoxonalarida tekshiruv, davolanish va tarjimonlik xizmatlarini shaffof tashkil etadi.",
+    "heroCtaPrimary": "Bepul maslahat olish",
+    "heroCtaSecondary": "Yo'nalishlarni ko'rish",
+    "advantagesTitle": "Nima uchun KMB?",
+    "advantages": {
+      "1": { "title": "Rasmiy litsenziya", "desc": "Koreya Sog'liqni saqlash vazirligida ro'yxatdan o'tgan rasmiy tashkilot." },
+      "2": { "title": "To'g'ridan-to'g'ri shifoxonalar", "desc": "Seul va Kyonggi-do klinikalarining rasmiy narxlari asosida xizmat." },
+      "3": { "title": "Tibbiy tarjimon", "desc": "O'zbek, rus, ingliz va koreys tillarida shifoxona ichida hamrohlik." },
+      "4": { "title": "Tezkor muvofiqlashtirish", "desc": "Safardan oldin shifokorlar bilan hujjatlarni dastlabki ko'rib chiqish." },
+      "5": { "title": "To'liq safar logistikasi", "desc": "Taklifnoma, Incheon aeroportidan kutib olish va mehmonxona ko'magi." },
+      "6": { "title": "Qat'iy maxfiylik", "desc": "Bemor ma'lumotlari Koreya PIPA standartlari asosida himoyalanadi." }
+    },
+    "finderTitle": "O'zingizga mos tibbiy yo'nalishni aniqlang",
+    "finderSubtitle": "Qisqa tanlov orqali kerakli yo'nalish va dastlabki maslahatga o'ting.",
+    "finderQ1": "Maqsadingiz nima?",
+    "finderQ2": "Qaysi yo'nalish sizni qiziqtiradi?",
+    "finderQ3": "Safar hamrohligi kerakmi?",
+    "finderOpenDirection": "Yo'nalish sahifasini ochish",
+    "finderOpenModal": "Shaxsiy reja so'rash",
+    "directionsTitle": "Tibbiy yo'nalishlar",
+    "processTitle": "Qanday ishlaymiz — 5 bosqich",
+    "steps": {
+      "1": { "title": "Murojaat", "desc": "Sayt yoki messenjer orqali ariza qoldirasiz." },
+      "2": { "title": "Hujjatlar tahlili", "desc": "Tibbiy ma'lumotlar tarjima qilinib shifoxonaga yuboriladi." },
+      "3": { "title": "Reja va taklifnoma", "desc": "Qabul jadvali va dastlabki smeta kelishiladi." },
+      "4": { "title": "Kutib olish va davolash", "desc": "Aeroportdan kutib olish va tarjimon hamrohligi." },
+      "5": { "title": "Safardan keyingi aloqa", "desc": "Uyga qaytgach shifokor bilan onlayn bog'lanish ko'magi." }
+    },
+    "tariffsTitle": "Xizmat paketlari",
+    "tariffsPriceNote": "Narx bemor holati va shifoxona dasturiga qarab individual hisoblanadi.",
+    "tariffsCalcBtn": "Narx hisoblatish",
+    "tariffsViewAll": "Barcha tariflarni ko'rish",
+    "clinicsTitle": "Hamkor shifoxonalar",
+    "reviewsTitle": "Bemorlar fikri",
+    "reviewsViewAll": "Barcha sharhlar",
+    "libraryTitle": "Tibbiy kutubxona",
+    "libraryViewAll": "Kutubxonaga o'tish",
+    "quickFormTitle": "Bepul maslahatga yoziling",
+    "quickFormSubtitle": "Koreyadagi koordinatorimiz 24 soat ichida javob beradi."
+  },
+  "directions": {
+    "title": "Tibbiy yo'nalishlar",
+    "subtitle": "Janubiy Koreya shifoxonalarida tashkil etiladigan asosiy tibbiy yo'nalishlar va ko'mak dasturlari.",
+    "detailsBtn": "Batafsil ma'lumot",
+    "quickFormTitle": "Yo'nalish tanlashda yordam kerakmi?",
+    "breadcrumbHome": "Bosh sahifa",
+    "breadcrumbList": "Tibbiy yo'nalishlar",
+    "partnerClinicsTitle": "Ushbu yo'nalish bo'yicha hamkor shifoxonalar",
+    "requiredDocsTitle": "Kerakli hujjatlar ro'yxati",
+    "docsPrivacyNote": "Tibbiy hujjatlarni saytga yuklamang — koordinator bilan bog'langandan so'ng himoyalangan kanal orqali yuboriladi.",
+    "faqTitle": "Ko'p beriladigan savollar",
+    "directionFormTitle": "Ushbu yo'nalish bo'yicha ariza qoldirish",
+    "otherDirectionsTitle": "Boshqa tibbiy yo'nalishlar"
+  },
+  "tariffs": {
+    "title": "Tariflar va xizmat paketlari",
+    "subtitle": "Ehtiyojingizga mos hamrohlik paketini tanlang. Shifoxona to'lovlari klinikaning rasmiy tariflari asosida alohida amalga oshiriladi.",
+    "popularBadge": "Eng ommabop",
+    "defaultPriceNote": "Narx individual hisoblanadi",
+    "includedTitle": "Paketga kiritilgan",
+    "excludedTitle": "Kiritilmagan",
+    "durationLabel": "Taxminiy muddat",
+    "calculateBtn": "Narx hisoblatish",
+    "bottomNote": "Aniq hisob-kitob uchun dastlabki tibbiy ma'lumotlaringiz asosida bepul maslahat oling.",
+    "whichPackageTitle": "Qaysi paket sizga mos kelishini bilmayapsizmi?",
+    "whichPackageText": "Qisqa ariza qoldiring — mutaxassisimiz holatingizga mos dasturni tavsiya qiladi.",
+    "freeConsultBtn": "Bepul maslahat"
+  },
+  "library": {
+    "title": "Tibbiy kutubxona",
+    "subtitle": "Koreya tibbiyoti, tekshiruvlarga tayyorgarlik va safar eslatmalari bo'yicha foydali maqolalar hamda videolar.",
+    "categories": {
+      "all": "Barchasi",
+      "article": "Maqolalar",
+      "advice": "Shifokor tavsiyalari",
+      "video": "Videolar",
+      "travel-guide": "Safar qo'llanmasi"
+    },
+    "searchPlaceholder": "Maqola yoki mavzu bo'yicha qidirish...",
+    "emptyState": "So'rovingiz bo'yicha maqolalar topilmadi.",
+    "readBtn": "O'qish",
+    "relatedTitle": "O'xshash maqolalar",
+    "ctaTitle": "Savollaringiz bormi?",
+    "ctaText": "Koreya shifoxonalari va tekshiruv tartibi bo'yicha bepul maslahat oling.",
+    "ctaBtn": "Maslahat olish",
+    "watchOnYoutube": "YouTube videoni ko'rish",
+    "authorLabel": "Muallif"
+  },
+  "reviews": {
+    "title": "Bemorlar fikri va sharhlar",
+    "subtitle": "Koreyada tekshiruv va davolanishdan o'tgan bemorlarimizning tajribasi.",
+    "stats": {
+      "avgRating": "O'rtacha baho",
+      "totalReviews": "Jami sharhlar",
+      "countries": "Davlatlar",
+      "directions": "Yo'nalishlar"
+    },
+    "filters": {
+      "allDirections": "Barcha yo'nalishlar",
+      "allCountries": "Barcha davlatlar",
+      "sortNewest": "Eng yangilari",
+      "sortHighest": "Yuqori baho",
+      "sortLowest": "Past baho"
+    },
+    "anonymousPatient": "Anonim bemor",
+    "readFull": "To'liq o'qish",
+    "showLess": "Qisqartirish",
+    "videoReview": "Video sharh",
+    "privacyNote": "Bemorlarning shaxsiy ma'lumotlari ularning roziligi bilan qisqartirilgan yoki anonim tarzda e'lon qilinadi.",
+    "ctaTitle": "Siz ham Koreyada davolanishni rejalashtiryapsizmi?",
+    "ctaBtn": "Bepul maslahat olish"
+  },
+  "about": {
+    "title": "K-Travel Agency | Korea Medical Bridge (KMB) haqida",
+    "subtitle": "Koreyada sog'liqni tiklash yo'lida ishonchli va rasmiy hamkoringiz.",
+    "missionTitle": "Bizning missiyamiz",
+    "licenseTitle": "Rasmiy litsenziya va akkreditatsiya",
+    "agencyNotice": "KMB bevosita davolovchi klinika emas, balki Koreya shifoxonalari bilan bog'lovchi rasmiy tibbiy turizm agentligidir.",
+    "regNumber": "Ro'yxatga olish raqami",
+    "certExpiry": "Amal qilish muddati",
+    "businessNumber": "Biznes raqami",
+    "statsTitle": "Raqamlar va natijalar",
+    "teamTitle": "Bizning jamoamiz",
+    "ctaTitle": "Biz bilan bog'laning",
+    "ctaBtn": "Bepul maslahat olish"
+  },
+  "partners": {
+    "title": "Hamkorlik dasturi (B2B)",
+    "subtitle": "Xorijiy klinikalar, sayohat agentliklari va tibbiy vositachilar uchun shaffof hamkorlik imkoniyatlari.",
+    "benefitsTitle": "Hamkorlik afzalliklari",
+    "benefits": {
+      "1": { "title": "Rasmiy shartnoma", "desc": "Koreyada ro'yxatdan o'tgan yuridik shaxs bilan shaffof kelishuv." },
+      "2": { "title": "B2B komissiya tizimi", "desc": "Hamkor agentliklar va klinikalar uchun aniq hisob-kitob tartibi." },
+      "3": { "title": "To'g'ridan-to'g'ri klinika aloqasi", "desc": "Yetakchi universitet va ixtisoslashgan shifoxonalarga tezkor kirish." },
+      "4": { "title": "Hisobot va kuzatuv", "desc": "Yo'naltirilgan bemorlar jadvali bo'yicha doimiy koordinatsiya." }
+    },
+    "hospitalsTitle": "Hamkor Koreya shifoxonalari",
+    "visitSite": "Rasmiy sayt",
+    "formTitle": "Hamkorlik uchun ariza",
+    "formSubtitle": "B2B menejerimiz siz bilan 1 ish kuni ichida bog'lanadi."
+  },
+  "contact": {
+    "title": "Biz bilan bog'laning",
+    "subtitle": "Ma'lumotlaringizni qoldiring, mutaxassisimiz 24 soat ichida siz bilan bog'lanadi.",
+    "noUzOfficeTitle": "Muhim eslatma",
+    "noUzOfficeText": "Diqqat: Hozirda faqat Koreya ofisimiz mavjud. O'zbekistonda ofisimiz yo'q. Barcha maslahatlar onlayn (Telegram, WhatsApp, KakaoTalk) yoki telefon orqali amalga oshiriladi.",
+    "koreaOfficeTitle": "Koreya Ofisi",
+    "addressLabel": "Manzil",
+    "addressKoLabel": "Koreys tilidagi manzil",
+    "officePhone": "Ofis telefoni",
+    "mobilePhone": "Mobil / Telegram",
+    "workHoursLabel": "Ish vaqti",
+    "kstHours": "Koreya vaqti (KST, UTC+9): Dushanba–Juma, 09:00–18:00",
+    "uztHours": "O'zbekiston vaqti (UZT, UTC+5): Dushanba–Juma, 04:00–13:00",
+    "support247": "Telegram va WhatsApp orqali 24/7 yozishingiz mumkin.",
+    "quickContactTitle": "Tezkor aloqa",
+    "telegramBtn": "Telegram orqali yozish",
+    "whatsappBtn": "WhatsApp orqali yozish",
+    "kakaoBtn": "KakaoTalk orqali yozish",
+    "mapTitle": "Ofis xaritasi",
+    "openGoogleMaps": "Google Maps da ochish →",
+    "openKakaoMaps": "Kakao Map da ochish →"
+  },
+  "privacy": {
+    "title": "Maxfiylik siyosati",
+    "subtitle": "K-Travel Agency | Korea Medical Bridge (KMB) shaxsiy ma'lumotlarni himoya qilish siyosati (Koreya PIPA va GDPR tamoyillari asosida).",
+    "sections": {
+      "s1": {
+        "title": "1. Qanday ma'lumotlar yig'iladi",
+        "content": "Biz faqat ariza shakllari orqali ixtiyoriy taqdim etilgan ism, telefon raqami, davlat, afzal ko'rilgan messenjer, qisqacha murojaat matni va B2B hamkorlik uchun kompaniya hamda email ma'lumotlarini yig'amiz."
+      },
+      "s2": {
+        "title": "2. Ma'lumotlardan foydalanish maqsadi",
+        "content": "Yig'ilgan ma'lumotlar faqat bemor yoki hamkor bilan bog'lanish, dastlabki maslahat berish va Janubiy Koreya shifoxonalarida qabulni muvofiqlashtirish uchun ishlatiladi."
+      },
+      "s3": {
+        "title": "3. Uchinchi tomonlarga uzatish",
+        "content": "Shaxsiy va tibbiy ma'lumotlar uchinchi shaxslarga sotilmaydi yoki ruxsatsiz berilmaydi. Ma'lumotlar faqat bemorning roziligi bilan Koreyadagi hamkor klinikaga yo'naltiriladi."
+      },
+      "s4": {
+        "title": "4. Cookie fayllar siyosati",
+        "content": "Sayt foydalanuvchi tanlagan tilni eslab qolish (NEXT_LOCALE) va admin sessiyasi xavfsizligini ta'minlash uchun zarur texnik cookie fayllardan foydalanadi."
+      },
+      "s5": {
+        "title": "5. Foydalanuvchi huquqlari",
+        "content": "Siz istalgan vaqtda o'zingiz haqingizdagi ma'lumotlarni ko'rish, tuzatish yoki o'chirib tashlashni so'rash huquqiga egasiz."
+      },
+      "s6": {
+        "title": "6. Bog'lanish ma'lumotlari",
+        "content": "Maxfiylik bo'yicha barcha so'rovlar uchun Koreya ofisimizga (+82-31-884-5101 / +82-10-6780-5101) yoki rasmiy Telegram kanalimizga murojaat qilishingiz mumkin."
+      },
+      "s7": {
+        "title": "7. Qonuniy muvofiqlik (PIPA va GDPR)",
+        "content": "Ma'lumotlarni qayta ishlash Koreya Respublikasining Shaxsiy ma'lumotlarni himoya qilish to'g'risidagi qonuni (PIPA) va xalqaro GDPR tamoyillariga muvofiq amalga oshiriladi."
+      }
+    }
+  },
+  "errors": {
+    "notFoundCode": "404",
+    "notFoundTitle": "Sahifa topilmadi",
+    "notFoundDesc": "Siz qidirayotgan sahifa ko'chirilgan yoki mavjud emas.",
+    "backHome": "Bosh sahifaga qaytish",
+    "serverErrorCode": "500",
+    "serverErrorTitle": "Texnik xatolik yuz berdi",
+    "serverErrorDesc": "Iltimos, sahifani yangilang yoki birozdan keyin qayta urinib ko'ring.",
+    "tryAgain": "Qayta urinish"
+  }
+}

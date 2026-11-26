@@ -1,0 +1,28 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme inline {
+  --color-brand-blue: #1D4ED8;
+  --color-brand-accent: #0284C7;
+  --color-brand-emerald: #059669;
+  --color-brand-emerald-dark: #047857;
+  --color-surface-sky: #F0F9FF;
+  --color-ink: #1E293B;
+  --color-muted: #64748B;
+  --color-warning: #FEF9C3;
+  --font-sans: var(--font-inter), 'Pretendard', var(--font-korean), -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+  font-family: var(--font-inter), 'Pretendard', var(--font-korean), -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  color: #1E293B;
+  background-color: #FFFFFF;
+  -webkit-font-smoothing: antialiased;
+}
