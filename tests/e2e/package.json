@@ -1,0 +1,18 @@
+{
+  "name": "kmb-e2e-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Opaque-box Playwright E2E test suite for K-Travel Agency | Korea Medical Bridge (KMB)",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test:list": "playwright test -c playwright.config.ts --list",
+    "test": "playwright test -c playwright.config.ts",
+    "test:core": "playwright test -c playwright.config.ts --project=core-e2e",
+    "test:security": "playwright test -c playwright.config.ts --project=security-exhaustion"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3"
+  }
+}
