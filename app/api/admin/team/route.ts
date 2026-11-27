@@ -58,7 +58,10 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    return NextResponse.json({ success: true, member: created }, { status: 201 });
+    return NextResponse.json(
+      { success: true, id: created.id, member: created, teamMember: created },
+      { status: 201 }
+    );
   } catch (err) {
     const mapped = handlePrismaError(err);
     if (mapped) return mapped;

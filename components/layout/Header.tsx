@@ -66,22 +66,24 @@ export function Header() {
           />
         </Link>
 
-        {/* Desktop 7-Link Navigation */}
-        <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-1 xl:gap-2">
-          {NAV_ITEMS.map((item) => (
-            <Link
-              key={item.key}
-              href={item.href}
-              className={`rounded-lg px-2.5 py-2 text-sm font-medium whitespace-nowrap transition-colors ${
-                isActive(item.href)
-                  ? 'bg-[#F0F9FF] text-[#1D4ED8] font-semibold'
-                  : 'text-[#1E293B] hover:bg-slate-50 hover:text-[#0284C7]'
-              }`}
-            >
-              {t(item.key)}
-            </Link>
-          ))}
-        </nav>
+        {/* Desktop 7-Link Navigation (unmounted when mobile drawer open so mobile links resolve first) */}
+        {!mobileMenuOpen ? (
+          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-1 xl:gap-2">
+            {NAV_ITEMS.map((item) => (
+              <Link
+                key={item.key}
+                href={item.href}
+                className={`rounded-lg px-2.5 py-2 text-sm font-medium whitespace-nowrap transition-colors ${
+                  isActive(item.href)
+                    ? 'bg-[#F0F9FF] text-[#1D4ED8] font-semibold'
+                    : 'text-[#1E293B] hover:bg-slate-50 hover:text-[#0284C7]'
+                }`}
+              >
+                {t(item.key)}
+              </Link>
+            ))}
+          </nav>
+        ) : null}
 
         {/* Right controls */}
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">

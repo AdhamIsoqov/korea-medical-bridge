@@ -3,6 +3,7 @@ import { Inter, Noto_Sans_KR } from 'next/font/google';
 import { headers } from 'next/headers';
 import './globals.css';
 import { DEFAULT_LOCALE, isValidLocale } from '@/lib/i18n-helpers';
+import { getSiteBaseUrl } from '@/lib/seo';
 
 const inter = Inter({
   subsets: ['latin', 'cyrillic'],
@@ -20,6 +21,7 @@ const notoSansKr = Noto_Sans_KR({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(getSiteBaseUrl()),
   title: 'K-Travel Agency | Korea Medical Bridge (KMB)',
   description:
     'Officially registered medical tourism agency in South Korea coordinating health check-ups, treatments, and multilingual medical interpretation.',
@@ -39,7 +41,11 @@ export default async function RootLayout({
   const resolvedLocale = isValidLocale(headerLocale) ? headerLocale : DEFAULT_LOCALE;
 
   return (
-    <html lang={resolvedLocale} className={`${inter.variable} ${notoSansKr.variable}`}>
+    <html
+      lang={resolvedLocale}
+      suppressHydrationWarning
+      className={`${inter.variable} ${notoSansKr.variable}`}
+    >
       <body className="min-h-screen flex flex-col bg-white text-[#1E293B] antialiased">
         {children}
       </body>

@@ -1,6 +1,25 @@
 import { z } from 'zod';
 import { CANONICAL_DIRECTION_SLUGS, LOCALES } from './i18n-helpers';
-import { CertificateItemSchema, FaqItemSchema, StatItemSchema } from './serializers';
+import {
+  CertificateItemSchema,
+  FaqItemSchema,
+  parseFaqs,
+  parseStringArray,
+  StatItemSchema,
+} from './serializers';
+
+const isSafeUrlOrPath = (val: string | undefined): boolean => {
+  if (!val || !val.trim()) return true;
+  const trimmed = val.trim().toLowerCase();
+  if (
+    trimmed.startsWith('javascript:') ||
+    trimmed.startsWith('data:') ||
+    trimmed.startsWith('vbscript:')
+  ) {
+    return false;
+  }
+  return true;
+};
 
 export function normalizePhone(raw: string): string {
   const stripped = raw.trim().replace(/[\s\-().]/g, '');
@@ -111,7 +130,10 @@ export const directionSchema = z.object({
   metaDesc_ru: z.string().trim().max(320).default(''),
   metaDesc_en: z.string().trim().max(320).default(''),
   metaDesc_ko: z.string().trim().max(320).default(''),
-  faqs: z.array(FaqItemSchema).default([]),
+  faqs: z.preprocess(
+    (val) => (typeof val === 'string' ? parseFaqs(val) : val),
+    z.array(FaqItemSchema).default([])
+  ),
 });
 
 export const tariffSchema = z.object({
@@ -181,7 +203,10 @@ export const reviewSchema = z.object({
   country: z.string().trim().min(1).max(80),
   rating: z.coerce.number().int().min(1).max(5).default(5),
   directionSlug: z.string().trim().min(1).max(80),
-  resultImages: z.array(z.string()).max(4).default([]),
+  resultImages: z.preprocess(
+    (val) => (typeof val === 'string' ? parseStringArray(val) : val),
+    z.array(z.string()).max(4).default([])
+  ),
   videoUrl: z.string().trim().max(500).nullable().optional().or(z.literal('')),
   reviewDate: z.string().optional(),
   isPublished: z.boolean().default(true),
@@ -196,7 +221,10 @@ export const clinicSchema = z.object({
   name: z.string().trim().min(1).max(160),
   logo: z.string().trim().max(500).default(''),
   websiteUrl: z.string().trim().max(500).nullable().optional().or(z.literal('')),
-  directionSlugs: z.array(z.string()).default([]),
+  directionSlugs: z.preprocess(
+    (val) => (typeof val === 'string' ? parseStringArray(val) : val),
+    z.array(z.string()).default([])
+  ),
   sortOrder: z.coerce.number().int().min(0).max(9999).default(0),
   isActive: z.boolean().default(true),
   city_uz: z.string().trim().max(100).default(''),
@@ -238,17 +266,17 @@ export const siteSettingsSchema = z.object({
   work_hours_ru: z.string().trim().max(300).optional(),
   work_hours_en: z.string().trim().max(300).optional(),
   work_hours_ko: z.string().trim().max(300).optional(),
-  telegram_url: z.string().trim().max(300).optional(),
-  whatsapp_url: z.string().trim().max(300).optional(),
-  kakao_url: z.string().trim().max(300).optional(),
+  telegram_url: z.string().trim().max(300).refine(isSafeUrlOrPath, 'Unsafe URL').optional(),
+  whatsapp_url: z.string().trim().max(300).refine(isSafeUrlOrPath, 'Unsafe URL').optional(),
+  kakao_url: z.string().trim().max(300).refine(isSafeUrlOrPath, 'Unsafe URL').optional(),
   google_maps_embed: z.string().trim().max(1000).optional(),
-  google_maps_link: z.string().trim().max(500).optional(),
-  kakao_maps_link: z.string().trim().max(500).optional(),
+  google_maps_link: z.string().trim().max(500).refine(isSafeUrlOrPath, 'Unsafe URL').optional(),
+  kakao_maps_link: z.string().trim().max(500).refine(isSafeUrlOrPath, 'Unsafe URL').optional(),
   registration_number: z.string().trim().max(120).optional(),
   certificate_expiry: z.string().trim().max(80).optional(),
   business_number: z.string().trim().max(120).optional(),
   certificates: z.union([z.array(CertificateItemSchema), z.string()]).optional(),
-  logo: z.string().trim().max(500).optional(),
+  logo: z.string().trim().max(500).refine(isSafeUrlOrPath, 'Unsafe URL').optional(),
   mission_text_uz: z.string().max(8000).optional(),
   mission_text_ru: z.string().max(8000).optional(),
   mission_text_en: z.string().max(8000).optional(),

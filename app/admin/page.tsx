@@ -1,7 +1,6 @@
-'use client';
-
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
+import { redirect } from 'next/navigation';
 import {
   BellRing,
   BookOpen,
@@ -13,91 +12,44 @@ import {
   Stethoscope,
   Users,
 } from 'lucide-react';
+import { requireAdminSession } from '@/lib/auth';
+import { getDashboardStats } from '@/lib/dashboard';
 
-interface DashboardData {
-  todayLeads: number;
-  monthLeads: number;
-  unreadLeads: number;
-  totalLeads: number;
-  counts: {
-    directions: number;
-    tariffs: number;
-    articles: number;
-    reviews: number;
-    clinics: number;
-    teamMembers: number;
-  };
-  recentLeads: Array<{
-    id: number;
-    name: string;
-    phone: string;
-    direction: string | null;
-    language: string;
-    type: string;
-    isRead: boolean;
-    createdAt: string;
-  }>;
-}
+export const dynamic = 'force-dynamic';
 
-export default function AdminDashboardPage() {
-  const [data, setData] = useState<DashboardData | null>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    let active = true;
-    fetch('/api/admin/dashboard')
-      .then((res) => res.json())
-      .then((json) => {
-        if (active && json.success) {
-          setData(json as DashboardData);
-        }
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  if (loading) {
-    return (
-      <div className="space-y-6">
-        <h1 className="text-2xl font-bold text-slate-900">Dashboard</h1>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {[1, 2, 3, 4].map((n) => (
-            <div key={n} className="h-28 animate-pulse rounded-2xl bg-white p-5 shadow-sm" />
-          ))}
-        </div>
-      </div>
-    );
+export default async function AdminDashboardPage() {
+  const session = await requireAdminSession();
+  if (!session) {
+    redirect('/admin/login');
   }
+
+  const data = await getDashboardStats();
 
   const stats = [
     {
       label: 'Bugungi arizalar',
-      value: data?.todayLeads ?? 0,
+      value: data.todayLeads,
       icon: CalendarDays,
       color: 'bg-blue-50 text-blue-700',
       href: '/admin/leads',
     },
     {
       label: 'Shu oydagi arizalar',
-      value: data?.monthLeads ?? 0,
+      value: data.monthLeads,
       icon: ClipboardList,
       color: 'bg-sky-50 text-sky-700',
       href: '/admin/leads',
     },
     {
       label: "Ko'rilmagan arizalar",
-      value: data?.unreadLeads ?? 0,
+      value: data.unreadLeads,
       icon: BellRing,
       color: 'bg-amber-50 text-amber-700',
       href: '/admin/leads',
     },
     {
       label: 'Jami arizalar',
-      value: data?.totalLeads ?? 0,
+      value: data.totalLeads,
       icon: ClipboardList,
       color: 'bg-emerald-50 text-emerald-700',
       href: '/admin/leads',
@@ -107,37 +59,37 @@ export default function AdminDashboardPage() {
   const contentCounts = [
     {
       label: "Tibbiy yo'nalishlar",
-      value: data?.counts.directions ?? 0,
+      value: data.counts.directions,
       icon: Stethoscope,
       href: '/admin/directions',
     },
     {
       label: 'Tarif paketlari',
-      value: data?.counts.tariffs ?? 0,
+      value: data.counts.tariffs,
       icon: CreditCard,
       href: '/admin/tariffs',
     },
     {
       label: 'Maqolalar (Kutubxona)',
-      value: data?.counts.articles ?? 0,
+      value: data.counts.articles,
       icon: BookOpen,
       href: '/admin/library',
     },
     {
       label: 'Bemor sharhlari',
-      value: data?.counts.reviews ?? 0,
+      value: data.counts.reviews,
       icon: Star,
       href: '/admin/reviews',
     },
     {
       label: 'Hamkor shifoxonalar',
-      value: data?.counts.clinics ?? 0,
+      value: data.counts.clinics,
       icon: Building2,
       href: '/admin/clinics',
     },
     {
       label: "Jamoa a'zolari",
-      value: data?.counts.teamMembers ?? 0,
+      value: data.counts.teamMembers,
       icon: Users,
       href: '/admin/team',
     },
@@ -210,7 +162,7 @@ export default function AdminDashboardPage() {
           </Link>
         </div>
 
-        {data?.recentLeads.length ? (
+        {data.recentLeads.length ? (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>

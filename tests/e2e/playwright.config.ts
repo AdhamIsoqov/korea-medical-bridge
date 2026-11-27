@@ -17,7 +17,28 @@ function resolveExecutablePath(): string | undefined {
   return undefined;
 }
 
+function resolveVideoMode(): 'off' | 'retain-on-failure' {
+  if (process.env.PLAYWRIGHT_VIDEO === 'off') return 'off';
+  if (process.env.PLAYWRIGHT_VIDEO === 'retain-on-failure') return 'retain-on-failure';
+  const localAppData = process.env.LOCALAPPDATA;
+  if (localAppData) {
+    const msPwDir = path.join(localAppData, 'ms-playwright');
+    if (fs.existsSync(msPwDir)) {
+      const hasFfmpeg = fs
+        .readdirSync(msPwDir)
+        .some(
+          (entry) =>
+            entry.startsWith('ffmpeg-') &&
+            fs.existsSync(path.join(msPwDir, entry, 'ffmpeg-win64.exe'))
+        );
+      if (hasFfmpeg) return 'retain-on-failure';
+    }
+  }
+  return 'off';
+}
+
 const executablePath = resolveExecutablePath();
+const videoMode = resolveVideoMode();
 
 export default defineConfig({
   testDir: __dirname,
@@ -36,9 +57,9 @@ export default defineConfig({
   use: {
     baseURL: BASE_URL,
     viewport: { width: 1440, height: 900 },
-    trace: 'retain-on-failure',
+    trace: process.env.PLAYWRIGHT_TRACE === 'retain-on-failure' ? 'retain-on-failure' : 'off',
     screenshot: 'only-on-failure',
-    video: 'retain-on-failure',
+    video: videoMode,
     launchOptions: executablePath ? { executablePath } : undefined,
   },
   projects: [

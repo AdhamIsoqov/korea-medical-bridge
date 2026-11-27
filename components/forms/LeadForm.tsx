@@ -23,6 +23,7 @@ interface LeadFormProps {
   initialDirection?: string;
   tariffName?: string;
   telegramUrl?: string;
+  compact?: boolean;
   onSuccess?: () => void;
 }
 
@@ -31,6 +32,7 @@ export function LeadForm({
   initialDirection = '',
   tariffName = '',
   telegramUrl = 'https://t.me/koreamedicalbridge',
+  compact = false,
   onSuccess,
 }: LeadFormProps) {
   const t = useTranslations('forms');
@@ -38,6 +40,7 @@ export function LeadForm({
   const locale = useLocale();
 
   const [step, setStep] = useState<1 | 2>(1);
+  const [hydrated, setHydrated] = useState(false);
   const [name, setName] = useState('');
   const [country, setCountry] = useState('uz');
   const [phone, setPhone] = useState('+998');
@@ -53,6 +56,10 @@ export function LeadForm({
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+
+  useEffect(() => {
+    setHydrated(true);
+  }, []);
 
   useEffect(() => {
     setDirection(initialDirection);
@@ -126,10 +133,20 @@ export function LeadForm({
     e.preventDefault();
     setError('');
 
+    if (!name.trim()) {
+      setError(t('errors.nameRequired'));
+      if (!compact) setStep(1);
+      return;
+    }
+    if (name.trim().length < 2) {
+      setError(t('errors.nameMin'));
+      if (!compact) setStep(1);
+      return;
+    }
     const normalized = normalizePhone(phone);
     if (!PHONE_REGEX.test(normalized)) {
       setError(t('errors.phoneInvalid'));
-      setStep(1);
+      if (!compact) setStep(1);
       return;
     }
     if (message.length > 1000) {
@@ -217,16 +234,20 @@ export function LeadForm({
   return (
     <form onSubmit={handleSubmit} className="space-y-4" noValidate>
       {/* Step Indicator */}
-      <div className="flex items-center justify-between text-xs font-semibold text-[#64748B]">
-        <span>{t('stepOf', { step, total: 2 })}</span>
-        <span className="text-[#1D4ED8]">{step === 1 ? t('step1Title') : t('step2Title')}</span>
-      </div>
-      <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
-        <div
-          className="h-full bg-[#1D4ED8] transition-all duration-300"
-          style={{ width: step === 1 ? '50%' : '100%' }}
-        />
-      </div>
+      {!compact ? (
+        <>
+          <div className="flex items-center justify-between text-xs font-semibold text-[#64748B]">
+            <span>{t('stepOf', { step, total: 2 })}</span>
+            <span className="text-[#1D4ED8]">{step === 1 ? t('step1Title') : t('step2Title')}</span>
+          </div>
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+            <div
+              className="h-full bg-[#1D4ED8] transition-all duration-300"
+              style={{ width: step === 1 ? '50%' : '100%' }}
+            />
+          </div>
+        </>
+      ) : null}
 
       {/* Honeypot */}
       <div
@@ -245,7 +266,105 @@ export function LeadForm({
         />
       </div>
 
-      {step === 1 ? (
+      {compact ? (
+        <div className="space-y-3.5">
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+            <div>
+              <label htmlFor="lead-compact-name" className="mb-1 block text-sm font-medium text-[#1E293B]">
+                {t('name')} *
+              </label>
+              <input
+                id="lead-compact-name"
+                name="name"
+                type="text"
+                required
+                maxLength={100}
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder={t('namePlaceholder')}
+                className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-base text-[#1E293B] outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/20"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="lead-compact-phone" className="mb-1 block text-sm font-medium text-[#1E293B]">
+                {t('phone')} *
+              </label>
+              <input
+                id="lead-compact-phone"
+                name="phone"
+                type="tel"
+                required
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder={t('phonePlaceholder')}
+                className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-base text-[#1E293B] outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/20"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label htmlFor="lead-compact-direction" className="mb-1 block text-sm font-medium text-[#1E293B]">
+              {t('direction')}
+            </label>
+            <select
+              id="lead-compact-direction"
+              name="direction"
+              value={direction}
+              onChange={(e) => setDirection(e.target.value)}
+              className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-base text-[#1E293B] outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/20"
+            >
+              <option value="">{t('directionPlaceholder')}</option>
+              {CANONICAL_DIRECTION_SLUGS.map((slug) => (
+                <option key={slug} value={slug}>
+                  {tc(`directions.${slug}`)}
+                </option>
+              ))}
+              <option value="other">{tc('directions.other')}</option>
+            </select>
+          </div>
+
+          <label className="flex cursor-pointer items-start gap-2.5 text-sm text-[#1E293B]">
+            <input
+              type="checkbox"
+              name="privacyAccepted"
+              checked={privacyAccepted}
+              onChange={(e) => setPrivacyAccepted(e.target.checked)}
+              className="mt-0.5 h-5 w-5 shrink-0 rounded border-slate-300 text-[#059669] focus:ring-[#059669]"
+            />
+            <span>
+              {t('privacyLabel')}{' '}
+              <Link href="/privacy" className="font-medium text-[#1D4ED8] underline hover:text-[#0284C7]">
+                ({t('privacyLinkText')})
+              </Link>{' '}
+              *
+            </span>
+          </label>
+
+          <TurnstileWidget onToken={handleTurnstileToken} />
+
+          {error ? (
+            <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+              {error}
+            </p>
+          ) : null}
+
+          <button
+            type="submit"
+            disabled={isSubmitting || !hydrated}
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#059669] px-5 py-2.5 text-base font-semibold text-white hover:bg-[#047857] disabled:opacity-60 transition-colors cursor-pointer"
+          >
+            {isSubmitting ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" />
+                <span>{t('submitting')}</span>
+              </>
+            ) : (
+              <span>{t('submit')}</span>
+            )}
+          </button>
+        </div>
+      ) : step === 1 ? (
         <div className="space-y-3.5">
           <div>
             <label htmlFor="lead-name" className="mb-1 block text-sm font-medium text-[#1E293B]">
@@ -349,8 +468,9 @@ export function LeadForm({
 
           <button
             type="button"
+            disabled={!hydrated}
             onClick={handleNextStep}
-            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#1D4ED8] px-5 py-2.5 text-base font-semibold text-white hover:bg-[#0284C7] transition-colors cursor-pointer"
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#1D4ED8] px-5 py-2.5 text-base font-semibold text-white hover:bg-[#0284C7] disabled:opacity-60 transition-colors cursor-pointer"
           >
             <span>{tc('continue')}</span>
             <ArrowRight className="h-4 w-4" />
@@ -445,7 +565,7 @@ export function LeadForm({
 
             <button
               type="submit"
-              disabled={isSubmitting}
+              disabled={isSubmitting || !hydrated}
               className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-lg bg-[#059669] px-5 py-2.5 text-base font-semibold text-white hover:bg-[#047857] disabled:opacity-60 transition-colors cursor-pointer"
             >
               {isSubmitting ? (

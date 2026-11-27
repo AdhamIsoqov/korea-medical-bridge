@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import {
   BarChart3,
   BookOpen,
@@ -36,7 +36,6 @@ const NAV_ITEMS = [
 
 export function AdminSidebar({ mobileOpen, onCloseMobile }: AdminSidebarProps) {
   const pathname = usePathname();
-  const router = useRouter();
   const [loggingOut, setLoggingOut] = useState(false);
 
   const handleLogout = async () => {
@@ -46,8 +45,7 @@ export function AdminSidebar({ mobileOpen, onCloseMobile }: AdminSidebarProps) {
     } finally {
       setLoggingOut(false);
       onCloseMobile();
-      router.push('/admin/login');
-      router.refresh();
+      window.location.assign('/admin/login');
     }
   };
 

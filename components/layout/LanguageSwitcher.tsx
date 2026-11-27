@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { ChevronDown, Globe } from 'lucide-react';
-import { usePathname, useRouter } from '@/i18n/routing';
+import { usePathname } from '@/i18n/routing';
 import { LOCALES, Locale } from '@/lib/i18n-helpers';
 
 const LOCALE_SHORT: Record<Locale, string> = {
@@ -16,7 +16,6 @@ const LOCALE_SHORT: Record<Locale, string> = {
 export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
   const currentLocale = useLocale() as Locale;
   const pathname = usePathname();
-  const router = useRouter();
   const t = useTranslations('nav');
   const [open, setOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
@@ -42,8 +41,11 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
   const switchLocale = (targetLocale: Locale) => {
     document.cookie = `NEXT_LOCALE=${targetLocale}; path=/; max-age=31536000; SameSite=Lax`;
     const search = typeof window !== 'undefined' ? window.location.search : '';
-    router.replace(`${pathname}${search}`, { locale: targetLocale });
+    const targetPath = pathname === '/' ? '' : pathname;
     setOpen(false);
+    if (typeof window !== 'undefined') {
+      window.location.assign(`/${targetLocale}${targetPath}${search}`);
+    }
   };
 
   if (compact) {

@@ -11,5 +11,6 @@ public/uploads/*
 !public/uploads/.gitkeep
 playwright-report/
 test-results/
+.playwright-cache/
 *.tsbuildinfo
 next-env.d.ts

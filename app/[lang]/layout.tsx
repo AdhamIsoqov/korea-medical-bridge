@@ -9,6 +9,7 @@ import { LeadModal } from '@/components/forms/LeadModal';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { FloatingWidget } from '@/components/layout/FloatingWidget';
+import { HtmlLangSync } from '@/components/layout/HtmlLangSync';
 
 export default async function LangLayout({
   children,
@@ -32,10 +33,11 @@ export default async function LangLayout({
 
   return (
     <NextIntlClientProvider locale={lang} messages={messages}>
+      <HtmlLangSync lang={lang} />
       <LeadModalProvider>
         <div className="flex min-h-screen flex-col">
           <Header />
-          <main className="flex-1">{children}</main>
+          <div className="flex flex-1 flex-col">{children}</div>
           <Footer lang={lang} settings={settings} />
         </div>
         <FloatingWidget
