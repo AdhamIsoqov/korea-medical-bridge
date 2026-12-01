@@ -105,21 +105,22 @@ export async function GET(req: NextRequest) {
   });
 }
 
-const SAFE_EXTERNAL_URL_KEYS = new Set([
-  'telegram_url',
-  'whatsapp_url',
-  'kakao_url',
-  'google_maps_link',
-  'kakao_maps_link',
-]);
+const SAFE_MESSENGER_URL_KEYS = new Set(['telegram_url', 'whatsapp_url', 'kakao_url']);
+const SAFE_HTTP_URL_KEYS = new Set(['google_maps_link', 'kakao_maps_link']);
 
-function isSafeExternalSettingUrl(val: string): boolean {
+function isSafeExternalSettingUrl(key: string, val: string): boolean {
   const trimmed = val.trim();
   if (!trimmed) return true;
   if (/^(javascript|data|vbscript):/i.test(trimmed)) return false;
   try {
     const parsed = new URL(trimmed);
-    return parsed.protocol === 'https:' || parsed.protocol === 'http:' || parsed.protocol === 'tg:';
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return true;
+    }
+    if (SAFE_MESSENGER_URL_KEYS.has(key) && parsed.protocol === 'tg:') {
+      return true;
+    }
+    return false;
   } catch {
     return false;
   }
@@ -142,47 +143,15 @@ export async function PUT(req: NextRequest) {
   }
 
   const s = parsed.data;
-  const urlKeys = [
-    'telegram_url',
-    'whatsapp_url',
-    'kakao_url',
-    'google_maps_link',
-    'kakao_maps_link',
-  ] as const;
-
-  for (const uKey of urlKeys) {
-    const rawVal = s[uKey];
-    if (typeof rawVal === 'string' && rawVal.trim().length > 0) {
-      try {
-        const parsedUrl = new URL(rawVal.trim());
-        if (parsedUrl.protocol !== 'https:' && parsedUrl.protocol !== 'http:') {
-          return NextResponse.json(
-            {
-              success: false,
-              error: 'Validatsiya xatosi',
-              errors: { [uKey]: 'Faqat http:// yoki https:// havolalar ruxsat etiladi' },
-            },
-            { status: 422 }
-          );
-        }
-      } catch {
-        return NextResponse.json(
-          {
-            success: false,
-            error: 'Validatsiya xatosi',
-            errors: { [uKey]: 'Noto‘g‘ri havola formati' },
-          },
-          { status: 422 }
-        );
-      }
-    }
-  }
   const entries: Array<{ key: string; value: string }> = [];
 
   for (const key of STRING_KEYS) {
     const val = s[key];
     if (val === undefined) continue;
-    if (SAFE_EXTERNAL_URL_KEYS.has(key) && !isSafeExternalSettingUrl(val)) {
+    if (
+      (SAFE_MESSENGER_URL_KEYS.has(key) || SAFE_HTTP_URL_KEYS.has(key)) &&
+      !isSafeExternalSettingUrl(key, val)
+    ) {
       return NextResponse.json(
         {
           success: false,

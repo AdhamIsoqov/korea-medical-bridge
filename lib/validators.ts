@@ -8,7 +8,7 @@ import {
   StatItemSchema,
 } from './serializers';
 
-const isSafeUrlOrPath = (val: string | undefined): boolean => {
+const isSafeUrlOrPath = (val: string | null | undefined): boolean => {
   if (!val || !val.trim()) return true;
   const trimmed = val.trim().toLowerCase();
   if (
@@ -103,7 +103,7 @@ export const directionSchema = z.object({
     .min(2)
     .max(80)
     .regex(/^[a-z0-9-]+$/),
-  coverImage: z.string().trim().max(500).default(''),
+  coverImage: z.string().trim().max(500).refine(isSafeUrlOrPath, 'Unsafe URL').default(''),
   sortOrder: z.coerce.number().int().min(0).max(9999).default(0),
   isActive: z.boolean().default(true),
   name_uz: z.string().trim().min(1).max(150),
@@ -174,8 +174,15 @@ export const articleSchema = z.object({
     .max(120)
     .regex(/^[a-z0-9-]+$/),
   category: z.enum(ARTICLE_CATEGORIES).default('article'),
-  coverImage: z.string().trim().max(500).default(''),
-  youtubeUrl: z.string().trim().max(500).nullable().optional().or(z.literal('')),
+  coverImage: z.string().trim().max(500).refine(isSafeUrlOrPath, 'Unsafe URL').default(''),
+  youtubeUrl: z
+    .string()
+    .trim()
+    .max(500)
+    .nullable()
+    .optional()
+    .or(z.literal(''))
+    .refine(isSafeUrlOrPath, 'Unsafe URL'),
   authorName: z.string().trim().max(120).default(''),
   isPublished: z.boolean().default(false),
   publishedAt: z.string().nullable().optional(),
@@ -205,9 +212,16 @@ export const reviewSchema = z.object({
   directionSlug: z.string().trim().min(1).max(80),
   resultImages: z.preprocess(
     (val) => (typeof val === 'string' ? parseStringArray(val) : val),
-    z.array(z.string()).max(4).default([])
+    z.array(z.string().refine(isSafeUrlOrPath, 'Unsafe URL')).max(4).default([])
   ),
-  videoUrl: z.string().trim().max(500).nullable().optional().or(z.literal('')),
+  videoUrl: z
+    .string()
+    .trim()
+    .max(500)
+    .nullable()
+    .optional()
+    .or(z.literal(''))
+    .refine(isSafeUrlOrPath, 'Unsafe URL'),
   reviewDate: z.string().optional(),
   isPublished: z.boolean().default(true),
   sortOrder: z.coerce.number().int().min(0).max(9999).default(0),
@@ -219,8 +233,15 @@ export const reviewSchema = z.object({
 
 export const clinicSchema = z.object({
   name: z.string().trim().min(1).max(160),
-  logo: z.string().trim().max(500).default(''),
-  websiteUrl: z.string().trim().max(500).nullable().optional().or(z.literal('')),
+  logo: z.string().trim().max(500).refine(isSafeUrlOrPath, 'Unsafe URL').default(''),
+  websiteUrl: z
+    .string()
+    .trim()
+    .max(500)
+    .nullable()
+    .optional()
+    .or(z.literal(''))
+    .refine(isSafeUrlOrPath, 'Unsafe URL'),
   directionSlugs: z.preprocess(
     (val) => (typeof val === 'string' ? parseStringArray(val) : val),
     z.array(z.string()).default([])
@@ -238,7 +259,7 @@ export const clinicSchema = z.object({
 });
 
 export const teamMemberSchema = z.object({
-  photo: z.string().trim().max(500).default(''),
+  photo: z.string().trim().max(500).refine(isSafeUrlOrPath, 'Unsafe URL').default(''),
   sortOrder: z.coerce.number().int().min(0).max(9999).default(0),
   isActive: z.boolean().default(true),
   name_uz: z.string().trim().min(1).max(120),

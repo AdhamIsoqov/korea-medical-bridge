@@ -1,3 +1,5 @@
+import { parseStringArray } from './serializers';
+
 export const LOCALES = ['uz', 'ru', 'en', 'ko'] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = 'uz';
@@ -35,6 +37,29 @@ export function getLocalizedField<T extends Record<string, unknown>>(
     }
   }
   return '';
+}
+
+export function getLocalizedStringArray<T extends Record<string, unknown>>(
+  record: T | null | undefined,
+  baseField: string,
+  lang: Locale
+): string[] {
+  if (!record) return [];
+  const fallbackOrder: Locale[] = [lang, 'uz', 'ru', 'en', 'ko'];
+  const seen = new Set<Locale>();
+
+  for (const l of fallbackOrder) {
+    if (seen.has(l)) continue;
+    seen.add(l);
+    const raw = record[`${baseField}_${l}`];
+    if (typeof raw === 'string') {
+      const parsed = parseStringArray(raw);
+      if (parsed.length > 0) {
+        return parsed;
+      }
+    }
+  }
+  return [];
 }
 
 const UZ_MONTHS = [

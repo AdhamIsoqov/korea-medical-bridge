@@ -114,3 +114,46 @@ export function sanitizePlainText(text: string): string {
   if (!text || typeof text !== 'string') return '';
   return sanitizeHtml(text, { allowedTags: [], allowedAttributes: {} }).trim();
 }
+
+export function resolveSafeImageSrc(
+  src: string | null | undefined,
+  fallback = ''
+): string {
+  if (!src || typeof src !== 'string') return fallback;
+  const trimmed = src.trim();
+  if (!trimmed) return fallback;
+  if (trimmed.startsWith('/') && !trimmed.startsWith('//')) {
+    return trimmed;
+  }
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return trimmed;
+    }
+  } catch {
+    return fallback;
+  }
+  return fallback;
+}
+
+export function toSafeExternalHref(
+  url: string | null | undefined,
+  fallback = '#',
+  opts?: { allowTelegramScheme?: boolean }
+): string {
+  if (!url || typeof url !== 'string') return fallback;
+  const trimmed = url.trim();
+  if (!trimmed) return fallback;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return trimmed;
+    }
+    if (opts?.allowTelegramScheme && parsed.protocol === 'tg:') {
+      return trimmed;
+    }
+  } catch {
+    return fallback;
+  }
+  return fallback;
+}
