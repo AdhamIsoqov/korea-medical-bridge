@@ -1,16 +1,215 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* ============================================================================
+   KMB Design System — Design Foundation (Phase 1)
+   Three-layer token architecture: primitive -> semantic -> component.
+   Source of truth: docs/FRONTEND_REDESIGN_MASTER_PLAN.md, section 6.
+
+   Rules:
+   - Raw hex values live ONLY here (in primitives), never in components.
+   - Semantic tokens reference primitives; components reference semantics
+     (via Tailwind utilities mapped in @theme inline below, or var()).
+   - Legacy tokens (--color-brand-*, --color-ink, ...) are kept unchanged
+     during Phase 1 so existing pages render pixel-identical; migration to
+     the new semantic layer happens in later phases.
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------ 6.1 Primitive palette */
+  --kmb-raw-navy-900: #0B3B5C; /* brand deep navy */
+  --kmb-raw-navy-800: #12496E; /* navy hover */
+  --kmb-raw-blue-600: #0B6BCB; /* action */
+  --kmb-raw-blue-700: #0959A8; /* action hover */
+  --kmb-raw-blue-50: #EAF2FB; /* action surface */
+  --kmb-raw-teal-600: #0E8F7E; /* accent (background/icon only, never white text) */
+  --kmb-raw-teal-50: #E7F4F2; /* accent surface */
+  --kmb-raw-ink-900: #10222E; /* primary text */
+  --kmb-raw-ink-600: #5A6B78; /* secondary text */
+  --kmb-raw-line-200: #DCE5EC; /* border */
+  --kmb-raw-line-300: #C6D2DB; /* border hover (spec 19.2) */
+  --kmb-raw-surface-50: #F2F6FA; /* section / input background */
+  --kmb-raw-amber-100: #FEF3C7; /* warning */
+  --kmb-raw-red-600: #C2372C; /* danger */
+  --kmb-raw-green-600: #1F7A4D; /* success */
+  --kmb-raw-white: #FFFFFF;
+  --kmb-raw-black: #0A0F14;
+
+  /* Legacy visual-parity value: keeps the current body text color until
+     later phases migrate components to the new semantic layer. */
+  --kmb-color-legacy-ink: #1E293B;
+
+  /* ------------------------------------------------ 6.2 Semantic tokens */
+  --kmb-color-bg: var(--kmb-raw-white);
+  --kmb-color-bg-subtle: var(--kmb-raw-surface-50);
+  --kmb-color-fg: var(--kmb-raw-ink-900);
+  --kmb-color-fg-muted: var(--kmb-raw-ink-600);
+  --kmb-color-border: var(--kmb-raw-line-200);
+  --kmb-color-primary: var(--kmb-raw-navy-900);
+  --kmb-color-action: var(--kmb-raw-blue-600);
+  --kmb-color-action-hover: var(--kmb-raw-blue-700);
+  --kmb-color-action-subtle: var(--kmb-raw-blue-50);
+  --kmb-color-accent: var(--kmb-raw-teal-600);
+  --kmb-color-accent-subtle: var(--kmb-raw-teal-50);
+  --kmb-color-danger: var(--kmb-raw-red-600);
+  --kmb-color-success: var(--kmb-raw-green-600);
+  --kmb-color-warning: var(--kmb-raw-amber-100);
+  --kmb-color-focus: var(--kmb-raw-blue-600);
+  --kmb-color-on-primary: var(--kmb-raw-white);
+
+  /* --------------------------------- 6.3 Spacing / layout / radius / etc. */
+  /* Spacing scale (4px base) */
+  --kmb-space-1: 4px;
+  --kmb-space-2: 8px;
+  --kmb-space-3: 12px;
+  --kmb-space-4: 16px;
+  --kmb-space-5: 24px;
+  --kmb-space-6: 32px;
+  --kmb-space-7: 48px;
+  --kmb-space-8: 64px;
+  --kmb-space-9: 96px;
+  --kmb-space-10: 120px;
+
+  /* Section rhythm and container */
+  --kmb-section-py: clamp(48px, 6vw, 96px);
+  --kmb-container: 1200px;
+  --kmb-container-wide: 1440px;
+  --kmb-container-gutter: clamp(16px, 4vw, 40px);
+
+  /* Radius scale */
+  --kmb-radius-xs: 4px;
+  --kmb-radius-sm: 12px;
+  --kmb-radius-md: 16px;
+  --kmb-radius-lg: 20px;
+  --kmb-radius-pill: 9999px;
+
+  /* Elevation */
+  --kmb-shadow-sm: 0 1px 2px rgba(16, 34, 46, 0.06);
+  --kmb-shadow-md: 0 8px 24px rgba(16, 34, 46, 0.1);
+  --kmb-shadow-lg: 0 24px 48px rgba(16, 34, 46, 0.16);
+
+  /* Hairline */
+  --kmb-hairline: 1px solid var(--kmb-color-border);
+
+  /* Z-index ladder (matches existing values: z-40 / z-[1000] / z-[1100] / z-[1200]) */
+  --kmb-z-header: 40;
+  --kmb-z-sticky-bar: 50;
+  --kmb-z-float: 1000;
+  --kmb-z-modal: 1100;
+  --kmb-z-lightbox: 1200;
+  --kmb-z-toast: 1300;
+
+  /* Motion */
+  --kmb-dur-fast: 120ms;
+  --kmb-dur-base: 200ms;
+  --kmb-dur-slow: 320ms;
+  --kmb-dur-reveal: 640ms;
+  --kmb-ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --kmb-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Focus */
+  --kmb-focus-ring: 0 0 0 3px
+    color-mix(in srgb, var(--kmb-color-focus) 45%, transparent);
+  --kmb-focus-ring-soft: 0 0 0 3px rgba(11, 107, 203, 0.18); /* input focus ring (spec 19.2) */
+
+  /* Header height (mobile 64px / lg 88px) */
+  --kmb-header-h: 64px;
+
+  /* ------------------------------------------------ 6.4 Typography tokens */
+  /* Single-family strategy: Inter (latin + cyrillic, loaded in app/layout.tsx)
+     + Noto Sans KR fallback for Korean. The reference-family alternative
+     (Plus Jakarta Sans) was evaluated and rejected: Google Fonts serves no
+     basic-cyrillic subset for it, which would render the whole `ru` locale
+     in a fallback font. The phantom 'Pretendard' entry is removed (the file
+     never existed in the project; audit PERF-06). */
+  --kmb-font-sans: var(--font-inter), var(--font-korean), -apple-system,
+    BlinkMacSystemFont, system-ui, sans-serif;
+  --kmb-font-kr: var(--font-korean), var(--font-inter), sans-serif;
+
+  --kmb-fs-display: clamp(2.25rem, 1.6rem + 3.2vw, 4rem);
+  --kmb-fs-h1: clamp(1.875rem, 1.5rem + 1.6vw, 2.75rem);
+  --kmb-fs-h2: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+  --kmb-fs-h3: 1.25rem;
+  --kmb-fs-body-lg: 1.125rem;
+  --kmb-fs-body: 1rem;
+  --kmb-fs-sm: 0.875rem;
+  --kmb-fs-xs: 0.75rem;
+
+  --kmb-lh-tight: 1.05;
+  --kmb-lh-snug: 1.2;
+  --kmb-lh-normal: 1.5;
+  --kmb-lh-relaxed: 1.65;
+
+  --kmb-tracking-tight: -0.02em;
+  --kmb-tracking-wide: 0.08em;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --kmb-header-h: 88px;
+  }
+}
+
+/* Tailwind 4 theme mapping. Only NEW token names are mapped here so that
+   existing utilities and pages keep their current appearance (Phase 1 is
+   appearance-neutral). Tailwind default radius/shadow scales are NOT
+   overridden; KMB scales are exposed under `kmb-*` names. */
 @theme inline {
-  --color-brand-blue: #1D4ED8;
-  --color-brand-accent: #0284C7;
+  /* Legacy brand layer (kept until later phases migrate components) */
+  --color-brand-blue: #1d4ed8;
+  --color-brand-accent: #0284c7;
   --color-brand-emerald: #059669;
   --color-brand-emerald-dark: #047857;
-  --color-surface-sky: #F0F9FF;
-  --color-ink: #1E293B;
-  --color-muted: #64748B;
-  --color-warning: #FEF9C3;
-  --font-sans: var(--font-inter), 'Pretendard', var(--font-korean), -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --color-surface-sky: #f0f9ff;
+  --color-ink: #1e293b;
+  --color-muted: #64748b;
+  --color-warning: #fef9c3;
+
+  --font-sans: var(--font-inter), var(--font-korean), -apple-system,
+    BlinkMacSystemFont, system-ui, sans-serif;
+
+  /* New semantic color utilities: bg-action, text-fg, border-border, ... */
+  --color-bg: var(--kmb-color-bg);
+  --color-bg-subtle: var(--kmb-color-bg-subtle);
+  --color-fg: var(--kmb-color-fg);
+  --color-fg-muted: var(--kmb-color-fg-muted);
+  --color-border: var(--kmb-color-border);
+  --color-primary: var(--kmb-color-primary);
+  --color-action: var(--kmb-color-action);
+  --color-action-hover: var(--kmb-color-action-hover);
+  --color-action-subtle: var(--kmb-color-action-subtle);
+  --color-accent: var(--kmb-color-accent);
+  --color-accent-subtle: var(--kmb-color-accent-subtle);
+  --color-danger: var(--kmb-color-danger);
+  --color-success: var(--kmb-color-success);
+  --color-on-primary: var(--kmb-color-on-primary);
+
+  /* Radius utilities: rounded-kmb-sm, rounded-kmb-md, ... */
+  --radius-kmb-xs: var(--kmb-radius-xs);
+  --radius-kmb-sm: var(--kmb-radius-sm);
+  --radius-kmb-md: var(--kmb-radius-md);
+  --radius-kmb-lg: var(--kmb-radius-lg);
+  --radius-kmb-pill: var(--kmb-radius-pill);
+
+  /* Shadow utilities: shadow-kmb-sm, shadow-kmb-md, shadow-kmb-lg */
+  --shadow-kmb-sm: var(--kmb-shadow-sm);
+  --shadow-kmb-md: var(--kmb-shadow-md);
+  --shadow-kmb-lg: var(--kmb-shadow-lg);
+
+  /* Font-size utilities: text-display, text-h1, text-h2, ... */
+  --text-display: var(--kmb-fs-display);
+  --text-display--line-height: var(--kmb-lh-tight);
+  --text-display--letter-spacing: var(--kmb-tracking-tight);
+  --text-h1: var(--kmb-fs-h1);
+  --text-h1--line-height: var(--kmb-lh-snug);
+  --text-h2: var(--kmb-fs-h2);
+  --text-h2--line-height: 1.25;
+  --text-h3: var(--kmb-fs-h3);
+  --text-h3--line-height: 1.3;
+  --text-body-lg: var(--kmb-fs-body-lg);
+  --text-body-lg--line-height: 1.6;
+  --text-sm: var(--kmb-fs-sm);
+  --text-xs: var(--kmb-fs-xs);
 }
 
 html {
@@ -21,10 +220,26 @@ html {
 
 body {
   overflow-x: clip;
-  font-family: var(--font-inter), 'Pretendard', var(--font-korean), -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  color: #1E293B;
-  background-color: #FFFFFF;
+  font-family: var(--font-inter), var(--font-korean), -apple-system,
+    BlinkMacSystemFont, system-ui, sans-serif;
+  color: var(--kmb-color-legacy-ink);
+  background-color: var(--kmb-color-bg);
   -webkit-font-smoothing: antialiased;
+}
+
+/* ------------------------------------------------- M1.5 Global focus ring.
+   :where() keeps specificity at zero so element-specific focus styles
+   (e.g. Tailwind focus:ring-* on inputs) still win when they define their
+   own appearance. Outline property avoids clashing with box-shadow rings. */
+:where(*):focus-visible {
+  outline: 2px solid var(--kmb-color-focus);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------- M1.7 Korean typography */
+[lang="ko"] {
+  line-height: 1.75;
+  word-break: keep-all;
 }
 
 @keyframes kmb-marquee {
@@ -44,4 +259,25 @@ body {
 
 .animate-kmb-marquee:hover {
   animation-play-state: paused;
+}
+
+/* ------------------------------------------------- M1.6 Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Infinite marquee must stop completely */
+  .animate-kmb-marquee {
+    animation: none !important;
+  }
 }
