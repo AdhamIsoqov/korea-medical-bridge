@@ -4,6 +4,7 @@
     "brandShort": "KMB",
     "slogan": "Sog'lig'ingiz yo'lida ishonchli ko'prik",
     "freeConsultation": "Bepul maslahat",
+    "skipToContent": "Asosiy kontentga o‘tish",
     "learnMore": "Batafsil",
     "readMore": "O'qish",
     "backToHome": "Bosh sahifaga qaytish",
@@ -63,7 +64,8 @@
       "ru": "РУ",
       "en": "EN",
       "ko": "한국어"
-    }
+    },
+    "mainNavLabel": "Asosiy navigatsiya"
   },
   "footer": {
     "companyDesc": "Janubiy Koreyaning yetakchi shifoxonalarida tekshiruv va davolanishni muvofiqlashtiruvchi rasmiy tibbiy turizm agentligi.",
@@ -75,7 +77,8 @@
     "addressLabel": "Manzil",
     "copyright": "© 2026 K-Travel Agency | Korea Medical Bridge (KMB). Barcha huquqlar himoyalangan.",
     "privacyPolicy": "Maxfiylik siyosati",
-    "partnersLink": "Hamkorlar (B2B)"
+    "partnersLink": "Hamkorlar (B2B)",
+    "workHours": "Ish vaqti"
   },
   "disclaimer": {
     "title": "Tibbiy ogohlantirish",

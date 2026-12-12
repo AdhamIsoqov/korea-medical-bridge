@@ -65,7 +65,7 @@ export default async function AboutPage({
   }));
 
   return (
-    <main className="flex-1">
+    <main id="main" className="flex-1">
       {/* Hero */}
       <section className="bg-gradient-to-br from-[#1D4ED8] to-[#0284C7] py-12 text-white sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

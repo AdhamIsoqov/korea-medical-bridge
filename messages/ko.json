@@ -4,6 +4,7 @@
     "brandShort": "KMB",
     "slogan": "건강을 위한 든든한 다리",
     "freeConsultation": "무료 상담",
+    "skipToContent": "본문으로 건너뛰기",
     "learnMore": "자세히 보기",
     "readMore": "더 보기",
     "backToHome": "홈으로 돌아가기",
@@ -63,7 +64,8 @@
       "ru": "РУ",
       "en": "EN",
       "ko": "한국어"
-    }
+    },
+    "mainNavLabel": "기본 탐색"
   },
   "footer": {
     "companyDesc": "대한민국 주요 병원의 건강검진, 진료 예약 및 다국어 의료 통역을 지원하는 정식 등록 외국인환자 유치 기관입니다.",
@@ -75,7 +77,8 @@
     "addressLabel": "주소",
     "copyright": "© 2026 K-Travel Agency | Korea Medical Bridge (KMB). All rights reserved.",
     "privacyPolicy": "개인정보처리방침",
-    "partnersLink": "파트너스 (B2B)"
+    "partnersLink": "파트너스 (B2B)",
+    "workHours": "운영 시간"
   },
   "disclaimer": {
     "title": "의료 면책 안내",

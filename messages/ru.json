@@ -4,6 +4,7 @@
     "brandShort": "KMB",
     "slogan": "Надёжный мост к вашему здоровью",
     "freeConsultation": "Бесплатная консультация",
+    "skipToContent": "Перейти к основному содержимому",
     "learnMore": "Подробнее",
     "readMore": "Читать",
     "backToHome": "На главную",
@@ -63,7 +64,8 @@
       "ru": "РУ",
       "en": "EN",
       "ko": "한국어"
-    }
+    },
+    "mainNavLabel": "Основная навигация"
   },
   "footer": {
     "companyDesc": "Официальное агентство медицинского туризма, координирующее диагностику и лечение в ведущих клиниках Южной Кореи.",
@@ -75,7 +77,8 @@
     "addressLabel": "Адрес",
     "copyright": "© 2026 K-Travel Agency | Korea Medical Bridge (KMB). Все права защищены.",
     "privacyPolicy": "Политика конфиденциальности",
-    "partnersLink": "Партнёрам (B2B)"
+    "partnersLink": "Партнёрам (B2B)",
+    "workHours": "Время работы"
   },
   "disclaimer": {
     "title": "Медицинское предупреждение",

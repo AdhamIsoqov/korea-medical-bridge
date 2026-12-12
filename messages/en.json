@@ -4,6 +4,7 @@
     "brandShort": "KMB",
     "slogan": "Your Health, Our Bridge",
     "freeConsultation": "Free Consultation",
+    "skipToContent": "Skip to main content",
     "learnMore": "Learn More",
     "readMore": "Read More",
     "backToHome": "Back to Home",
@@ -63,7 +64,8 @@
       "ru": "РУ",
       "en": "EN",
       "ko": "한국어"
-    }
+    },
+    "mainNavLabel": "Main navigation"
   },
   "footer": {
     "companyDesc": "An officially registered medical tourism facilitator coordinating diagnostics and care at leading South Korean hospitals.",
@@ -75,7 +77,8 @@
     "addressLabel": "Address",
     "copyright": "© 2026 K-Travel Agency | Korea Medical Bridge (KMB). All rights reserved.",
     "privacyPolicy": "Privacy Policy",
-    "partnersLink": "Partners (B2B)"
+    "partnersLink": "Partners (B2B)",
+    "workHours": "Working hours"
   },
   "disclaimer": {
     "title": "Medical Disclaimer",

@@ -127,7 +127,7 @@ export default async function ArticleDetailPage({
   return (
     <>
       <JsonLd data={articleJsonLd} />
-      <main className="flex-1">
+      <main id="main" className="flex-1">
 
       <article className="bg-white py-10 sm:py-14">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">

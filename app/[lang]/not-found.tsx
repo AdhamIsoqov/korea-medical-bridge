@@ -5,7 +5,7 @@ export default async function LangNotFound() {
   const t = await getTranslations('errors');
 
   return (
-    <main className="flex-1">
+    <main id="main" className="flex-1">
       <section className="mx-auto flex min-h-[60vh] max-w-3xl flex-col items-center justify-center px-4 py-16 text-center">
         <p className="text-6xl font-bold text-[#1D4ED8]">{t('notFoundCode')}</p>
         <h1 className="mt-4 text-2xl sm:text-3xl font-bold text-[#1E293B]">

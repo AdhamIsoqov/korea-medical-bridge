@@ -145,7 +145,7 @@ export default async function DirectionDetailPage({
   return (
     <>
       <JsonLd data={faqJsonLd} />
-      <main className="flex-1">
+      <main id="main" className="flex-1">
 
       {/* B.1. Hero Banner + Breadcrumb */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#1D4ED8] to-[#0284C7] py-12 text-white sm:py-16">

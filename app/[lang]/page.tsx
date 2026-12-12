@@ -146,7 +146,7 @@ export default async function HomePage({
   return (
     <>
       <JsonLd data={medicalOrgJsonLd} />
-      <main className="flex-1">
+      <main id="main" className="flex-1">
 
       {/* Blok 1: Hero */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#1D4ED8] via-[#0369A1] to-[#0284C7] text-white min-h-[60vh] lg:min-h-[75vh] flex items-center">

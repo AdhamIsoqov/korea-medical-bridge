@@ -39,7 +39,7 @@ export default async function PrivacyPage({
   const t = await getTranslations('privacy');
 
   return (
-    <main className="flex-1">
+    <main id="main" className="flex-1">
       <section className="bg-gradient-to-br from-[#1D4ED8] to-[#0284C7] py-12 text-white sm:py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1 text-xs font-semibold">

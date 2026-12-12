@@ -1,10 +1,12 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { ChevronDown, Globe } from 'lucide-react';
-import { usePathname } from '@/i18n/routing';
-import { LOCALES, Locale } from '@/lib/i18n-helpers';
+import { usePathname, Link } from '@/i18n/routing';
+import { useSearchParams } from 'next/navigation';
+import { Globe } from 'lucide-react';
+import { LOCALES, type Locale } from '@/lib/i18n-helpers';
+import { cn } from '@/components/ui/cn';
 
 const LOCALE_SHORT: Record<Locale, string> = {
   uz: 'O‘Z',
@@ -13,12 +15,29 @@ const LOCALE_SHORT: Record<Locale, string> = {
   ko: '한국어',
 };
 
+function useLocaleHref() {
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  return () => {
+    const qs = searchParams.toString();
+    const path = pathname || '/';
+    return qs ? `${path}?${qs}` : path;
+  };
+}
+
+/**
+ * Language switcher with soft navigation (plan 19.5, M2.6).
+ * Uses localized `Link`s with real `href="/{locale}/..."` attributes so the
+ * routes remain crawlable and keyboard-friendly; next-intl syncs the
+ * `NEXT_LOCALE` cookie during client navigation.
+ */
 export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
   const currentLocale = useLocale() as Locale;
   const pathname = usePathname();
   const t = useTranslations('nav');
   const [open, setOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
+  const getHref = useLocaleHref();
 
   useEffect(() => {
     if (!open) return;
@@ -38,15 +57,10 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
     };
   }, [open]);
 
-  const switchLocale = (targetLocale: Locale) => {
-    document.cookie = `NEXT_LOCALE=${targetLocale}; path=/; max-age=31536000; SameSite=Lax`;
-    const search = typeof window !== 'undefined' ? window.location.search : '';
-    const targetPath = pathname === '/' ? '' : pathname;
+  // Close the dropdown when the route changes (language switch or navigation)
+  useEffect(() => {
     setOpen(false);
-    if (typeof window !== 'undefined') {
-      window.location.assign(`/${targetLocale}${targetPath}${search}`);
-    }
-  };
+  }, [pathname]);
 
   if (compact) {
     return (
@@ -55,30 +69,38 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
           type="button"
           onClick={() => setOpen((prev) => !prev)}
           aria-expanded={open}
+          aria-haspopup="true"
           aria-label={t('languageLabel')}
-          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-0.5 sm:gap-1 rounded-lg border border-slate-200 bg-white px-1.5 sm:px-2 text-xs font-semibold text-[#1E293B] hover:border-[#1D4ED8] cursor-pointer"
+          className="inline-flex min-h-11 items-center justify-center gap-1 rounded-kmb-sm border border-border bg-white px-2 text-xs font-semibold text-fg transition-colors duration-[120ms] hover:border-action/40"
         >
-          <Globe className="h-3.5 w-3.5 text-[#1D4ED8]" />
+          <Globe className="h-3.5 w-3.5 text-action-hover" aria-hidden="true" />
           <span>{LOCALE_SHORT[currentLocale]}</span>
-          <ChevronDown className="h-3 w-3 text-[#64748B]" />
         </button>
 
         {open ? (
-          <div className="absolute right-0 mt-1.5 w-32 rounded-xl border border-slate-200 bg-white p-1 shadow-lg z-50">
+          <div
+            className="absolute right-0 z-[var(--kmb-z-float)] mt-1.5 w-36 rounded-kmb-md border border-border bg-white p-1 shadow-kmb-md"
+            role="menu"
+            aria-label={t('languageLabel')}
+          >
             {LOCALES.map((loc) => (
-              <button
+              <Link
                 key={loc}
-                type="button"
-                onClick={() => switchLocale(loc)}
-                className={`flex min-h-[44px] w-full items-center justify-between rounded-lg px-3 text-sm font-medium transition-colors cursor-pointer ${
+                role="menuitem"
+                href={getHref()}
+                locale={loc}
+                onClick={() => setOpen(false)}
+                aria-current={loc === currentLocale ? 'true' : undefined}
+                className={cn(
+                  'flex min-h-11 w-full items-center justify-between rounded-kmb-sm px-3 text-sm font-medium transition-colors duration-[120ms]',
                   loc === currentLocale
-                    ? 'bg-[#F0F9FF] text-[#1D4ED8] font-semibold'
-                    : 'text-[#1E293B] hover:bg-slate-50'
-                }`}
+                    ? 'bg-action-subtle font-semibold text-action-hover'
+                    : 'text-fg hover:bg-bg-subtle'
+                )}
               >
                 <span>{LOCALE_SHORT[loc]}</span>
-                <span className="text-[11px] uppercase text-[#64748B]">{loc}</span>
-              </button>
+                <span className="text-[11px] uppercase text-fg-muted">{loc}</span>
+              </Link>
             ))}
           </div>
         ) : null}
@@ -90,22 +112,23 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
     <div
       role="group"
       aria-label={t('languageLabel')}
-      className="inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5"
+      className="inline-flex items-center rounded-kmb-sm border border-border bg-bg-subtle p-0.5"
     >
       {LOCALES.map((loc) => (
-        <button
+        <Link
           key={loc}
-          type="button"
-          onClick={() => switchLocale(loc)}
+          href={getHref()}
+          locale={loc}
           aria-current={loc === currentLocale ? 'true' : undefined}
-          className={`min-h-[36px] rounded-md px-2 py-1 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+          className={cn(
+            'flex min-h-9 items-center whitespace-nowrap rounded-kmb-xs px-1.5 py-1 text-xs font-semibold transition-colors duration-[120ms]',
             loc === currentLocale
-              ? 'bg-[#1D4ED8] text-white shadow-xs'
-              : 'text-[#64748B] hover:text-[#1E293B]'
-          }`}
+              ? 'bg-primary text-[var(--kmb-color-on-primary)]'
+              : 'text-fg-muted hover:text-fg'
+          )}
         >
           {LOCALE_SHORT[loc]}
-        </button>
+        </Link>
       ))}
     </div>
   );

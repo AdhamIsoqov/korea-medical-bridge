@@ -81,7 +81,7 @@ export default async function LibraryPage({
   });
 
   return (
-    <main className="flex-1">
+    <main id="main" className="flex-1">
       <section className="bg-gradient-to-br from-[#1D4ED8] to-[#0284C7] py-12 text-white sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h1 className="text-3xl font-bold sm:text-4xl">{t('title')}</h1>
