@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { ArrowRight, Calendar, ChevronRight, Clock, ExternalLink, User } from 'lucide-react';
+import { ArrowRight, Calendar, Clock, ExternalLink, User } from 'lucide-react';
 import { Link } from '@/i18n/routing';
 import { prisma } from '@/lib/prisma';
 import {
@@ -18,6 +18,9 @@ import {
 } from '@/lib/sanitize';
 import { buildPageMetadata, getSiteBaseUrl, toAbsoluteUrl } from '@/lib/seo';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { PageHero } from '@/components/sections/PageHero';
+import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
+import { Container } from '@/components/ui/Container';
 import { OpenModalButton } from '@/components/public/OpenModalButton';
 
 export const dynamic = 'force-dynamic';
@@ -73,9 +76,9 @@ export default async function ArticleDetailPage({
     notFound();
   }
 
-  const [t, td, tc, relatedArticles] = await Promise.all([
+  const [t, tn, tc, relatedArticles] = await Promise.all([
     getTranslations('library'),
-    getTranslations('directions'),
+    getTranslations('nav'),
     getTranslations('common'),
     prisma.article.findMany({
       where: { isPublished: true, slug: { not: slug } },
@@ -129,33 +132,34 @@ export default async function ArticleDetailPage({
       <JsonLd data={articleJsonLd} />
       <main id="main" className="flex-1">
 
+      {/* Breadcrumbs (M4.5) — light strip directly above the hero, identical
+          placement on all four T6-A pages. Final crumb = localized DB title. */}
+      <Container className="pt-4">
+        <Breadcrumbs
+          items={[
+            { label: tn('home'), href: `/${lang}` },
+            { label: tn('library'), href: `/${lang}/library` },
+            { label: title },
+          ]}
+        />
+      </Container>
+
+      {/* Hero (M4.5 — plan 19.4 tone="media", single h1 owner). Category chip
+          becomes the eyebrow; DB coverImages are branded text tiles →
+          `imageTone="texture"` (aria-hidden, ~0.18 opacity + navy duotone
+          veil). No coverImage → plain navy band fallback. */}
+      <PageHero
+        tone="media"
+        eyebrow={t(`categories.${catKey}`)}
+        title={title}
+        bleedImage={article.coverImage || undefined}
+        imageTone={article.coverImage ? 'texture' : undefined}
+        className="bg-primary"
+      />
+
       <article className="bg-white py-10 sm:py-14">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          {/* Breadcrumb */}
-          <nav
-            aria-label="Breadcrumb"
-            className="mb-5 flex flex-wrap items-center gap-1.5 text-xs font-medium text-[#64748B] sm:text-sm"
-          >
-            <Link href="/" className="hover:text-[#1D4ED8]">
-              {td('breadcrumbHome')}
-            </Link>
-            <ChevronRight className="h-3.5 w-3.5" />
-            <Link href="/library" className="hover:text-[#1D4ED8]">
-              {t('title')}
-            </Link>
-            <ChevronRight className="h-3.5 w-3.5" />
-            <span className="truncate font-semibold text-[#1E293B]">{title}</span>
-          </nav>
-
-          {/* Category & Title */}
-          <span className="inline-flex rounded-full bg-[#F0F9FF] px-3.5 py-1 text-xs font-semibold text-[#1D4ED8]">
-            {t(`categories.${catKey}`)}
-          </span>
-
-          <h1 className="mt-3 text-2xl font-bold leading-tight text-[#1E293B] sm:text-4xl">
-            {title}
-          </h1>
-
+          {/* Meta row (kept on the light body — date / read time / author) */}
           <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-[#64748B]">
             <span className="inline-flex items-center gap-1.5">
               <Calendar className="h-4 w-4 text-[#0284C7]" />

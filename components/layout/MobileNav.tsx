@@ -2,9 +2,8 @@
 
 import { useEffect, useId, useRef } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { useSearchParams } from 'next/navigation';
 import { X } from 'lucide-react';
-import { Link, usePathname } from '@/i18n/routing';
+import { Link, usePathname, useRouter } from '@/i18n/routing';
 import { LOCALES, type Locale } from '@/lib/i18n-helpers';
 import { cn } from '@/components/ui/cn';
 import { IconButton } from '@/components/ui/IconButton';
@@ -41,7 +40,7 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
   const tc = useTranslations('common');
   const locale = useLocale() as Locale;
   const pathname = usePathname();
-  const searchParams = useSearchParams();
+  const router = useRouter();
   const { openModal } = useLeadModal();
 
   const panelRef = useRef<HTMLDivElement | null>(null);
@@ -55,12 +54,11 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
   // Close on route change (covers link navigation + language switch).
   // Only routeKey is a dependency: reacting to `open` would close the
   // drawer immediately after it opens.
-  const routeKey = `${pathname}?${searchParams.toString()}`;
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
   useEffect(() => {
     onCloseRef.current();
-  }, [routeKey]);
+  }, [pathname]);
 
   // Body scroll lock with scrollbar-width compensation (plan 19.3)
   useEffect(() => {
@@ -121,9 +119,16 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
     openModal({ sourcePage: pathname || '/' });
   };
 
-  const localeHref = () => {
-    const qs = searchParams.toString();
-    return qs ? `${pathname}?${qs}` : pathname || '/';
+  const switchLocale = (loc: Locale) => {
+    onCloseRef.current();
+    // Sync the document language immediately (see LanguageSwitcher)
+    document.documentElement.lang = loc;
+    const search = window.location.search;
+    if (search) {
+      // Preserve query parameters during soft locale navigation (M2.6)
+      router.replace(`${pathname || '/'}${search}`, { locale: loc });
+    }
+    // Without a query the Link's default client navigation runs as-is.
   };
 
   const localeLabels = t.raw('localeLabels') as Record<Locale, string>;
@@ -157,9 +162,9 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
         )}
       >
         <div className="flex h-[var(--kmb-header-h)] shrink-0 items-center justify-between border-b border-border px-4">
-          <h2 id={titleId} className="text-base font-semibold text-fg">
+          <p id={titleId} className="text-base font-semibold text-fg">
             {tc('siteName')}
-          </h2>
+          </p>
           <IconButton
             label={t('closeMenu')}
             icon={<X className="h-5 w-5" aria-hidden="true" />}
@@ -197,9 +202,9 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
               {LOCALES.map((loc) => (
                 <Link
                   key={loc}
-                  href={localeHref()}
+                  href={pathname || '/'}
                   locale={loc}
-                  onClick={onClose}
+                  onClick={() => switchLocale(loc)}
                   aria-current={loc === locale ? 'true' : undefined}
                   className={cn(
                     'flex min-h-11 items-center justify-center rounded-kmb-sm border px-3 text-sm font-semibold transition-colors duration-[120ms]',

@@ -10,6 +10,9 @@ import {
 } from '@/lib/i18n-helpers';
 import { sanitizePlainText } from '@/lib/sanitize';
 import { buildPageMetadata } from '@/lib/seo';
+import { PageHero } from '@/components/sections/PageHero';
+import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
+import { Container } from '@/components/ui/Container';
 import {
   LibraryCatalog,
   type SerializedArticleCard,
@@ -48,8 +51,9 @@ export default async function LibraryPage({
 
   setRequestLocale(lang);
 
-  const [t, sp, articles] = await Promise.all([
+  const [t, tn, sp, articles] = await Promise.all([
     getTranslations('library'),
+    getTranslations('nav'),
     searchParams,
     prisma.article.findMany({
       where: { isPublished: true },
@@ -82,14 +86,19 @@ export default async function LibraryPage({
 
   return (
     <main id="main" className="flex-1">
-      <section className="bg-gradient-to-br from-[#1D4ED8] to-[#0284C7] py-12 text-white sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h1 className="text-3xl font-bold sm:text-4xl">{t('title')}</h1>
-          <p className="mt-3 max-w-3xl text-base text-sky-100 sm:text-lg">
-            {t('subtitle')}
-          </p>
-        </div>
-      </section>
+      {/* Breadcrumbs (M4.4) — light strip directly above the hero, identical
+          placement on all four T6-A pages */}
+      <Container className="pt-4">
+        <Breadcrumbs
+          items={[
+            { label: tn('home'), href: `/${lang}` },
+            { label: t('title') },
+          ]}
+        />
+      </Container>
+
+      {/* Hero (M4.4 — plan 19.4 tone="light", single h1 owner) */}
+      <PageHero tone="light" title={t('title')} description={t('subtitle')} />
 
       <section className="bg-[#F0F9FF] py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

@@ -6,6 +6,9 @@ import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import { CANONICAL_DIRECTION_SLUGS } from '@/lib/i18n-helpers';
 import { useLeadModal } from '@/components/forms/LeadModalContext';
+import { Select } from '@/components/ui/Select';
+import { Button, buttonVariants } from '@/components/ui/Button';
+import { cn } from '@/components/ui/cn';
 
 export function TreatmentFinder() {
   const t = useTranslations('home');
@@ -22,18 +25,19 @@ export function TreatmentFinder() {
   return (
     <div
       data-testid="treatment-finder"
-      className="mb-10 rounded-2xl border border-sky-200 bg-white p-5 shadow-xs sm:p-6"
+      className="mb-10 rounded-kmb-lg border border-border bg-white p-5 shadow-kmb-sm sm:p-6"
     >
       <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#0284C7]">
-            <Compass className="h-4 w-4" />
+          <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[var(--kmb-tracking-wide)] text-action-hover">
+            <Compass className="h-4 w-4" aria-hidden="true" />
             <span>KMB</span>
           </div>
-          <h3 className="mt-0.5 text-lg font-bold text-[#1E293B] sm:text-xl">
+          {/* Contract: the finder owns the section heading inside its block */}
+          <h2 className="mt-0.5 text-h3 font-bold text-fg sm:text-xl">
             {t('finderTitle')}
-          </h3>
-          <p className="text-sm text-[#64748B]">{t('finderSubtitle')}</p>
+          </h2>
+          <p className="text-sm text-fg-muted">{t('finderSubtitle')}</p>
         </div>
       </div>
 
@@ -42,84 +46,84 @@ export function TreatmentFinder() {
         <div>
           <label
             htmlFor="finder-direction"
-            className="mb-1.5 block text-xs font-semibold text-[#1E293B]"
+            className="mb-1.5 block text-xs font-semibold text-fg"
           >
             {t('finderQ2')}
           </label>
-          <select
+          <Select
             id="finder-direction"
             value={direction}
             onChange={(e) => setDirection(e.target.value)}
-            className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-[#1E293B] outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/20"
           >
             {CANONICAL_DIRECTION_SLUGS.map((slug) => (
               <option key={slug} value={slug}>
                 {tc(`directions.${slug}`)}
               </option>
             ))}
-          </select>
+          </Select>
         </div>
 
         <div>
           <label
             htmlFor="finder-goal"
-            className="mb-1.5 block text-xs font-semibold text-[#1E293B]"
+            className="mb-1.5 block text-xs font-semibold text-fg"
           >
             {t('finderQ1')}
           </label>
-          <select
+          <Select
             id="finder-goal"
             value={goal}
             onChange={(e) => setGoal(e.target.value)}
-            className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-[#1E293B] outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/20"
           >
             <option value="checkup">{te('finderGoalCheckup')}</option>
             <option value="treatment">{te('finderGoalTreatment')}</option>
             <option value="consultation">{te('finderGoalConsultation')}</option>
-          </select>
+          </Select>
         </div>
 
         <div>
           <label
             htmlFor="finder-escort"
-            className="mb-1.5 block text-xs font-semibold text-[#1E293B]"
+            className="mb-1.5 block text-xs font-semibold text-fg"
           >
             {t('finderQ3')}
           </label>
-          <select
+          <Select
             id="finder-escort"
             value={escort}
             onChange={(e) => setEscort(e.target.value)}
-            className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-[#1E293B] outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/20"
           >
             <option value="yes">{te('finderEscortYes')}</option>
             <option value="no">{te('finderEscortNo')}</option>
-          </select>
+          </Select>
         </div>
       </div>
 
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <Link
           href={`/directions/${resolvedDirection}`}
-          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#1D4ED8] bg-[#F0F9FF] px-4 py-2 text-sm font-semibold text-[#1D4ED8] hover:bg-sky-100 transition-colors"
+          className={cn(
+            buttonVariants({ variant: 'secondary', size: 'md' }),
+            'w-full sm:w-auto'
+          )}
         >
           <span>{t('finderOpenDirection')}</span>
-          <ArrowRight className="h-4 w-4" />
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
 
-        <button
-          type="button"
+        <Button
+          size="md"
+          className="w-full bg-action hover:bg-action-hover sm:w-auto"
           onClick={() =>
             openModal({
               sourcePage: 'treatment-finder',
               direction: resolvedDirection,
             })
           }
-          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#059669] px-4 py-2 text-sm font-semibold text-white hover:bg-[#047857] transition-colors cursor-pointer"
         >
-          <CalendarCheck className="h-4 w-4" />
-          <span>{t('finderOpenModal')}</span>
-        </button>
+          <CalendarCheck className="h-4 w-4" aria-hidden="true" />
+          {t('finderOpenModal')}
+        </Button>
       </div>
     </div>
   );

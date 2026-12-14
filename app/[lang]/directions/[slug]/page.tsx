@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { ArrowRight, ChevronRight, MapPin, ShieldCheck } from 'lucide-react';
+import { ArrowRight, MapPin, ShieldCheck } from 'lucide-react';
 import { Link } from '@/i18n/routing';
 import { prisma } from '@/lib/prisma';
 import { getLocalizedField, isValidLocale, type Locale } from '@/lib/i18n-helpers';
@@ -11,6 +11,9 @@ import { parseFaqs, parseStringArray, type FaqItem } from '@/lib/serializers';
 import { sanitizeHtmlContent, sanitizePlainText } from '@/lib/sanitize';
 import { buildPageMetadata } from '@/lib/seo';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { PageHero } from '@/components/sections/PageHero';
+import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
+import { Container } from '@/components/ui/Container';
 import { FaqAccordion, type LocalizedFaqItem } from '@/components/public/FaqAccordion';
 import { LeadForm } from '@/components/forms/LeadForm';
 
@@ -101,8 +104,9 @@ export default async function DirectionDetailPage({
     notFound();
   }
 
-  const [t, te, settings, allClinics, otherDirections] = await Promise.all([
+  const [t, tn, te, settings, allClinics, otherDirections] = await Promise.all([
     getTranslations('directions'),
+    getTranslations('nav'),
     getTranslations('publicExtras'),
     getSiteSettingsSafe(),
     prisma.clinic.findMany({
@@ -147,43 +151,30 @@ export default async function DirectionDetailPage({
       <JsonLd data={faqJsonLd} />
       <main id="main" className="flex-1">
 
-      {/* B.1. Hero Banner + Breadcrumb */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#1D4ED8] to-[#0284C7] py-12 text-white sm:py-16">
-        {direction.coverImage ? (
-          <Image
-            src={direction.coverImage}
-            alt={title}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover opacity-20"
-          />
-        ) : null}
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <nav
-            aria-label="Breadcrumb"
-            className="mb-4 flex flex-wrap items-center gap-1.5 text-xs font-medium text-sky-100 sm:text-sm"
-          >
-            <Link href="/" className="hover:text-white underline-offset-2 hover:underline">
-              {t('breadcrumbHome')}
-            </Link>
-            <ChevronRight className="h-3.5 w-3.5" />
-            <Link
-              href="/directions"
-              className="hover:text-white underline-offset-2 hover:underline"
-            >
-              {t('breadcrumbList')}
-            </Link>
-            <ChevronRight className="h-3.5 w-3.5" />
-            <span className="text-white font-semibold">{title}</span>
-          </nav>
+      {/* Breadcrumbs (M4.2) — light strip directly above the hero, identical
+          placement on all four T6-A pages. Final crumb = localized DB title. */}
+      <Container className="pt-4">
+        <Breadcrumbs
+          items={[
+            { label: tn('home'), href: `/${lang}` },
+            { label: tn('directions'), href: `/${lang}/directions` },
+            { label: title },
+          ]}
+        />
+      </Container>
 
-          <h1 className="text-3xl font-bold sm:text-4xl">{title}</h1>
-          {shortDesc ? (
-            <p className="mt-3 max-w-3xl text-base text-sky-50 sm:text-lg">{shortDesc}</p>
-          ) : null}
-        </div>
-      </section>
+      {/* B.1. Hero Banner (M4.2 — plan 19.4 tone="media", single h1 owner).
+          DB coverImages are branded text tiles → `imageTone="texture"`
+          renders them as an aria-hidden ~0.18-opacity layer under a navy
+          duotone veil. No coverImage → plain navy band fallback. */}
+      <PageHero
+        tone="media"
+        title={title}
+        description={shortDesc || undefined}
+        bleedImage={direction.coverImage || undefined}
+        imageTone={direction.coverImage ? 'texture' : undefined}
+        className="bg-primary"
+      />
 
       {/* B.2. Rich Text Description */}
       <section className="bg-white py-12">

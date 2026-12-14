@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { usePathname, Link } from '@/i18n/routing';
-import { useSearchParams } from 'next/navigation';
+import { usePathname, useRouter, Link } from '@/i18n/routing';
 import { Globe } from 'lucide-react';
 import { LOCALES, type Locale } from '@/lib/i18n-helpers';
 import { cn } from '@/components/ui/cn';
@@ -15,29 +14,33 @@ const LOCALE_SHORT: Record<Locale, string> = {
   ko: '한국어',
 };
 
-function useLocaleHref() {
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-  return () => {
-    const qs = searchParams.toString();
-    const path = pathname || '/';
-    return qs ? `${path}?${qs}` : path;
-  };
-}
-
 /**
  * Language switcher with soft navigation (plan 19.5, M2.6).
- * Uses localized `Link`s with real `href="/{locale}/..."` attributes so the
- * routes remain crawlable and keyboard-friendly; next-intl syncs the
- * `NEXT_LOCALE` cookie during client navigation.
+ * Renders localized `Link`s with real `href="/{locale}/..."` attributes
+ * (crawlable, keyboard-friendly, E2E locator contract). Query parameters are
+ * preserved at click time via `router.replace` (avoids `useSearchParams`,
+ * keeping the header hydration-light).
  */
 export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
   const currentLocale = useLocale() as Locale;
   const pathname = usePathname();
+  const router = useRouter();
   const t = useTranslations('nav');
   const [open, setOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
-  const getHref = useLocaleHref();
+
+  const switchLocale = (loc: Locale) => {
+    setOpen(false);
+    // Sync the document language immediately (before the client navigation
+    // commits) so screen readers and head assertions see the new locale.
+    document.documentElement.lang = loc;
+    const search = window.location.search;
+    if (search) {
+      router.replace(`${pathname || '/'}${search}`, { locale: loc });
+    }
+    // Without a query the Link's default client navigation runs as-is;
+    // next-intl syncs the NEXT_LOCALE cookie on localized navigation.
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -57,7 +60,7 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
     };
   }, [open]);
 
-  // Close the dropdown when the route changes (language switch or navigation)
+  // Close the dropdown when the route changes
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
@@ -87,9 +90,11 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
               <Link
                 key={loc}
                 role="menuitem"
-                href={getHref()}
+                href={pathname || '/'}
                 locale={loc}
-                onClick={() => setOpen(false)}
+                onClick={() => {
+                  switchLocale(loc);
+                }}
                 aria-current={loc === currentLocale ? 'true' : undefined}
                 className={cn(
                   'flex min-h-11 w-full items-center justify-between rounded-kmb-sm px-3 text-sm font-medium transition-colors duration-[120ms]',
@@ -117,8 +122,9 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
       {LOCALES.map((loc) => (
         <Link
           key={loc}
-          href={getHref()}
+          href={pathname || '/'}
           locale={loc}
+          onClick={() => switchLocale(loc)}
           aria-current={loc === currentLocale ? 'true' : undefined}
           className={cn(
             'flex min-h-9 items-center whitespace-nowrap rounded-kmb-xs px-1.5 py-1 text-xs font-semibold transition-colors duration-[120ms]',

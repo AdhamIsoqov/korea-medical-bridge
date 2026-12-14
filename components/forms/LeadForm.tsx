@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useId, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { CheckCircle2, Loader2, ArrowRight, ArrowLeft } from 'lucide-react';
 import { Link } from '@/i18n/routing';
@@ -25,6 +25,8 @@ interface LeadFormProps {
   telegramUrl?: string;
   compact?: boolean;
   onSuccess?: () => void;
+  /** Reports the busy state around the submit flow (§19.3 lockClose wiring). */
+  onSubmittingChange?: (busy: boolean) => void;
 }
 
 export function LeadForm({
@@ -34,10 +36,18 @@ export function LeadForm({
   telegramUrl = 'https://t.me/koreamedicalbridge',
   compact = false,
   onSuccess,
+  onSubmittingChange,
 }: LeadFormProps) {
   const t = useTranslations('forms');
   const tc = useTranslations('common');
   const locale = useLocale();
+
+  /* Instance-scoped, stable error-message ids (aria-describedby targets). */
+  const formUid = useId();
+  const errorDomId = useCallback(
+    (field: string) => `${formUid}-lead-${field}-error`,
+    [formUid]
+  );
 
   const [step, setStep] = useState<1 | 2>(1);
   const [hydrated, setHydrated] = useState(false);
@@ -54,6 +64,11 @@ export function LeadForm({
   const [turnstileToken, setTurnstileToken] = useState('');
 
   const [error, setError] = useState('');
+  /* Which control the current `error` belongs to — drives aria-describedby
+     wiring to the (single) visible role=alert block per layout. Values:
+     'name' | 'country' | 'phone' | 'message' | 'privacy' | 'turnstile'
+     | 'form' (async/submit-level errors). */
+  const [errorField, setErrorField] = useState<string>('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
 
@@ -83,25 +98,31 @@ export function LeadForm({
 
   const handleNextStep = () => {
     setError('');
+    setErrorField('');
     if (!name.trim()) {
       setError(t('errors.nameRequired'));
+      setErrorField('name');
       return;
     }
     if (name.trim().length < 2) {
       setError(t('errors.nameMin'));
+      setErrorField('name');
       return;
     }
     if (!country) {
       setError(t('errors.countryRequired'));
+      setErrorField('country');
       return;
     }
     if (!phone.trim()) {
       setError(t('errors.phoneRequired'));
+      setErrorField('phone');
       return;
     }
     const normalized = normalizePhone(phone);
     if (!PHONE_REGEX.test(normalized)) {
       setError(t('errors.phoneInvalid'));
+      setErrorField('phone');
       return;
     }
     setStep(2);
@@ -118,6 +139,7 @@ export function LeadForm({
     setPrivacyAccepted(false);
     setHoneypot('');
     setError('');
+    setErrorField('');
     setIsSuccess(false);
   }, [initialDirection]);
 
@@ -132,29 +154,35 @@ export function LeadForm({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    setErrorField('');
 
     if (!name.trim()) {
       setError(t('errors.nameRequired'));
+      setErrorField('name');
       if (!compact) setStep(1);
       return;
     }
     if (name.trim().length < 2) {
       setError(t('errors.nameMin'));
+      setErrorField('name');
       if (!compact) setStep(1);
       return;
     }
     const normalized = normalizePhone(phone);
     if (!PHONE_REGEX.test(normalized)) {
       setError(t('errors.phoneInvalid'));
+      setErrorField('phone');
       if (!compact) setStep(1);
       return;
     }
     if (message.length > 1000) {
       setError(t('errors.messageMax'));
+      setErrorField('message');
       return;
     }
     if (!privacyAccepted) {
       setError(t('errors.privacyRequired'));
+      setErrorField('privacy');
       return;
     }
 
@@ -166,10 +194,12 @@ export function LeadForm({
 
     if (!resolvedTurnstileToken) {
       setError(t('errors.turnstileFailed'));
+      setErrorField('turnstile');
       return;
     }
 
     setIsSubmitting(true);
+    onSubmittingChange?.(true);
     try {
       const response = await fetch('/api/leads', {
         method: 'POST',
@@ -193,11 +223,13 @@ export function LeadForm({
 
       if (response.status === 429) {
         setError(t('errors.rateLimited'));
+        setErrorField('form');
         return;
       }
 
       if (!response.ok) {
         setError(t('errors.serverError'));
+        setErrorField('form');
         return;
       }
 
@@ -205,14 +237,16 @@ export function LeadForm({
       onSuccess?.();
     } catch {
       setError(t('errors.serverError'));
+      setErrorField('form');
     } finally {
       setIsSubmitting(false);
+      onSubmittingChange?.(false);
     }
   };
 
   if (isSuccess) {
     return (
-      <div className="rounded-xl bg-[#F0F9FF] border border-[#BAE6FD] p-6 text-center space-y-4">
+      <div role="status" className="rounded-xl bg-[#F0F9FF] border border-[#BAE6FD] p-6 text-center space-y-4">
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#059669]/10 text-[#059669]">
           <CheckCircle2 className="h-7 w-7" />
         </div>
@@ -282,6 +316,8 @@ export function LeadForm({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder={t('namePlaceholder')}
+                aria-describedby={errorField === 'name' ? errorDomId('name') : undefined}
+                aria-invalid={errorField === 'name' || undefined}
                 className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-base text-[#1E293B] outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/20"
               />
             </div>
@@ -298,6 +334,8 @@ export function LeadForm({
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder={t('phonePlaceholder')}
+                aria-describedby={errorField === 'phone' ? errorDomId('phone') : undefined}
+                aria-invalid={errorField === 'phone' || undefined}
                 className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-base text-[#1E293B] outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/20"
               />
             </div>
@@ -330,6 +368,8 @@ export function LeadForm({
               name="privacyAccepted"
               checked={privacyAccepted}
               onChange={(e) => setPrivacyAccepted(e.target.checked)}
+              aria-describedby={errorField === 'privacy' ? errorDomId('privacy') : undefined}
+              aria-invalid={errorField === 'privacy' || undefined}
               className="mt-0.5 h-5 w-5 shrink-0 rounded border-slate-300 text-[#059669] focus:ring-[#059669]"
             />
             <span>
@@ -344,7 +384,7 @@ export function LeadForm({
           <TurnstileWidget onToken={handleTurnstileToken} />
 
           {error ? (
-            <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+            <p role="alert" id={errorDomId(errorField || 'form')} className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
               {error}
             </p>
           ) : null}
@@ -379,6 +419,8 @@ export function LeadForm({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder={t('namePlaceholder')}
+              aria-describedby={errorField === 'name' ? errorDomId('name') : undefined}
+              aria-invalid={errorField === 'name' || undefined}
               className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-base text-[#1E293B] outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/20"
             />
           </div>
@@ -392,6 +434,8 @@ export function LeadForm({
               name="country"
               value={country}
               onChange={(e) => handleCountryChange(e.target.value)}
+              aria-describedby={errorField === 'country' ? errorDomId('country') : undefined}
+              aria-invalid={errorField === 'country' || undefined}
               className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-base text-[#1E293B] outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/20"
             >
               <option value="uz">{tc('countries.uz')}</option>
@@ -432,6 +476,8 @@ export function LeadForm({
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder={t('phonePlaceholder')}
+              aria-describedby={errorField === 'phone' ? errorDomId('phone') : undefined}
+              aria-invalid={errorField === 'phone' || undefined}
               className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-base text-[#1E293B] outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/20"
             />
             <p className="mt-1 text-xs text-[#64748B]">{t('phoneHint')}</p>
@@ -461,7 +507,7 @@ export function LeadForm({
           </div>
 
           {error ? (
-            <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+            <p role="alert" id={errorDomId(errorField || 'form')} className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
               {error}
             </p>
           ) : null}
@@ -514,6 +560,8 @@ export function LeadForm({
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder={t('messagePlaceholder')}
+              aria-describedby={errorField === 'message' ? errorDomId('message') : undefined}
+              aria-invalid={errorField === 'message' || undefined}
               className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-base text-[#1E293B] outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/20"
             />
             <div className="mt-1 flex justify-between text-xs text-[#64748B]">
@@ -528,6 +576,8 @@ export function LeadForm({
               name="privacyAccepted"
               checked={privacyAccepted}
               onChange={(e) => setPrivacyAccepted(e.target.checked)}
+              aria-describedby={errorField === 'privacy' ? errorDomId('privacy') : undefined}
+              aria-invalid={errorField === 'privacy' || undefined}
               className="mt-0.5 h-5 w-5 shrink-0 rounded border-slate-300 text-[#059669] focus:ring-[#059669]"
             />
             <span>
@@ -545,7 +595,7 @@ export function LeadForm({
           <TurnstileWidget onToken={handleTurnstileToken} />
 
           {error ? (
-            <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+            <p role="alert" id={errorDomId(errorField || 'form')} className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
               {error}
             </p>
           ) : null}
@@ -555,6 +605,7 @@ export function LeadForm({
               type="button"
               onClick={() => {
                 setError('');
+                setErrorField('');
                 setStep(1);
               }}
               className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-[#1E293B] hover:bg-slate-50 cursor-pointer"

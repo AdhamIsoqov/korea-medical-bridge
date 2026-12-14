@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { ShieldCheck } from 'lucide-react';
 import { isValidLocale } from '@/lib/i18n-helpers';
 import { buildPageMetadata } from '@/lib/seo';
+import { PageHero } from '@/components/sections/PageHero';
+import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
+import { Container } from '@/components/ui/Container';
 
 export async function generateMetadata({
   params,
@@ -36,20 +38,28 @@ export default async function PrivacyPage({
 
   setRequestLocale(lang);
 
-  const t = await getTranslations('privacy');
+  const [t, tn] = await Promise.all([
+    getTranslations('privacy'),
+    getTranslations('nav'),
+  ]);
 
   return (
     <main id="main" className="flex-1">
-      <section className="bg-gradient-to-br from-[#1D4ED8] to-[#0284C7] py-12 text-white sm:py-16">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1 text-xs font-semibold">
-            <ShieldCheck className="h-4 w-4 text-emerald-300" />
-            <span>PIPA & GDPR</span>
-          </div>
-          <h1 className="text-3xl font-bold sm:text-4xl">{t('title')}</h1>
-          <p className="mt-3 text-base text-sky-100 sm:text-lg">{t('subtitle')}</p>
-        </div>
-      </section>
+      {/* Breadcrumbs (T6-C) — light strip directly above the hero,
+          identical placement on all ten Breadcrumbs routes */}
+      <Container className="pt-4">
+        <Breadcrumbs
+          items={[
+            { label: tn('home'), href: `/${lang}` },
+            { label: t('title') },
+          ]}
+        />
+      </Container>
+
+      {/* Hero (T6-C — tone="light", single h1 owner). NOTE: /privacy has NO
+          reference counterpart in the reference archive — the mapping is
+          UNAVAILABLE; only the shared shell is applied. */}
+      <PageHero tone="light" title={t('title')} description={t('subtitle')} />
 
       <section className="bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">

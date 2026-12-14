@@ -1,10 +1,11 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import { Search, Play, Clock, Calendar, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
+import { EmptyState } from '@/components/ui/EmptyState';
 
 export interface SerializedArticleCard {
   id: number;
@@ -81,10 +82,50 @@ export function LibraryCatalog({
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
+
+  /* §11.2 "Load more" row: cards that appear as a RESULT of pagination
+     navigation fade in (opacity 0→1, 200ms). WAAPI (Element.animate) — no
+     keyframes anywhere. navKindRef is set ONLY by the pagination buttons,
+     so category/search/URL-sync/initial renders never animate. Old cards
+     (ids already rendered) are skipped — only NEW ids animate. */
+  const gridRef = useRef<HTMLDivElement | null>(null);
+  const renderedIdsRef = useRef<Set<number>>(new Set());
+  const navKindRef = useRef<'paginate' | null>(null);
+
+  const navigateToPage = React.useCallback((next: number) => {
+    navKindRef.current = 'paginate';
+    setPage(next);
+  }, []);
   const paginated = useMemo(() => {
     const start = (safePage - 1) * PAGE_SIZE;
     return filtered.slice(start, start + PAGE_SIZE);
   }, [filtered, safePage]);
+
+  useLayoutEffect(() => {
+    const grid = gridRef.current;
+    if (!grid) return;
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-art-id]'));
+    if (navKindRef.current === 'paginate') {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduced) {
+        const easing =
+          getComputedStyle(document.documentElement).getPropertyValue('--kmb-ease-out').trim() || 'ease-out';
+        cards.forEach((el) => {
+          const id = Number(el.getAttribute('data-art-id'));
+          if (!renderedIdsRef.current.has(id)) {
+            el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing });
+          }
+        });
+      }
+    }
+    /* Accumulate known ids (union) so returning to a previously seen page
+       never re-animates its cards. */
+    renderedIdsRef.current = new Set([
+      ...renderedIdsRef.current,
+      ...cards.map((el) => Number(el.getAttribute('data-art-id'))),
+    ]);
+    navKindRef.current = null;
+  }, [paginated]);
 
   const getCategoryLabel = (cat: string) => {
     if (cat === 'article' || cat === 'advice' || cat === 'video' || cat === 'travel-guide') {
@@ -133,15 +174,19 @@ export function LibraryCatalog({
       </div>
 
       {/* Results */}
+      {/* A6: announce the result count to assistive tech on every filter/search change.
+          Sibling of the grid (never wrapping it) so cards are not re-announced. */}
+      <p aria-live="polite" aria-atomic="true" role="status" className="sr-only">
+        {filtered.length}
+      </p>
       {paginated.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-12 text-center">
-          <p className="text-base font-medium text-[#64748B]">{t('emptyState')}</p>
-        </div>
+        <EmptyState title={t('emptyState')} />
       ) : (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div ref={gridRef} className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {paginated.map((art) => (
             <Link
               key={art.id}
+              data-art-id={art.id}
               href={`/library/${art.slug}`}
               className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition-all hover:border-sky-300 hover:shadow-md"
             >
@@ -206,7 +251,7 @@ export function LibraryCatalog({
           <button
             type="button"
             disabled={safePage <= 1}
-            onClick={() => setPage((p) => Math.max(1, p - 1))}
+            onClick={() => navigateToPage(Math.max(1, safePage - 1))}
             className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-slate-200 bg-white px-3.5 text-sm font-medium text-[#1E293B] hover:bg-slate-50 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
           >
             <ChevronLeft className="h-4 w-4" />
@@ -217,7 +262,7 @@ export function LibraryCatalog({
             <button
               key={num}
               type="button"
-              onClick={() => setPage(num)}
+              onClick={() => navigateToPage(num)}
               aria-current={num === safePage ? 'page' : undefined}
               className={`min-h-[44px] min-w-[44px] rounded-lg px-3 text-sm font-semibold transition-colors cursor-pointer ${
                 num === safePage
@@ -232,7 +277,7 @@ export function LibraryCatalog({
           <button
             type="button"
             disabled={safePage >= totalPages}
-            onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+            onClick={() => navigateToPage(Math.min(totalPages, safePage + 1))}
             className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-slate-200 bg-white px-3.5 text-sm font-medium text-[#1E293B] hover:bg-slate-50 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
           >
             <span>{te('nextPage')}</span>

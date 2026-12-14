@@ -11,6 +11,9 @@ import {
 import { getYouTubeNoCookieUrl } from '@/lib/sanitize';
 import { parseStringArray } from '@/lib/serializers';
 import { buildPageMetadata } from '@/lib/seo';
+import { PageHero } from '@/components/sections/PageHero';
+import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
+import { Container } from '@/components/ui/Container';
 import {
   ReviewsCatalog,
   type SerializedReviewItem,
@@ -47,9 +50,10 @@ export default async function ReviewsPage({
 
   setRequestLocale(lang);
 
-  const [t, tc, reviews, directions] = await Promise.all([
+  const [t, tc, tn, reviews, directions] = await Promise.all([
     getTranslations('reviews'),
     getTranslations('common'),
+    getTranslations('nav'),
     prisma.review.findMany({
       where: { isPublished: true },
       orderBy: [{ sortOrder: 'asc' }, { reviewDate: 'desc' }],
@@ -94,14 +98,19 @@ export default async function ReviewsPage({
 
   return (
     <main id="main" className="flex-1">
-      <section className="bg-gradient-to-br from-[#1D4ED8] to-[#0284C7] py-12 text-white sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h1 className="text-3xl font-bold sm:text-4xl">{t('title')}</h1>
-          <p className="mt-3 max-w-3xl text-base text-sky-100 sm:text-lg">
-            {t('subtitle')}
-          </p>
-        </div>
-      </section>
+      {/* Breadcrumbs (M4.6, T6-B) — light strip directly above the hero,
+          identical placement on all six Breadcrumbs routes */}
+      <Container className="pt-4">
+        <Breadcrumbs
+          items={[
+            { label: tn('home'), href: `/${lang}` },
+            { label: t('title') },
+          ]}
+        />
+      </Container>
+
+      {/* Hero (M4.6, T6-B — tone="light", single h1 owner) */}
+      <PageHero tone="light" title={t('title')} description={t('subtitle')} />
 
       <section className="bg-[#F0F9FF] py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

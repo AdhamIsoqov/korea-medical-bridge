@@ -8,6 +8,9 @@ import { getLocalizedField, isValidLocale } from '@/lib/i18n-helpers';
 import { getSiteSettingsSafe } from '@/lib/site-settings';
 import { sanitizeHtmlContent } from '@/lib/sanitize';
 import { buildPageMetadata } from '@/lib/seo';
+import { PageHero } from '@/components/sections/PageHero';
+import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
+import { Container } from '@/components/ui/Container';
 import {
   CertificateGallery,
   type LocalizedCertificate,
@@ -45,9 +48,10 @@ export default async function AboutPage({
 
   setRequestLocale(lang);
 
-  const [t, tf, settings, teamMembers] = await Promise.all([
+  const [t, tf, tn, settings, teamMembers] = await Promise.all([
     getTranslations('about'),
     getTranslations('footer'),
+    getTranslations('nav'),
     getSiteSettingsSafe(),
     prisma.teamMember.findMany({
       where: { isActive: true },
@@ -66,15 +70,19 @@ export default async function AboutPage({
 
   return (
     <main id="main" className="flex-1">
-      {/* Hero */}
-      <section className="bg-gradient-to-br from-[#1D4ED8] to-[#0284C7] py-12 text-white sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h1 className="text-3xl font-bold sm:text-4xl">{t('title')}</h1>
-          <p className="mt-3 max-w-3xl text-base text-sky-100 sm:text-lg">
-            {t('subtitle')}
-          </p>
-        </div>
-      </section>
+      {/* Breadcrumbs (M4.8, T6-C) — light strip directly above the hero,
+          identical placement on all ten Breadcrumbs routes */}
+      <Container className="pt-4">
+        <Breadcrumbs
+          items={[
+            { label: tn('home'), href: `/${lang}` },
+            { label: t('title') },
+          ]}
+        />
+      </Container>
+
+      {/* Hero (M4.8, T6-C — tone="light", single h1 owner) */}
+      <PageHero tone="light" title={t('title')} description={t('subtitle')} />
 
       {/* Mission & History */}
       <section className="bg-white py-12 sm:py-16">

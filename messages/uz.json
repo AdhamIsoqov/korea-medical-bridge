@@ -193,7 +193,9 @@
     "libraryTitle": "Tibbiy kutubxona",
     "libraryViewAll": "Kutubxonaga o'tish",
     "quickFormTitle": "Bepul maslahatga yoziling",
-    "quickFormSubtitle": "Koreyadagi koordinatorimiz 24 soat ichida javob beradi."
+    "quickFormSubtitle": "Koreyadagi koordinatorimiz 24 soat ichida javob beradi.",
+    "faqTitle": "Ko‘p beriladigan savollar",
+    "stepLabel": "Qadam"
   },
   "directions": {
     "title": "Tibbiy yo'nalishlar",
@@ -260,6 +262,7 @@
       "sortLowest": "Past baho"
     },
     "anonymousPatient": "Anonim bemor",
+    "ratingLabel": "{rating} yulduz (5 dan)",
     "readFull": "To'liq o'qish",
     "showLess": "Qisqartirish",
     "videoReview": "Video sharh",

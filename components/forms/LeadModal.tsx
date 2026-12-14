@@ -1,10 +1,10 @@
 'use client';
 
-import React, { useEffect } from 'react';
-import { X } from 'lucide-react';
+import React from 'react';
 import { useTranslations } from 'next-intl';
 import { useLeadModal } from './LeadModalContext';
 import { LeadForm } from './LeadForm';
+import { Dialog } from '@/components/ui/Dialog';
 
 interface LeadModalProps {
   telegramUrl?: string;
@@ -15,37 +15,22 @@ export function LeadModal({ telegramUrl }: LeadModalProps) {
   const t = useTranslations('leadModal');
   const tc = useTranslations('common');
 
-  useEffect(() => {
-    if (!isOpen) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') closeModal();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, closeModal]);
-
-  if (!isOpen) return null;
+  /* §19.3: while the form is submitting, the modal must not be closable
+     via Esc / overlay / close button. Prop-driven close stays possible. */
+  const [busy, setBusy] = React.useState(false);
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="lead-modal-title"
-      className="fixed inset-0 z-[1100] flex items-center justify-center bg-black/50 p-4 backdrop-blur-[1px]"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) closeModal();
-      }}
+    <Dialog
+      open={isOpen}
+      onClose={closeModal}
+      titleId="lead-modal-title"
+      closeLabel={t('closeAria')}
+      size="lead"
+      lockClose={busy}
     >
-      <div className="relative w-full max-w-[480px] rounded-2xl bg-white p-6 shadow-2xl max-h-[92vh] overflow-y-auto">
-        <button
-          type="button"
-          onClick={closeModal}
-          aria-label={t('closeAria')}
-          className="absolute right-3 top-3 inline-flex h-11 w-11 items-center justify-center rounded-lg text-[#64748B] hover:bg-slate-100 hover:text-[#1E293B] cursor-pointer"
-        >
-          <X className="h-5 w-5" />
-        </button>
-
+      {/* Inner scroll wrapper: the Dialog panel has no height constraint by
+          design — long form content scrolls here. */}
+      <div className="max-h-[92vh] overflow-y-auto p-6">
         <div className="mb-4 pr-10">
           <h2 id="lead-modal-title" className="text-xl font-bold text-[#1E293B]">
             {t('title')}
@@ -73,8 +58,9 @@ export function LeadModal({ telegramUrl }: LeadModalProps) {
           initialDirection={prefill.direction ?? ''}
           tariffName={prefill.tariffName ?? ''}
           telegramUrl={telegramUrl}
+          onSubmittingChange={setBusy}
         />
       </div>
-    </div>
+    </Dialog>
   );
 }

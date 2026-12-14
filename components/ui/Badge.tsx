@@ -11,7 +11,7 @@ export type BadgeTone =
 const TONES: Record<BadgeTone, string> = {
   neutral: 'bg-bg-subtle text-fg',
   action: 'bg-action-subtle text-action-hover',
-  accent: 'bg-accent-subtle text-accent',
+  accent: 'bg-accent-subtle text-action-hover',
   warning: 'bg-warning text-fg',
   danger: 'bg-danger/10 text-danger',
 };

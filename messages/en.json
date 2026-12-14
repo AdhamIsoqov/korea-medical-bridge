@@ -193,7 +193,9 @@
     "libraryTitle": "Medical Library",
     "libraryViewAll": "Visit Library",
     "quickFormTitle": "Book Your Free Consultation",
-    "quickFormSubtitle": "Our Korea-based coordinator responds within 24 hours."
+    "quickFormSubtitle": "Our Korea-based coordinator responds within 24 hours.",
+    "faqTitle": "Frequently Asked Questions",
+    "stepLabel": "Step"
   },
   "directions": {
     "title": "Medical Directions",
@@ -260,6 +262,7 @@
       "sortLowest": "Lowest Rated"
     },
     "anonymousPatient": "Anonymous Patient",
+    "ratingLabel": "{rating} out of 5 stars",
     "readFull": "Read full review",
     "showLess": "Show less",
     "videoReview": "Video Review",

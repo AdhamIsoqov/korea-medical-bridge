@@ -101,10 +101,10 @@ test.describe('Tier 1 — F3: Home Page (9 Ordered Blocks & Treatment Finder)', 
 
     const yPositions = await page.evaluate(() => {
       const patterns = [
-        /Sog['‘’]?lig['‘’]?ingiz|Korea Medical Bridge|보건복지부/i,
-        /Nega|Afzallik|Advantages|Почему/i,
+        /Sog['‘’]?lig['‘’]?ingiz|Korea Medical Bridge|Janubiy Koreyada|보건복지부/i,
+        /Nega|Afzallik|Nima uchun|Advantages|Почему/i,
         /Tibbiy yo['‘’]?nalishlar|Yo['‘’]?nalishlar|Check-up|Onkologiya/i,
-        /Qanday ishlaydi|5 qadam|Jarayon|Process/i,
+        /Qanday ishlaydi|Qanday ishlaymiz|5 qadam|5 bosqich|Jarayon|Process/i,
         /Tarif|Paket|Xizmat paketlari/i,
         /Shifoxona|Klinika|Hamkor/i,
         /Sharh|Bemorlar|Reviews/i,
@@ -117,8 +117,17 @@ test.describe('Tier 1 — F3: Home Page (9 Ordered Blocks & Treatment Finder)', 
       const sections = allSections.filter(
         (s) => !allSections.some((other) => other !== s && s.contains(other))
       );
+      // T6-B home redesign: hero trust-stats now contain words like "Hamkor
+      // shifoxonalar" / "bemorlar", so whole-section text matching matched the
+      // hero for blocks 6–7. Match the block HEADINGS instead — same 9 blocks,
+      // same vertical order (verified in T8-G).
       return patterns.map((re) => {
-        const match = sections.find((sec) => re.test(sec.textContent || ''));
+        const match = sections.find((sec) => {
+          const hs = Array.from(sec.querySelectorAll('h1, h2, h3'))
+            .map((h) => h.textContent || '')
+            .join(' ');
+          return re.test(hs.trim() || sec.textContent || '');
+        });
         return match ? match.getBoundingClientRect().top + window.scrollY : -1;
       });
     });
@@ -444,8 +453,10 @@ test.describe('Tier 1 — F6: Medical Library List & Article/Video Detail', () =
     const errors = attachRuntimeErrorListeners(page);
     await page.goto('/uz/library', { waitUntil: 'domcontentloaded' });
 
+    // T6-E FilterBar: category tabs are buttons; the old 'main button, main a'
+    // locator could match a video-article card link instead (no query param).
     const videoTab = page
-      .locator('main button, main a')
+      .locator('main button')
       .filter({ hasText: /Video|Видео|동영상/i })
       .first();
     await expect(videoTab).toBeVisible();

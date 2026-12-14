@@ -31,17 +31,6 @@ interface ReviewsCatalogProps {
 
 const PAGE_SIZE = 10;
 
-function getCountryFlag(country: string): string {
-  const lower = country.toLowerCase();
-  if (lower.includes('zbek') || lower.includes('узбе') || lower.includes('우즈')) return '🇺🇿';
-  if (lower.includes('ross') || lower.includes('russ') || lower.includes('росс') || lower.includes('러시')) return '🇷🇺';
-  if (lower.includes('qozog') || lower.includes('kazakh') || lower.includes('казах') || lower.includes('카자')) return '🇰🇿';
-  if (lower.includes('qirg') || lower.includes('kyrgyz') || lower.includes('кырг') || lower.includes('키르')) return '🇰🇬';
-  if (lower.includes('tojik') || lower.includes('tajik') || lower.includes('тадж') || lower.includes('타지')) return '🇹🇯';
-  if (lower.includes('kore') || lower.includes('коре') || lower.includes('한국')) return '🇰🇷';
-  return '🌍';
-}
-
 export function ReviewsCatalog({ reviews, directionLabels }: ReviewsCatalogProps) {
   const t = useTranslations('reviews');
   const tc = useTranslations('common');
@@ -192,6 +181,11 @@ export function ReviewsCatalog({ reviews, directionLabels }: ReviewsCatalogProps
       </div>
 
       {/* Reviews List */}
+      {/* A6: announce the filtered review count to assistive tech on every filter change.
+          Sibling of the list (never wrapping it) so cards are not re-announced. */}
+      <p aria-live="polite" aria-atomic="true" role="status" className="sr-only">
+        {filtered.length}
+      </p>
       {visibleReviews.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-12 text-center">
           <p className="text-base font-medium text-[#64748B]">{te('emptyReviews')}</p>
@@ -222,10 +216,7 @@ export function ReviewsCatalog({ reviews, directionLabels }: ReviewsCatalogProps
                     <div>
                       <h2 className="text-base font-bold text-[#1E293B]">{nameLabel}</h2>
                       <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-[#64748B]">
-                        <span className="inline-flex items-center gap-1">
-                          <span>{getCountryFlag(review.country)}</span>
-                          <span>{review.country}</span>
-                        </span>
+                        <span>{review.country}</span>
                         <span>·</span>
                         <span>{review.reviewDateLabel}</span>
                       </div>

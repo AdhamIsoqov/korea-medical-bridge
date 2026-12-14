@@ -14,3 +14,4 @@ test-results/
 .playwright-cache/
 *.tsbuildinfo
 next-env.d.ts
+docs/audit/

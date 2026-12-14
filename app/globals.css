@@ -257,7 +257,8 @@ body {
   animation: kmb-marquee 24s linear infinite;
 }
 
-.animate-kmb-marquee:hover {
+.animate-kmb-marquee:hover,
+.animate-kmb-marquee:focus-within {
   animation-play-state: paused;
 }
 

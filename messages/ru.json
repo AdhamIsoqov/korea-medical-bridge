@@ -193,7 +193,9 @@
     "libraryTitle": "Медицинская библиотека",
     "libraryViewAll": "Перейти в библиотеку",
     "quickFormTitle": "Запишитесь на бесплатную консультацию",
-    "quickFormSubtitle": "Наш координатор в Корее ответит в течение 24 часов."
+    "quickFormSubtitle": "Наш координатор в Корее ответит в течение 24 часов.",
+    "faqTitle": "Частые вопросы",
+    "stepLabel": "Шаг"
   },
   "directions": {
     "title": "Медицинские направления",
@@ -260,6 +262,7 @@
       "sortLowest": "Низкий рейтинг"
     },
     "anonymousPatient": "Анонимный пациент",
+    "ratingLabel": "{rating} из 5 звёзд",
     "readFull": "Читать полностью",
     "showLess": "Свернуть",
     "videoReview": "Видеоотзыв",

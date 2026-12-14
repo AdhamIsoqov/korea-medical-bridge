@@ -14,6 +14,9 @@ import {
 import { isValidLocale } from '@/lib/i18n-helpers';
 import { getSiteSettingsSafe, type SiteSettingsData } from '@/lib/site-settings';
 import { buildPageMetadata } from '@/lib/seo';
+import { PageHero } from '@/components/sections/PageHero';
+import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
+import { Container } from '@/components/ui/Container';
 import { LeadForm } from '@/components/forms/LeadForm';
 
 export const dynamic = 'force-dynamic';
@@ -47,8 +50,9 @@ export default async function ContactPage({
 
   setRequestLocale(lang);
 
-  const [t, settings] = await Promise.all([
+  const [t, tn, settings] = await Promise.all([
     getTranslations('contact'),
+    getTranslations('nav'),
     getSiteSettingsSafe(),
   ]);
 
@@ -63,14 +67,21 @@ export default async function ContactPage({
 
   return (
     <main id="main" className="flex-1">
-      <section className="bg-gradient-to-br from-[#1D4ED8] to-[#0284C7] py-12 text-white sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h1 className="text-3xl font-bold sm:text-4xl">{t('title')}</h1>
-          <p className="mt-3 max-w-3xl text-base text-sky-100 sm:text-lg">
-            {t('subtitle')}
-          </p>
-        </div>
-      </section>
+      {/* Breadcrumbs (M4.8, T6-C) — light strip directly above the hero,
+          identical placement on all ten Breadcrumbs routes */}
+      <Container className="pt-4">
+        <Breadcrumbs
+          items={[
+            { label: tn('home'), href: `/${lang}` },
+            { label: t('title') },
+          ]}
+        />
+      </Container>
+
+      {/* Hero (M4.8, T6-C — tone="light", single h1 owner; light kept for
+          consistency with the other migrated catalog pages — no design
+          requirement justifies primary here) */}
+      <PageHero tone="light" title={t('title')} description={t('subtitle')} />
 
       <section className="bg-[#F0F9FF] py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -99,7 +110,7 @@ export default async function ContactPage({
               {/* Korea Office Card */}
               <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-5">
                 <h2 className="text-xl font-bold text-[#1E293B]">
-                  🇰🇷 {t('koreaOfficeTitle')}
+                  {t('koreaOfficeTitle')} (KR)
                 </h2>
 
                 <div className="space-y-4 text-sm text-[#334155]">
@@ -154,8 +165,8 @@ export default async function ContactPage({
                       <p className="text-xs font-semibold uppercase tracking-wide text-[#64748B]">
                         {t('workHoursLabel')}
                       </p>
-                      <p className="font-medium text-[#1E293B]">🇰🇷 {t('kstHours')}</p>
-                      <p className="font-medium text-[#1E293B]">🇺🇿 {t('uztHours')}</p>
+                      <p className="font-medium text-[#1E293B]">{t('kstHours')}</p>
+                      <p className="font-medium text-[#1E293B]">{t('uztHours')}</p>
                       <p className="pt-1 text-xs text-[#059669] font-medium">
                         {t('support247')}
                       </p>

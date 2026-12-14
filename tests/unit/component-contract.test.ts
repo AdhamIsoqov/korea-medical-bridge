@@ -19,7 +19,10 @@ const UI_DIR = path.join(ROOT_DIR, 'components/ui');
 /** Existing E2E locators (tests/e2e/helpers/locators.ts) — must never regress. */
 const REQUIRED_TEST_IDS: Record<string, string[]> = {
   'treatment-finder': ['components/public/TreatmentFinder.tsx'],
-  'tariff-card': ['app/[lang]/page.tsx', 'app/[lang]/tariffs/page.tsx'],
+  'tariff-card': [
+    'components/cards/TariffCard.tsx',
+    'app/[lang]/tariffs/page.tsx',
+  ],
   'review-card': ['components/public/ReviewsCatalog.tsx'],
   'review-image': ['components/public/ReviewsCatalog.tsx'],
   'certificate-thumb': ['components/public/CertificateGallery.tsx'],
