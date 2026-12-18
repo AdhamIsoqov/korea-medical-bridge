@@ -8,7 +8,6 @@ import { parseStringArray } from '@/lib/serializers';
 import { buildPageMetadata } from '@/lib/seo';
 import { PageHero } from '@/components/sections/PageHero';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
-import { Container } from '@/components/ui/Container';
 import { OpenModalButton } from '@/components/public/OpenModalButton';
 
 export const dynamic = 'force-dynamic';
@@ -69,19 +68,22 @@ export default async function TariffsPage({
 
   return (
     <main id="main" className="flex-1">
-      {/* Breadcrumbs (M4.3, T6-B) — light strip directly above the hero,
-          identical placement on all six Breadcrumbs routes */}
-      <Container className="pt-4">
-        <Breadcrumbs
-          items={[
-            { label: tn('home'), href: `/${lang}` },
-            { label: t('title') },
-          ]}
-        />
-      </Container>
-
       {/* Hero (M4.3, T6-B — tone="light", single h1 owner) */}
-      <PageHero tone="light" title={t('title')} description={t('subtitle')} />
+      <PageHero
+        tone="light"
+        bgImage="/images/directions/check-up.webp"
+        title={t('title')}
+        description={t('subtitle')}
+        breadcrumb={
+          <Breadcrumbs
+              tone="media"
+            items={[
+              { label: tn('home'), href: `/${lang}` },
+              { label: t('title') },
+            ]}
+          />
+        }
+      />
 
       {/* Tariff Cards Grid */}
       <section className="bg-[#F0F9FF] py-12 sm:py-16">

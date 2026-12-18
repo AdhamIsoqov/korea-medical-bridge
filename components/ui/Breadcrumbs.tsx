@@ -3,6 +3,7 @@ import { ChevronRight } from 'lucide-react';
 import { Link } from '@/i18n/routing';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { toAbsoluteUrl } from '@/lib/seo';
+import { cn } from '@/components/ui/cn';
 
 export interface BreadcrumbItem {
   label: string;
@@ -12,6 +13,8 @@ export interface BreadcrumbItem {
 
 interface BreadcrumbsProps {
   items: BreadcrumbItem[];
+  /** `media` — white tones for photo/navy backdrops (hero banners). */
+  tone?: 'light' | 'media';
 }
 
 /**
@@ -21,7 +24,7 @@ interface BreadcrumbsProps {
  * `aria-current="page"`, non-interactive; its structured-data entry follows the
  * Google-recommended pattern (name only, no `item` URL).
  */
-export function Breadcrumbs({ items }: BreadcrumbsProps) {
+export function Breadcrumbs({ items, tone = 'light' }: BreadcrumbsProps) {
   const breadcrumbJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -37,7 +40,13 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
     <>
       <JsonLd data={breadcrumbJsonLd} />
       <nav aria-label="Breadcrumb">
-        <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs uppercase tracking-wide text-fg-subtle">
+        <ol
+          className={cn(
+            'flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs uppercase tracking-wide',
+            tone === 'media' ? 'text-white/70' : 'text-fg-subtle'
+          )
+          }
+        >
           {items.map((item, i) => {
             const isLast = i === items.length - 1;
             return (
@@ -48,14 +57,20 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
                 {item.href && !isLast ? (
                   <Link
                     href={item.href}
-                    className="transition-colors duration-[120ms] hover:text-fg"
+                    className={cn(
+                      'transition-colors duration-[120ms]',
+                      tone === 'media' ? 'hover:text-white' : 'hover:text-fg'
+                    )}
                   >
                     {item.label}
                   </Link>
                 ) : (
                   <span
                     aria-current="page"
-                    className="font-semibold normal-case text-fg"
+                    className={cn(
+                      'font-semibold normal-case',
+                      tone === 'media' ? 'text-white' : 'text-fg'
+                    )}
                   >
                     {item.label}
                   </span>

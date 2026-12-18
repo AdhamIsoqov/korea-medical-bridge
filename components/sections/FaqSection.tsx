@@ -21,7 +21,7 @@ export function FaqSection({ title, description, items }: FaqSectionProps) {
     <section className="bg-bg-subtle py-[var(--kmb-section-py)]">
       <Container>
         <SectionHeading title={title} description={description} />
-        <div className="mt-8 max-w-3xl">
+        <div className="mt-8 w-full">
           <FaqAccordion items={items} />
         </div>
       </Container>

@@ -2,6 +2,8 @@
 
 import React, { useCallback, useEffect, useId, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
+import { COUNTRIES } from '@/lib/countries';
+import { PhoneInput } from '@/components/forms/PhoneInput';
 import { CheckCircle2, Loader2 } from 'lucide-react';
 import { Link } from '@/i18n/routing';
 import { normalizePhone, PHONE_REGEX } from '@/lib/validators';
@@ -273,17 +275,18 @@ export function B2BPartnerForm({
           <label htmlFor="b2b-phone" className="mb-1 block text-sm font-medium text-[#1E293B]">
             {t('phone')} *
           </label>
-          <input
+          <PhoneInput
             id="b2b-phone"
             name="phone"
-            type="tel"
-            required
             value={phone}
-            onChange={(e) => setPhone(e.target.value)}
+            country={country}
+            onChange={(c, raw) => {
+              setPhone(raw);
+              setCountry(c);
+            }}
             placeholder={t('phonePlaceholder')}
-            aria-describedby={errorField === 'phone' ? errorDomId('phone') : undefined}
-            aria-invalid={errorField === 'phone' || undefined}
-            className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-base text-[#1E293B] outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/20"
+            ariaDescribedBy={errorField === 'phone' ? errorDomId('phone') : undefined}
+            invalid={errorField === 'phone'}
           />
         </div>
 
@@ -300,13 +303,12 @@ export function B2BPartnerForm({
             aria-invalid={errorField === 'country' || undefined}
             className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-base text-[#1E293B] outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/20"
           >
-            <option value="uz">{tc('countries.uz')}</option>
-            <option value="ru">{tc('countries.ru')}</option>
-            <option value="kz">{tc('countries.kz')}</option>
-            <option value="kg">{tc('countries.kg')}</option>
-            <option value="tj">{tc('countries.tj')}</option>
-            <option value="kr">{tc('countries.kr')}</option>
             <option value="other">{tc('countries.other')}</option>
+            {COUNTRIES.map((c) => (
+              <option key={c.code} value={c.code}>
+                {c.name}
+              </option>
+            ))}
           </select>
         </div>
 

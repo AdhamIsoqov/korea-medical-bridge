@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import Image from 'next/image';
 import { Container } from '@/components/ui/Container';
 
 interface CtaBandProps {
@@ -6,6 +7,8 @@ interface CtaBandProps {
   subtitle?: string;
   /** Compact LeadForm (client) rendered in the elevated card. */
   form: ReactNode;
+  /** Optional photo backdrop under a navy veil (floating band). */
+  bgImage?: string;
   className?: string;
 }
 
@@ -13,11 +16,26 @@ interface CtaBandProps {
  * Homepage CTA band (plan 7.1 §11): navy band, text left, elevated white
  * form card right. The form itself is the existing `LeadForm` (compact).
  */
-export function CtaBand({ title, subtitle, form, className }: CtaBandProps) {
+export function CtaBand({ title, subtitle, form, bgImage, className }: CtaBandProps) {
   return (
     <section
       className={`relative overflow-hidden bg-primary py-[var(--kmb-section-py)] ${className ?? ''}`}
     >
+      {bgImage ? (
+        <>
+          <Image
+            src={bgImage}
+            alt=""
+            fill
+            sizes="(max-width: 639px) calc(100vw - 1.5rem), (max-width: 1023px) calc(100vw - 2.5rem), min(1200px, calc(100vw - 4rem))"
+            className="object-cover"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[linear-gradient(110deg,rgba(11,59,92,0.94),rgba(11,59,92,0.78))]"
+          />
+        </>
+      ) : null}
       <div
         aria-hidden="true"
         className="absolute -left-32 top-0 h-[420px] w-[420px] rounded-full bg-action/20 blur-3xl"

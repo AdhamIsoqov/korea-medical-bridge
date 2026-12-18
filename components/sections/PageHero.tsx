@@ -40,12 +40,23 @@ export interface PageHeroProps {
    */
   wide?: boolean;
   className?: string;
+  /** Breadcrumbs rendered inside the banner, centered under the description. */
+  breadcrumb?: ReactNode;
   children?: ReactNode;
 }
 
+/**
+ * Rendered width of a floating hero (mx-3 / sm:mx-5 / lg:mx-8), so the
+ * optimizer serves the size actually displayed instead of 100vw.
+ */
+const FLOAT_HERO_SIZES =
+  '(max-width: 639px) calc(100vw - 1.5rem), (max-width: 1023px) calc(100vw - 2.5rem), calc(100vw - 4rem)';
+
 const TONES = {
-  light: 'bg-bg text-fg border-b border-border',
-  primary: 'bg-primary text-[var(--kmb-color-on-primary)]',
+  // Floating rounded banner (TheGem-style layered layout). Home hero
+  // (wide/bleedImage/imageRight) floats too; [slug] media heroes stay full-bleed.
+  light: 'kmb-hero-float relative overflow-hidden mx-3 sm:mx-5 lg:mx-8 mt-3 sm:mt-5 rounded-[1.75rem] shadow-[0_12px_40px_rgba(16,34,46,0.12)] bg-bg text-fg',
+  primary: 'kmb-hero-float kmb-hero-primary mx-3 sm:mx-5 lg:mx-8 mt-3 sm:mt-5 rounded-[1.75rem] shadow-[0_16px_48px_rgba(2,12,27,0.35)] bg-primary text-[var(--kmb-color-on-primary)]',
   media: 'text-[var(--kmb-color-on-primary)]',
 } as const;
 
@@ -67,9 +78,12 @@ export function PageHero({
   imageRight,
   wide = false,
   className,
+  breadcrumb,
   children,
 }: PageHeroProps) {
   const texture = imageTone === 'texture';
+  /** Floating banner with a photo backdrop + navy veil, centered white text. */
+  const immersive = tone === 'light' && !!bgImage;
 
   return (
     <section className={cn('relative overflow-hidden', TONES[tone], className)}>
@@ -97,9 +111,26 @@ export function PageHero({
           fill
           priority
           fetchPriority="high"
-          sizes="100vw"
-          className="object-cover opacity-20 mix-blend-luminosity"
+          sizes={FLOAT_HERO_SIZES}
+          className="object-cover opacity-30 mix-blend-luminosity"
         />
+      ) : null}
+      {immersive ? (
+        <>
+          <Image
+            src={bgImage}
+            alt=""
+            fill
+            priority
+            fetchPriority="high"
+            sizes={FLOAT_HERO_SIZES}
+            className="object-cover"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,59,92,0.88),rgba(11,59,92,0.72))]"
+          />
+        </>
       ) : null}
       {tone === 'primary' ? (
         <div
@@ -181,11 +212,12 @@ export function PageHero({
               // BODY measure by default; the home hero expands to the layout
               // width so the dominant block outweighs the 25% sidebar (3:1).
               wide ? 'max-w-none' : 'max-w-[60ch]',
-              imageRight && 'lg:flex-1'
+              imageRight && 'lg:flex-1',
+              immersive && 'mx-auto text-center'
             )}
           >
             {eyebrow ? (
-              tone === 'light' ? (
+              tone === 'light' && !immersive ? (
                 <p className="text-xs font-semibold uppercase tracking-[var(--kmb-tracking-wide)] text-[color:var(--kmb-color-action)]">
                   {eyebrow}
                 </p>
@@ -199,10 +231,10 @@ export function PageHero({
               className={cn(
                 'text-display font-bold text-balance',
                 eyebrow && 'mt-3',
-                tone === 'light' && 'text-fg'
+                tone === 'light' && !immersive && 'text-fg'
               )}
               style={
-                tone !== 'light'
+                tone !== 'light' || immersive
                   ? { color: 'var(--kmb-color-on-primary)' }
                   : undefined
               }
@@ -214,11 +246,19 @@ export function PageHero({
                 className={cn(
                   'mt-4 text-body-lg',
                   wide && 'max-w-[56ch]',
-                  tone !== 'light' ? 'opacity-90' : 'text-fg-muted'
+                  immersive && 'mx-auto max-w-[52ch]',
+                  tone !== 'light' || immersive
+                    ? 'opacity-90'
+                    : 'text-fg-muted'
                 )}
               >
                 {description}
               </p>
+            ) : null}
+            {breadcrumb ? (
+              <div className={cn('mt-6 flex', immersive && 'justify-center')}>
+                {breadcrumb}
+              </div>
             ) : null}
             {actions ? <div className="mt-8 flex flex-wrap gap-3">{actions}</div> : null}
             {children}

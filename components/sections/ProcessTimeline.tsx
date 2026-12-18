@@ -94,7 +94,7 @@ export function ProcessTimeline({ steps, stepLabel }: ProcessTimelineProps) {
               >
                 {i + 1}
               </span>
-              <div className="rounded-kmb-lg border border-border bg-white p-5 shadow-kmb-sm">
+              <div className="w-full rounded-kmb-lg border border-border bg-white p-5 shadow-kmb-sm">
                 <div className="flex items-center gap-2.5">
                   <Icon
                     className="h-6 w-6 shrink-0 text-[color:var(--kmb-color-action)]"

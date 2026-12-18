@@ -27,10 +27,12 @@ import { parseFaqs, parseStringArray, type StatItem } from '@/lib/serializers';
 import type { SerializedReviewItem } from '@/components/public/ReviewsCatalog';
 import { sanitizePlainText, getYouTubeNoCookieUrl } from '@/lib/sanitize';
 import { buildPageMetadata, getSiteBaseUrl, toAbsoluteUrl } from '@/lib/seo';
+import Image from 'next/image';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Container } from '@/components/ui/Container';
 import { StatsBand } from '@/components/ui/StatsBand';
 import { PageHero } from '@/components/sections/PageHero';
+import { HeroStats } from '@/components/sections/HeroStats';
 import { FeatureGrid } from '@/components/sections/FeatureGrid';
 import { ProcessTimeline } from '@/components/sections/ProcessTimeline';
 import { CtaBand } from '@/components/sections/CtaBand';
@@ -195,7 +197,7 @@ export default async function HomePage({
     '@type': 'MedicalOrganization',
     name: 'K-Travel Agency | Korea Medical Bridge (KMB)',
     url: `${baseUrl}/${lang}`,
-    logo: toAbsoluteUrl(settings.logo || '/images/logo-dark.svg'),
+    logo: toAbsoluteUrl(settings.logo || '/images/logo-kmb.png'),
     telephone: settings.office_phone,
     address: {
       '@type': 'PostalAddress',
@@ -227,36 +229,31 @@ export default async function HomePage({
             `settings.stats`. Consultation CTA appears exactly once (left). */}
         <PageHero
           tone="primary"
+          bgImage="/images/hero-bg.webp"
           eyebrow={t('heroBadge')}
           title={t('heroTitle')}
           description={t('heroSubtitle')}
           actions={<HomeHeroActions />}
           wide
           imageRight={
-            <aside
-              aria-label={t('advantagesTitle')}
-              className="order-first lg:order-none"
-            >
-              {/* Trust tile — one DB stat per line, vertical column of
-                  hairline-separated cards (reference: stacked right tiles). */}
-              {stats.slice(0, 3).map((stat, i) => {
-                const statLabel = stat[`label_${lang}`] || stat.label_uz;
-                return (
-                  <div
-                    key={`${stat.value}-${i}`}
-                    className="rounded-kmb-lg border border-white/15 bg-white/10 px-4 py-3 backdrop-blur-xs"
-                  >
-                    <span className="text-h3 font-bold tracking-[var(--kmb-tracking-tight)] text-white">
-                      {stat.value}
-                    </span>{' '}
-                    <span className="text-sm text-white/90">{statLabel}</span>
-                  </div>
-                );
-              })}
-            </aside>
+            <HeroStats
+              stats={stats
+                .slice(0, 3)
+                .map((stat) => ({
+                  value: stat.value,
+                  label: stat[`label_${lang}`] || stat.label_uz,
+                }))}
+              ariaLabel={t('advantagesTitle')}
+            />
           }
-          className="min-h-[60vh] border-b border-white/10 lg:min-h-[75vh]"
+          className="border-b border-white/10"
         />
+
+        {/* Floating content sheet (TheGem-style): everything below the hero
+            sits on one white rounded card floating over the page background.
+            Width is capped (main content), while hero and CtaBand stay
+            full-screen-width floating panels. */}
+        <div className="mx-auto mb-3 w-[calc(100%-1.5rem)] max-w-[1280px] overflow-hidden rounded-[1.75rem] bg-white shadow-[0_12px_40px_rgba(16,34,46,0.12)] sm:mb-4 sm:w-[calc(100%-2.5rem)] lg:mb-6 lg:w-[calc(100%-4rem)]">
 
         {/* 2. Stats band (M3.2 — admin-managed settings.stats). One stat per
             column; the sidebar shows the same data compactly on `lg`. */}
@@ -265,7 +262,7 @@ export default async function HomePage({
         </Container>
 
         {/* 3. Advantages (M3.3) */}
-        <section className="bg-white py-[var(--kmb-section-py)]">
+        <section className="bg-[linear-gradient(180deg,#FFFFFF_0%,#EAF4FF_100%)] py-[var(--kmb-section-py)]">
           <Container>
             <SectionHeading
               eyebrow={te('advantagesBadge')}
@@ -283,7 +280,8 @@ export default async function HomePage({
         </section>
 
         {/* 4+5. Treatment finder + directions grid (M3.5, M3.4) */}
-        <section id="directions" className="bg-bg-subtle py-[var(--kmb-section-py)]">
+        <section id="directions" className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#EAF4FF_0%,#FFFFFF_100%)] py-[var(--kmb-section-py)]">
+          <Image src="/images/directions/check-up.webp" alt="" fill sizes="(max-width: 639px) calc(100vw - 1.5rem), (max-width: 1023px) calc(100vw - 2.5rem), min(1200px, calc(100vw - 4rem))" className="-z-10 object-cover opacity-[0.07]" />
           <Container>
             <TreatmentFinder />
 
@@ -317,28 +315,26 @@ export default async function HomePage({
         </section>
 
         {/* 6. Patient Journey (M3.6 — KMB brand element, plan 19.6) */}
-        <section className="bg-white py-[var(--kmb-section-py)]">
+        <section className="bg-[linear-gradient(180deg,#FFFFFF_0%,#F0F9FF_100%)] py-[var(--kmb-section-py)]">
           <Container>
             <SectionHeading
               eyebrow={te('processBadge')}
               title={t('processTitle')}
               className="mb-10 max-w-2xl"
             />
-            <div className="max-w-2xl">
-              <ProcessTimeline
-                stepLabel={t('stepLabel')}
-                steps={([1, 2, 3, 4, 5] as const).map((stepNum, i) => ({
-                  icon: JOURNEY_ICONS[i] ?? 'calendar',
-                  title: t(`steps.${stepNum}.title`),
-                  description: t(`steps.${stepNum}.desc`),
-                }))}
-              />
-            </div>
+            <ProcessTimeline
+              stepLabel={t('stepLabel')}
+              steps={([1, 2, 3, 4, 5] as const).map((stepNum, i) => ({
+                icon: JOURNEY_ICONS[i] ?? 'calendar',
+                title: t(`steps.${stepNum}.title`),
+                description: t(`steps.${stepNum}.desc`),
+              }))}
+            />
           </Container>
         </section>
 
         {/* 7. Tariffs preview (M3.7 — tariff-card testid preserved) */}
-        <section className="bg-bg-subtle py-[var(--kmb-section-py)]">
+        <section className="bg-[linear-gradient(180deg,#F0F9FF_0%,#FFFFFF_100%)] py-[var(--kmb-section-py)]">
           <Container>
             <SectionHeading
               title={t('tariffsTitle')}
@@ -406,7 +402,8 @@ export default async function HomePage({
         </section>
 
         {/* 9. Patient reviews (M3.9 — featured + 3-grid, distinct records) */}
-        <section className="bg-bg-subtle py-[var(--kmb-section-py)]">
+        <section className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#FFFFFF_0%,#EAF4FF_100%)] py-[var(--kmb-section-py)]">
+          <Image src="/images/reviews/review-result-1.webp" alt="" fill sizes="(max-width: 639px) calc(100vw - 1.5rem), (max-width: 1023px) calc(100vw - 2.5rem), min(1200px, calc(100vw - 4rem))" className="-z-10 object-cover opacity-[0.06]" />
           <Container>
             <SectionHeading
               title={t('reviewsTitle')}
@@ -456,7 +453,7 @@ export default async function HomePage({
         </section>
 
         {/* 10. Medical library (M3.10) */}
-        <section className="bg-white py-[var(--kmb-section-py)]">
+        <section className="bg-[linear-gradient(180deg,#FFFFFF_0%,#EAF4FF_100%)] py-[var(--kmb-section-py)]">
           <Container>
             <SectionHeading
               title={t('libraryTitle')}
@@ -508,17 +505,23 @@ export default async function HomePage({
           </Container>
         </section>
 
-        {/* 11. CTA band + compact form (M3.11) */}
+        {/* 12. FAQ (M3.12 — aggregate of Direction.faqs, hidden when empty) */}
+        <FaqSection title={t('faqTitle')} items={faqItems} />
+
+        </div>
+
+        {/* 11. CTA band + compact form (M3.11) — its own floating panel,
+            NOT inside the sheet: centered, capped to the main content
+            width, top edge overlapped by the sheet. */}
         <CtaBand
+          className="kmb-band-float"
+          bgImage="/images/directions/travel-escort.webp"
           title={t('quickFormTitle')}
           subtitle={t('quickFormSubtitle')}
           form={
             <LeadForm sourcePage="/" telegramUrl={settings.telegram_url} />
           }
         />
-
-        {/* 12. FAQ (M3.12 — aggregate of Direction.faqs, hidden when empty) */}
-        <FaqSection title={t('faqTitle')} items={faqItems} />
       </main>
     </>
   );

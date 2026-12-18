@@ -3,34 +3,65 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { usePathname, useRouter, Link } from '@/i18n/routing';
-import { Globe } from 'lucide-react';
+import Image from 'next/image';
+import { ChevronDown } from 'lucide-react';
 import { LOCALES, type Locale } from '@/lib/i18n-helpers';
 import { cn } from '@/components/ui/cn';
 
-const LOCALE_SHORT: Record<Locale, string> = {
-  uz: 'O‘Z',
-  ru: 'РУ',
-  en: 'EN',
-  ko: '한국어',
+/** ISO-style 3-letter uppercase codes (UZB / RUS / ENG / KOR). */
+const LOCALE_CODE: Record<Locale, string> = {
+  uz: 'UZB',
+  ru: 'RUS',
+  en: 'ENG',
+  ko: 'KOR',
 };
 
 /**
- * Language switcher with soft navigation (plan 19.5, M2.6).
- * Renders localized `Link`s with real `href="/{locale}/..."` attributes
- * (crawlable, keyboard-friendly, E2E locator contract). Query parameters are
- * preserved at click time via `router.replace` (avoids `useSearchParams`,
- * keeping the header hydration-light).
+ * Flag icons per locale. SVGs from flagcdn.com (flag-icons project, MIT) —
+ * served unoptimized from /public, no next/image optimizer involvement.
+ */
+const LOCALE_FLAG: Record<Locale, string> = {
+  uz: '/images/flags/uz.svg',
+  ru: '/images/flags/ru.svg',
+  en: '/images/flags/en.svg',
+  ko: '/images/flags/ko.svg',
+};
+
+function FlagIcon({ locale, size = 20 }: { locale: Locale; size?: number }) {
+  return (
+    <Image
+      src={LOCALE_FLAG[locale]}
+      alt=""
+      width={size}
+      height={(size * 3) / 4}
+      unoptimized
+      draggable={false}
+      className="rounded-[2px] object-cover shadow-[0_0_0_1px_rgba(0,0,0,0.08)]"
+    />
+  );
+}
+
+/**
+ * Language switcher (plan 19.5, M2.6) — select-style dropdown.
+ * Closed state: flag + 3-letter code (UZB / RUS / ENG / KOR) + chevron.
+ * Open list: flag + code + full language name. Items stay localized
+ * `Link`s with real `href="/{locale}/..."` attributes (crawlable,
+ * keyboard-friendly, E2E locator contract). Query parameters are
+ * preserved at click time (avoids `useSearchParams`, keeping the header
+ * hydration-light).
  */
 export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
   const currentLocale = useLocale() as Locale;
   const pathname = usePathname();
   const router = useRouter();
   const t = useTranslations('nav');
+  const localeLabels = t.raw('localeLabels') as Record<Locale, string>;
   const [open, setOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
 
   const switchLocale = (loc: Locale) => {
     setOpen(false);
+    if (loc === currentLocale) return;
     // Sync the document language immediately (before the client navigation
     // commits) so screen readers and head assertions see the new locale.
     document.documentElement.lang = loc;
@@ -65,77 +96,64 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
     setOpen(false);
   }, [pathname]);
 
-  if (compact) {
-    return (
-      <div ref={dropdownRef} className="relative">
-        <button
-          type="button"
-          onClick={() => setOpen((prev) => !prev)}
-          aria-expanded={open}
-          aria-haspopup="true"
-          aria-label={t('languageLabel')}
-          className="inline-flex min-h-11 items-center justify-center gap-1 rounded-kmb-sm border border-border bg-white px-2 text-xs font-semibold text-fg transition-colors duration-[120ms] hover:border-action/40"
-        >
-          <Globe className="h-3.5 w-3.5 text-action-hover" aria-hidden="true" />
-          <span>{LOCALE_SHORT[currentLocale]}</span>
-        </button>
-
-        {open ? (
-          <div
-            className="absolute right-0 z-[var(--kmb-z-float)] mt-1.5 w-36 rounded-kmb-md border border-border bg-white p-1 shadow-kmb-md"
-            role="menu"
-            aria-label={t('languageLabel')}
-          >
-            {LOCALES.map((loc) => (
-              <Link
-                key={loc}
-                role="menuitem"
-                href={pathname || '/'}
-                locale={loc}
-                onClick={() => {
-                  switchLocale(loc);
-                }}
-                aria-current={loc === currentLocale ? 'true' : undefined}
-                className={cn(
-                  'flex min-h-11 w-full items-center justify-between rounded-kmb-sm px-3 text-sm font-medium transition-colors duration-[120ms]',
-                  loc === currentLocale
-                    ? 'bg-action-subtle font-semibold text-action-hover'
-                    : 'text-fg hover:bg-bg-subtle'
-                )}
-              >
-                <span>{LOCALE_SHORT[loc]}</span>
-                <span className="text-[11px] uppercase text-fg-muted">{loc}</span>
-              </Link>
-            ))}
-          </div>
-        ) : null}
-      </div>
-    );
-  }
-
   return (
-    <div
-      role="group"
-      aria-label={t('languageLabel')}
-      className="inline-flex items-center rounded-kmb-sm border border-border bg-bg-subtle p-0.5"
-    >
-      {LOCALES.map((loc) => (
-        <Link
-          key={loc}
-          href={pathname || '/'}
-          locale={loc}
-          onClick={() => switchLocale(loc)}
-          aria-current={loc === currentLocale ? 'true' : undefined}
+    <div ref={dropdownRef} className={cn('relative', compact && 'text-xs')}>
+      <button
+        type="button"
+        onClick={() => setOpen((prev) => !prev)}
+        aria-expanded={open}
+        aria-haspopup="listbox"
+        aria-label={t('languageLabel')}
+        className={cn(
+          'inline-flex items-center gap-2 rounded-kmb-sm border border-border bg-white text-fg transition-colors duration-[120ms] hover:border-action/40',
+          compact
+            ? 'min-h-11 px-2 text-xs font-semibold'
+            : 'min-h-11 px-3 text-sm font-semibold'
+        )}
+      >
+        <FlagIcon locale={currentLocale} size={compact ? 18 : 20} />
+        <span className="tracking-wide">{LOCALE_CODE[currentLocale]}</span>
+        <ChevronDown
           className={cn(
-            'flex min-h-9 items-center whitespace-nowrap rounded-kmb-xs px-1.5 py-1 text-xs font-semibold transition-colors duration-[120ms]',
-            loc === currentLocale
-              ? 'bg-primary text-[var(--kmb-color-on-primary)]'
-              : 'text-fg-muted hover:text-fg'
+            'h-4 w-4 text-fg-muted transition-transform duration-[150ms]',
+            open && 'rotate-180'
           )}
+          aria-hidden="true"
+        />
+      </button>
+
+      {open ? (
+        <div
+          className="absolute right-0 z-[var(--kmb-z-float)] mt-1.5 w-48 rounded-kmb-md border border-border bg-white p-1 shadow-kmb-md"
+          role="listbox"
+          aria-label={t('languageLabel')}
         >
-          {LOCALE_SHORT[loc]}
-        </Link>
-      ))}
+          {LOCALES.map((loc) => (
+            <Link
+              key={loc}
+              role="option"
+              href={pathname || '/'}
+              locale={loc}
+              onClick={() => {
+                switchLocale(loc);
+              }}
+              aria-selected={loc === currentLocale}
+              className={cn(
+                'flex min-h-11 w-full items-center gap-2.5 rounded-kmb-sm px-3 text-sm transition-colors duration-[120ms]',
+                loc === currentLocale
+                  ? 'bg-action-subtle font-semibold text-action-hover'
+                  : 'text-fg hover:bg-bg-subtle'
+              )}
+            >
+              <FlagIcon locale={loc} size={20} />
+              <span className="font-semibold tracking-wide">{LOCALE_CODE[loc]}</span>
+              <span className="ml-auto text-xs text-fg-muted">
+                {localeLabels?.[loc]}
+              </span>
+            </Link>
+          ))}
+        </div>
+      ) : null}
     </div>
   );
 }

@@ -84,7 +84,7 @@
   --kmb-radius-pill: 9999px;
 
   /* Elevation */
-  --kmb-shadow-sm: 0 1px 2px rgba(16, 34, 46, 0.06);
+  --kmb-shadow-sm: 0 4px 16px rgba(16, 34, 46, 0.08);
   --kmb-shadow-md: 0 8px 24px rgba(16, 34, 46, 0.1);
   --kmb-shadow-lg: 0 24px 48px rgba(16, 34, 46, 0.16);
 
@@ -280,5 +280,72 @@ body {
   /* Infinite marquee must stop completely */
   .animate-kmb-marquee {
     animation: none !important;
+  }
+}
+
+/* ------------------------------------------------- Flexible last section
+   `main#main` is flex-1 in the layout; on tall viewports the leftover space
+   appeared as a white gap between the last section and the footer. Making
+   the last child stretch absorbs it into that section's own background. */
+main#main {
+  display: flex;
+  flex-direction: column;
+}
+
+main#main > *:last-child {
+  flex-grow: 1;
+}
+
+/* ------------------------------------------------- Layered page layout
+   TheGem-style composition: the hero is a floating rounded banner; the first
+   content section below overlaps its bottom edge as a white sheet. */
+main#main > .kmb-hero-float + * {
+  margin-top: -2.5rem;
+  position: relative;
+  z-index: 10;
+  border-radius: 1.75rem;
+}
+
+/* The home sheet only kisses the hero's bottom breathing room so its
+   rounded top corners stay visible over the dark banner without ever
+   covering the hero copy / CTA (short laptop viewports are the tightest). */
+@media (min-width: 640px) {
+  main#main > .kmb-hero-float + * {
+    margin-top: -2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  main#main > .kmb-hero-float.kmb-hero-primary + * {
+    margin-top: -3rem;
+  }
+}
+
+/* Bottom band (CtaBand): its own floating rounded panel (separate div,
+   not inside the white sheet), full width minus small margins; its top
+   edge is overlapped by the sheet above. */
+.kmb-band-float {
+  margin-top: -3.5rem;
+  margin-inline: 0.75rem;
+  border-radius: 1.75rem;
+  position: relative;
+}
+
+@media (min-width: 640px) {
+  .kmb-band-float {
+    margin-top: -4.5rem;
+    margin-inline: 1.25rem;
+  }
+}
+
+main#main *:has(+ .kmb-band-float) {
+  position: relative;
+  z-index: 10;
+  border-radius: 1.75rem;
+}
+
+@media (min-width: 1024px) {
+  .kmb-band-float {
+    margin-inline: 2rem;
   }
 }

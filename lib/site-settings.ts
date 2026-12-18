@@ -61,7 +61,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsData = {
   certificate_expiry: '2028-12-31',
   business_number: '126-86-05101',
   certificates: [],
-  logo: '/images/logo-dark.svg',
+  logo: '/images/logo-kmb.png',
   mission_text_uz: '',
   mission_text_ru: '',
   mission_text_en: '',

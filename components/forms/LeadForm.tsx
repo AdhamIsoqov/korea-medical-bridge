@@ -6,17 +6,9 @@ import { CheckCircle2, Loader2, ArrowRight, ArrowLeft } from 'lucide-react';
 import { Link } from '@/i18n/routing';
 import { CANONICAL_DIRECTION_SLUGS } from '@/lib/i18n-helpers';
 import { normalizePhone, PHONE_REGEX } from '@/lib/validators';
+import { PhoneInput } from './PhoneInput';
+import { COUNTRIES, dialByCode } from '@/lib/countries';
 import { TurnstileWidget } from './TurnstileWidget';
-
-const COUNTRY_PHONE_PREFIX: Record<string, string> = {
-  uz: '+998',
-  ru: '+7',
-  kz: '+7',
-  kg: '+996',
-  tj: '+992',
-  kr: '+82',
-  other: '+',
-};
 
 interface LeadFormProps {
   sourcePage?: string;
@@ -52,8 +44,12 @@ export function LeadForm({
   const [step, setStep] = useState<1 | 2>(1);
   const [hydrated, setHydrated] = useState(false);
   const [name, setName] = useState('');
-  const [country, setCountry] = useState('uz');
-  const [phone, setPhone] = useState('+998');
+  const [country, setCountry] = useState(
+    locale === 'ru' ? 'ru' : locale === 'ko' ? 'kr' : 'uz'
+  );
+  const [phone, setPhone] = useState(
+    locale === 'ru' ? '+7' : locale === 'ko' ? '+82' : '+998'
+  );
   const [messenger, setMessenger] = useState<'telegram' | 'whatsapp' | 'kakaotalk' | 'call'>(
     'telegram'
   );
@@ -78,22 +74,26 @@ export function LeadForm({
 
   useEffect(() => {
     setDirection(initialDirection);
-  }, [initialDirection]);
+  }, [initialDirection, locale]);
 
   const handleTurnstileToken = useCallback((token: string) => {
     setTurnstileToken(token);
   }, []);
 
   const handleCountryChange = (nextCountry: string) => {
-    setCountry(nextCountry);
-    const nextPrefix = COUNTRY_PHONE_PREFIX[nextCountry] ?? '+';
-    const currentTrimmed = phone.trim();
-    const isOnlyPrefix =
-      !currentTrimmed ||
-      Object.values(COUNTRY_PHONE_PREFIX).some((prefix) => currentTrimmed === prefix);
-    if (isOnlyPrefix) {
-      setPhone(nextPrefix);
+    const prevDial = dialByCode(country);
+    const nextDial = dialByCode(nextCountry);
+    let digits = phone.replace(/\D/g, '');
+    if (prevDial && digits.startsWith(prevDial)) {
+      digits = digits.slice(prevDial.length);
     }
+    setCountry(nextCountry);
+    setPhone(nextDial ? '+' + nextDial + digits : digits ? digits : '');
+  };
+
+  const handlePhoneChange = (nextCountry: string, raw: string) => {
+    setCountry(nextCountry);
+    setPhone(raw);
   };
 
   const handleNextStep = () => {
@@ -131,8 +131,8 @@ export function LeadForm({
   const resetForm = useCallback(() => {
     setStep(1);
     setName('');
-    setCountry('uz');
-    setPhone('+998');
+    setCountry(locale === 'ru' ? 'ru' : locale === 'ko' ? 'kr' : 'uz');
+    setPhone(locale === 'ru' ? '+7' : locale === 'ko' ? '+82' : '+998');
     setMessenger('telegram');
     setDirection(initialDirection);
     setMessage('');
@@ -141,7 +141,7 @@ export function LeadForm({
     setError('');
     setErrorField('');
     setIsSuccess(false);
-  }, [initialDirection]);
+  }, [initialDirection, locale]);
 
   useEffect(() => {
     if (!isSuccess) return;
@@ -326,17 +326,15 @@ export function LeadForm({
               <label htmlFor="lead-compact-phone" className="mb-1 block text-sm font-medium text-[#1E293B]">
                 {t('phone')} *
               </label>
-              <input
+              <PhoneInput
                 id="lead-compact-phone"
                 name="phone"
-                type="tel"
-                required
                 value={phone}
-                onChange={(e) => setPhone(e.target.value)}
+                country={country}
+                onChange={handlePhoneChange}
                 placeholder={t('phonePlaceholder')}
-                aria-describedby={errorField === 'phone' ? errorDomId('phone') : undefined}
-                aria-invalid={errorField === 'phone' || undefined}
-                className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-base text-[#1E293B] outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/20"
+                ariaDescribedBy={errorField === 'phone' ? errorDomId('phone') : undefined}
+                invalid={errorField === 'phone'}
               />
             </div>
           </div>
@@ -438,13 +436,12 @@ export function LeadForm({
               aria-invalid={errorField === 'country' || undefined}
               className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-base text-[#1E293B] outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/20"
             >
-              <option value="uz">{tc('countries.uz')}</option>
-              <option value="ru">{tc('countries.ru')}</option>
-              <option value="kz">{tc('countries.kz')}</option>
-              <option value="kg">{tc('countries.kg')}</option>
-              <option value="tj">{tc('countries.tj')}</option>
-              <option value="kr">{tc('countries.kr')}</option>
               <option value="other">{tc('countries.other')}</option>
+              {COUNTRIES.map((c) => (
+                <option key={c.code} value={c.code}>
+                  {c.name}
+                </option>
+              ))}
             </select>
           </div>
 
@@ -452,35 +449,16 @@ export function LeadForm({
             <label htmlFor="lead-phone" className="mb-1 block text-sm font-medium text-[#1E293B]">
               {t('phone')} *
             </label>
-            <div className="mb-1.5 flex flex-wrap gap-1.5">
-              {(['+998', '+7', '+82'] as const).map((prefix) => (
-                <button
-                  key={prefix}
-                  type="button"
-                  onClick={() => {
-                    if (!phone.startsWith(prefix)) {
-                      setPhone(prefix);
-                    }
-                  }}
-                  className="rounded border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-[#1E293B] hover:border-[#1D4ED8] hover:text-[#1D4ED8]"
-                >
-                  {prefix}
-                </button>
-              ))}
-            </div>
-            <input
+            <PhoneInput
               id="lead-phone"
               name="phone"
-              type="tel"
-              required
               value={phone}
-              onChange={(e) => setPhone(e.target.value)}
+              country={country}
+              onChange={handlePhoneChange}
               placeholder={t('phonePlaceholder')}
-              aria-describedby={errorField === 'phone' ? errorDomId('phone') : undefined}
-              aria-invalid={errorField === 'phone' || undefined}
-              className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-base text-[#1E293B] outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/20"
+              ariaDescribedBy={errorField === 'phone' ? errorDomId('phone') : undefined}
+              invalid={errorField === 'phone'}
             />
-            <p className="mt-1 text-xs text-[#64748B]">{t('phoneHint')}</p>
           </div>
 
           <div>

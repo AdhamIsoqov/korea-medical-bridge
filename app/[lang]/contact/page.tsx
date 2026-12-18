@@ -16,7 +16,6 @@ import { getSiteSettingsSafe, type SiteSettingsData } from '@/lib/site-settings'
 import { buildPageMetadata } from '@/lib/seo';
 import { PageHero } from '@/components/sections/PageHero';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
-import { Container } from '@/components/ui/Container';
 import { LeadForm } from '@/components/forms/LeadForm';
 
 export const dynamic = 'force-dynamic';
@@ -67,21 +66,24 @@ export default async function ContactPage({
 
   return (
     <main id="main" className="flex-1">
-      {/* Breadcrumbs (M4.8, T6-C) — light strip directly above the hero,
-          identical placement on all ten Breadcrumbs routes */}
-      <Container className="pt-4">
-        <Breadcrumbs
-          items={[
-            { label: tn('home'), href: `/${lang}` },
-            { label: t('title') },
-          ]}
-        />
-      </Container>
-
       {/* Hero (M4.8, T6-C — tone="light", single h1 owner; light kept for
           consistency with the other migrated catalog pages — no design
           requirement justifies primary here) */}
-      <PageHero tone="light" title={t('title')} description={t('subtitle')} />
+      <PageHero
+        tone="light"
+        bgImage="/images/directions/travel-escort.webp"
+        title={t('title')}
+        description={t('subtitle')}
+        breadcrumb={
+          <Breadcrumbs
+              tone="media"
+            items={[
+              { label: tn('home'), href: `/${lang}` },
+              { label: t('title') },
+            ]}
+          />
+        }
+      />
 
       <section className="bg-[#F0F9FF] py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

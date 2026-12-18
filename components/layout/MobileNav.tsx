@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { X } from 'lucide-react';
+import Image from 'next/image';
 import { Link, usePathname, useRouter } from '@/i18n/routing';
 import { LOCALES, type Locale } from '@/lib/i18n-helpers';
 import { cn } from '@/components/ui/cn';
@@ -207,12 +208,21 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
                   onClick={() => switchLocale(loc)}
                   aria-current={loc === locale ? 'true' : undefined}
                   className={cn(
-                    'flex min-h-11 items-center justify-center rounded-kmb-sm border px-3 text-sm font-semibold transition-colors duration-[120ms]',
+                    'flex min-h-11 items-center justify-center gap-2 rounded-kmb-sm border px-3 text-sm font-semibold transition-colors duration-[120ms]',
                     loc === locale
                       ? 'border-primary bg-primary text-[var(--kmb-color-on-primary)]'
                       : 'border-border bg-white text-fg hover:bg-bg-subtle'
                   )}
                 >
+                  <Image
+                    src={`/images/flags/${loc}.svg`}
+                    alt=""
+                    width={20}
+                    height={15}
+                    unoptimized
+                    draggable={false}
+                    className="rounded-[2px] object-cover shadow-[0_0_0_1px_rgba(0,0,0,0.08)]"
+                  />
                   {localeLabels[loc]}
                 </Link>
               ))}

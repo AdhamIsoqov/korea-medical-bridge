@@ -10,7 +10,6 @@ import { sanitizeHtmlContent } from '@/lib/sanitize';
 import { buildPageMetadata } from '@/lib/seo';
 import { PageHero } from '@/components/sections/PageHero';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
-import { Container } from '@/components/ui/Container';
 import {
   CertificateGallery,
   type LocalizedCertificate,
@@ -70,19 +69,22 @@ export default async function AboutPage({
 
   return (
     <main id="main" className="flex-1">
-      {/* Breadcrumbs (M4.8, T6-C) — light strip directly above the hero,
-          identical placement on all ten Breadcrumbs routes */}
-      <Container className="pt-4">
-        <Breadcrumbs
-          items={[
-            { label: tn('home'), href: `/${lang}` },
-            { label: t('title') },
-          ]}
-        />
-      </Container>
-
       {/* Hero (M4.8, T6-C — tone="light", single h1 owner) */}
-      <PageHero tone="light" title={t('title')} description={t('subtitle')} />
+      <PageHero
+        tone="light"
+        bgImage="/images/about-office.webp"
+        title={t('title')}
+        description={t('subtitle')}
+        breadcrumb={
+          <Breadcrumbs
+              tone="media"
+            items={[
+              { label: tn('home'), href: `/${lang}` },
+              { label: t('title') },
+            ]}
+          />
+        }
+      />
 
       {/* Mission & History */}
       <section className="bg-white py-12 sm:py-16">

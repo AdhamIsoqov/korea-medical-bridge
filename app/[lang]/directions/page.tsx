@@ -11,7 +11,6 @@ import { buildPageMetadata } from '@/lib/seo';
 import { LeadForm } from '@/components/forms/LeadForm';
 import { PageHero } from '@/components/sections/PageHero';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
-import { Container } from '@/components/ui/Container';
 
 export const dynamic = 'force-dynamic';
 
@@ -57,19 +56,22 @@ export default async function DirectionsPage({
 
   return (
     <main id="main" className="flex-1">
-      {/* Breadcrumbs (M4.1) — light strip directly above the hero, identical
-          placement on all four T6-A pages */}
-      <Container className="pt-4">
-        <Breadcrumbs
-          items={[
-            { label: tn('home'), href: `/${lang}` },
-            { label: t('title') },
-          ]}
-        />
-      </Container>
-
       {/* Hero (M4.1 — plan 19.4 tone="light", single h1 owner) */}
-      <PageHero tone="light" title={t('title')} description={t('subtitle')} />
+      <PageHero
+        tone="light"
+        bgImage="/images/directions/general-treatment.webp"
+        title={t('title')}
+        description={t('subtitle')}
+        breadcrumb={
+          <Breadcrumbs
+              tone="media"
+            items={[
+              { label: tn('home'), href: `/${lang}` },
+              { label: t('title') },
+            ]}
+          />
+        }
+      />
 
       {/* Grid of Directions */}
       <section className="bg-[#F0F9FF] py-12 sm:py-16">

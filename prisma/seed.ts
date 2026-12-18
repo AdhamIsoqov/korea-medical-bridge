@@ -1182,7 +1182,7 @@ async function seedSiteSettings() {
         title_ko: '사업자등록증',
       },
     ]),
-    logo: '/images/logo-dark.svg',
+    logo: '/images/logo-kmb.png',
     mission_text_uz:
       "<p><strong>K-Travel Agency | Korea Medical Bridge (KMB)</strong> — Koreya Respublikasi Sog‘liqni saqlash va farovonlik vazirligi (보건복지부) tomonidan xorijiy bemorlarni jalb qilish faoliyati bo‘yicha rasmiy ro‘yxatdan o‘tgan tibbiy turizm agentligi.</p><p>Bizning asosiy vazifamiz — O‘zbekiston, MDH va xalqaro bemorlarni Janubiy Koreyaning yetakchi shifoxonalari bilan shaffof, tezkor va til to‘sig‘isiz bog‘lashdir. KMB bevosita davolovchi klinika emas, balki har bir bemorga shaxsiy tarjimonlik, logistika va shifoxona bilan muvofiqlashtirish xizmatini ko‘rsatuvchi ishonchli ko‘prikdir.</p>",
     mission_text_ru:

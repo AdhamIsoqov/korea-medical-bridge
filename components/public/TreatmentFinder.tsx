@@ -25,7 +25,7 @@ export function TreatmentFinder() {
   return (
     <div
       data-testid="treatment-finder"
-      className="mb-10 rounded-kmb-lg border border-border bg-white p-5 shadow-kmb-sm sm:p-6"
+      className="mb-10 rounded-kmb-lg border border-border bg-white p-7 shadow-[0_4px_20px_rgba(16,34,46,0.1)] sm:p-9"
     >
       <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
         <div>
@@ -34,14 +34,14 @@ export function TreatmentFinder() {
             <span>KMB</span>
           </div>
           {/* Contract: the finder owns the section heading inside its block */}
-          <h2 className="mt-0.5 text-h3 font-bold text-fg sm:text-xl">
+          <h2 className="mt-0.5 text-h3 font-bold text-fg sm:text-2xl">
             {t('finderTitle')}
           </h2>
           <p className="text-sm text-fg-muted">{t('finderSubtitle')}</p>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
         {/* 1st select MUST be direction so E2E finder.locator('select').first() works */}
         <div>
           <label

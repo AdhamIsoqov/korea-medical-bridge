@@ -97,7 +97,7 @@ export function ReviewsCatalog({ reviews, directionLabels }: ReviewsCatalogProps
     <div className="space-y-8">
       {/* Stats Summary */}
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <div className="rounded-2xl border border-sky-100 bg-[#F0F9FF] p-5">
+        <div className="rounded-2xl border border-sky-100 bg-[#F0F9FF] p-5 shadow-[0_4px_16px_rgba(16,34,46,0.08)]">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[#0284C7]">
             <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
             <span>{t('stats.avgRating')}</span>
@@ -107,7 +107,7 @@ export function ReviewsCatalog({ reviews, directionLabels }: ReviewsCatalogProps
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_4px_16px_rgba(16,34,46,0.08)]">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[#64748B]">
             <MessageSquareQuote className="h-4 w-4 text-[#1D4ED8]" />
             <span>{t('stats.totalReviews')}</span>
@@ -115,7 +115,7 @@ export function ReviewsCatalog({ reviews, directionLabels }: ReviewsCatalogProps
           <p className="mt-2 text-2xl font-bold text-[#1E293B] sm:text-3xl">{stats.total}</p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_4px_16px_rgba(16,34,46,0.08)]">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[#64748B]">
             <Globe className="h-4 w-4 text-[#059669]" />
             <span>{t('stats.countries')}</span>
@@ -123,7 +123,7 @@ export function ReviewsCatalog({ reviews, directionLabels }: ReviewsCatalogProps
           <p className="mt-2 text-2xl font-bold text-[#1E293B] sm:text-3xl">{stats.countries}</p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_4px_16px_rgba(16,34,46,0.08)]">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[#64748B]">
             <Stethoscope className="h-4 w-4 text-[#1D4ED8]" />
             <span>{t('stats.directions')}</span>
@@ -133,7 +133,7 @@ export function ReviewsCatalog({ reviews, directionLabels }: ReviewsCatalogProps
       </div>
 
       {/* Filters */}
-      <div className="grid grid-cols-1 gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_4px_16px_rgba(16,34,46,0.08)] sm:grid-cols-3">
         <select
           aria-label={t('filters.allDirections')}
           value={selectedDirection}
@@ -206,7 +206,7 @@ export function ReviewsCatalog({ reviews, directionLabels }: ReviewsCatalogProps
               <article
                 key={review.id}
                 data-testid="review-card"
-                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6"
+                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_4px_16px_rgba(16,34,46,0.08)] sm:p-6"
               >
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div className="flex items-center gap-3.5">

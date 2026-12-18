@@ -57,6 +57,7 @@ export function Header({ phone }: HeaderProps) {
   };
 
   return (
+    <>
     <header
       className={cn(
         'sticky top-0 z-[var(--kmb-z-header)] w-full border-b border-border bg-white/95 backdrop-blur-sm transition-[box-shadow] duration-[200ms] ease-[var(--kmb-ease)]',
@@ -71,12 +72,12 @@ export function Header({ phone }: HeaderProps) {
           aria-label={tc('siteName')}
         >
           <Image
-            src="/images/logo-dark.svg"
+            src="/images/logo-kmb.png"
             alt="K-Travel Agency | Korea Medical Bridge"
             width={160}
-            height={40}
+            height={63}
             priority
-            className="h-8 w-auto object-contain lg:h-10"
+            className="h-9 w-auto object-contain lg:h-11"
           />
         </Link>
 
@@ -134,8 +135,11 @@ export function Header({ phone }: HeaderProps) {
         </div>
       </div>
 
-      {/* Mobile drawer */}
-      <MobileNav open={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} />
+      {/* Mobile drawer — rendered OUTSIDE <header>: the header's
+          backdrop-blur creates a containing block that would clip the
+          fixed drawer to the 64px header box. */}
     </header>
+    <MobileNav open={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} />
+    </>
   );
 }

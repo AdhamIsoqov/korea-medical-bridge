@@ -5,7 +5,6 @@ import { isValidLocale } from '@/lib/i18n-helpers';
 import { buildPageMetadata } from '@/lib/seo';
 import { PageHero } from '@/components/sections/PageHero';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
-import { Container } from '@/components/ui/Container';
 
 export async function generateMetadata({
   params,
@@ -45,21 +44,24 @@ export default async function PrivacyPage({
 
   return (
     <main id="main" className="flex-1">
-      {/* Breadcrumbs (T6-C) — light strip directly above the hero,
-          identical placement on all ten Breadcrumbs routes */}
-      <Container className="pt-4">
-        <Breadcrumbs
-          items={[
-            { label: tn('home'), href: `/${lang}` },
-            { label: t('title') },
-          ]}
-        />
-      </Container>
-
       {/* Hero (T6-C — tone="light", single h1 owner). NOTE: /privacy has NO
           reference counterpart in the reference archive — the mapping is
           UNAVAILABLE; only the shared shell is applied. */}
-      <PageHero tone="light" title={t('title')} description={t('subtitle')} />
+      <PageHero
+        tone="light"
+        bgImage="/images/hero-bg.webp"
+        title={t('title')}
+        description={t('subtitle')}
+        breadcrumb={
+          <Breadcrumbs
+              tone="media"
+            items={[
+              { label: tn('home'), href: `/${lang}` },
+              { label: t('title') },
+            ]}
+          />
+        }
+      />
 
       <section className="bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">

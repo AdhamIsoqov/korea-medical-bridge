@@ -10,7 +10,6 @@ import { parseStringArray } from '@/lib/serializers';
 import { buildPageMetadata } from '@/lib/seo';
 import { PageHero } from '@/components/sections/PageHero';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
-import { Container } from '@/components/ui/Container';
 import { B2BPartnerForm } from '@/components/public/B2BPartnerForm';
 
 export const dynamic = 'force-dynamic';
@@ -68,19 +67,22 @@ export default async function PartnersPage({
 
   return (
     <main id="main" className="flex-1">
-      {/* Breadcrumbs (M4.7, T6-C) — light strip directly above the hero,
-          identical placement on all ten Breadcrumbs routes */}
-      <Container className="pt-4">
-        <Breadcrumbs
-          items={[
-            { label: tn('home'), href: `/${lang}` },
-            { label: t('title') },
-          ]}
-        />
-      </Container>
-
       {/* Hero (M4.7, T6-C — tone="light", single h1 owner) */}
-      <PageHero tone="light" title={t('title')} description={t('subtitle')} />
+      <PageHero
+        tone="light"
+        bgImage="/images/directions/oncology.webp"
+        title={t('title')}
+        description={t('subtitle')}
+        breadcrumb={
+          <Breadcrumbs
+              tone="media"
+            items={[
+              { label: tn('home'), href: `/${lang}` },
+              { label: t('title') },
+            ]}
+          />
+        }
+      />
 
       {/* B2B Benefits */}
       <section className="bg-white py-12 sm:py-16">
@@ -133,16 +135,16 @@ export default async function PartnersPage({
               return (
                 <article
                   key={clinic.id}
-                  className="flex flex-col rounded-2xl border border-sky-100 bg-white p-6 shadow-xs"
+                  className="flex flex-col rounded-2xl border border-sky-100 bg-white p-6 shadow-[0_4px_16px_rgba(16,34,46,0.08)] transition-shadow duration-[200ms] hover:shadow-[0_8px_24px_rgba(16,34,46,0.14)]"
                 >
                   {clinic.logo ? (
-                    <div className="mb-4 flex h-16 items-center">
+                    <div className="mb-4 flex h-16 items-center justify-center">
                       <Image
                         src={clinic.logo}
                         alt={clinic.name}
                         width={180}
                         height={64}
-                        className="h-14 w-auto max-w-[180px] object-contain"
+                        className="h-16 w-auto max-w-[220px] object-contain"
                       />
                     </div>
                   ) : null}

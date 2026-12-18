@@ -122,7 +122,7 @@ export default async function ArticleDetailPage({
       name: 'K-Travel Agency | Korea Medical Bridge (KMB)',
       logo: {
         '@type': 'ImageObject',
-        url: toAbsoluteUrl('/images/logo-dark.svg'),
+        url: toAbsoluteUrl('/images/logo-kmb.png'),
       },
     },
   };
