@@ -50,7 +50,7 @@ test.describe('Tier 1 — F1: 4-Language Routing, Locale Redirect & Fallback', (
     }
   });
 
-  test('T1-F1-03 Root / redirect priority: Accept-Language and default /uz', async ({
+  test('T1-F1-03 Root / redirect priority: first visit opens /en regardless of Accept-Language', async ({
     playwright,
   }) => {
     const ruReq = await playwright.request.newContext({
@@ -64,11 +64,11 @@ test.describe('Tier 1 — F1: 4-Language Routing, Locale Redirect & Fallback', (
     try {
       const ruRes = await ruReq.get('/', { maxRedirects: 0 });
       expect([307, 302, 308]).toContain(ruRes.status());
-      expect(ruRes.headers()['location'] || '').toMatch(/\/ru(\/|$|\?)/);
+      expect(ruRes.headers()['location'] || '').toMatch(/\/en(\/|$|\?)/);
 
       const frRes = await frReq.get('/', { maxRedirects: 0 });
       expect([307, 302, 308]).toContain(frRes.status());
-      expect(frRes.headers()['location'] || '').toMatch(/\/uz(\/|$|\?)/);
+      expect(frRes.headers()['location'] || '').toMatch(/\/en(\/|$|\?)/);
     } finally {
       await ruReq.dispose();
       await frReq.dispose();

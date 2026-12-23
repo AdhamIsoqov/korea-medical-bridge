@@ -67,7 +67,7 @@ test.describe('Tier 2 — F1: Routing & Fallback Boundaries', () => {
     }
   });
 
-  test('T2-F1-02 Root / ignores invalid NEXT_LOCALE cookie & defaults to /uz', async ({
+  test('T2-F1-02 Root / ignores invalid NEXT_LOCALE cookie & defaults to /en', async ({
     playwright,
   }) => {
     const req = await playwright.request.newContext({
@@ -77,13 +77,13 @@ test.describe('Tier 2 — F1: Routing & Fallback Boundaries', () => {
     try {
       const res = await req.get('/', { maxRedirects: 0 });
       expect([307, 302, 308]).toContain(res.status());
-      expect(res.headers()['location'] || '').toMatch(/\/uz(\/|$|\?)/);
+      expect(res.headers()['location'] || '').toMatch(/\/en(\/|$|\?)/);
     } finally {
       await req.dispose();
     }
   });
 
-  test('T2-F1-03 Accept-Language weighted quality header & region tags resolve cleanly', async ({
+  test('T2-F1-03 Accept-Language weighted quality header & region tags do not override default /en', async ({
     playwright,
   }) => {
     const req = await playwright.request.newContext({
@@ -93,7 +93,7 @@ test.describe('Tier 2 — F1: Routing & Fallback Boundaries', () => {
     try {
       const res = await req.get('/', { maxRedirects: 0 });
       expect([307, 302, 308]).toContain(res.status());
-      expect(res.headers()['location'] || '').toMatch(/\/ko(\/|$|\?)/);
+      expect(res.headers()['location'] || '').toMatch(/\/en(\/|$|\?)/);
     } finally {
       await req.dispose();
     }
@@ -377,7 +377,7 @@ test.describe('Tier 2 — F3: Home Page Boundary & Negative Tests', () => {
     const resetForm = page.locator('main form').last();
     await expect(formLocators.nameInput(resetForm)).toHaveValue('');
     await expect(formLocators.phoneInput(resetForm)).not.toHaveValue(submittedPhone);
-    await expect(formLocators.phoneInput(resetForm)).toHaveValue(/^(?:\+998)?$/);
+    await expect(formLocators.phoneInput(resetForm)).toHaveValue(/^(?:\+82)?$/);
     errors.assertZeroErrors();
   });
 

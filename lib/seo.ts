@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { LOCALES, type Locale } from './i18n-helpers';
+import { DEFAULT_LOCALE, LOCALES, type Locale } from './i18n-helpers';
 
 export const OG_LOCALE_MAP: Record<Locale, string> = {
   uz: 'uz_UZ',
@@ -75,7 +75,7 @@ export function buildPageMetadata({
   for (const l of LOCALES) {
     languages[l] = `${baseUrl}/${l}${normPath}`;
   }
-  languages['x-default'] = `${baseUrl}/uz${normPath}`;
+  languages['x-default'] = `${baseUrl}/${DEFAULT_LOCALE}${normPath}`;
 
   return {
     title: safeTitle,

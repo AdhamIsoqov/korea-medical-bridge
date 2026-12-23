@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useId, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { COUNTRIES } from '@/lib/countries';
+import { COUNTRIES, DEFAULT_COUNTRY, DEFAULT_PHONE_PREFIX } from '@/lib/countries';
 import { PhoneInput } from '@/components/forms/PhoneInput';
 import { CheckCircle2, Loader2 } from 'lucide-react';
 import { Link } from '@/i18n/routing';
@@ -26,8 +26,8 @@ export function B2BPartnerForm({
   const [hydrated, setHydrated] = useState(false);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [phone, setPhone] = useState('+998');
-  const [country, setCountry] = useState('uz');
+  const [phone, setPhone] = useState(DEFAULT_PHONE_PREFIX);
+  const [country, setCountry] = useState(DEFAULT_COUNTRY);
   const [activityType, setActivityType] = useState('clinic');
   const [message, setMessage] = useState('');
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
@@ -60,8 +60,8 @@ export function B2BPartnerForm({
       setCompanyName('');
       setName('');
       setEmail('');
-      setPhone('+998');
-      setCountry('uz');
+      setPhone(DEFAULT_PHONE_PREFIX);
+      setCountry(DEFAULT_COUNTRY);
       setActivityType('clinic');
       setMessage('');
       setPrivacyAccepted(false);

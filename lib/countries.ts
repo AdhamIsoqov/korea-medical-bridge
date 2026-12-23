@@ -13,6 +13,10 @@ export interface CountryEntry {
   dial: string;
 }
 
+/** Preselected country in every public form: the clinics and coordinators are in Korea. */
+export const DEFAULT_COUNTRY = 'kr';
+export const DEFAULT_PHONE_PREFIX = '+82';
+
 export const COUNTRIES: CountryEntry[] = [
   { code: 'af', name: 'Afghanistan', dial: '93' },
   { code: 'al', name: 'Albania', dial: '355' },

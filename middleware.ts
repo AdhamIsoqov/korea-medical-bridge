@@ -32,6 +32,10 @@ export async function middleware(request: NextRequest) {
     request.cookies.delete('NEXT_LOCALE');
   }
 
+  // First visit opens in DEFAULT_LOCALE whatever the browser language is;
+  // a language the visitor picked earlier (NEXT_LOCALE cookie) still wins.
+  request.headers.delete('accept-language');
+
   return intlMiddleware(request);
 }
 

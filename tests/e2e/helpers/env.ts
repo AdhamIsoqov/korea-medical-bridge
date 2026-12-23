@@ -3,7 +3,7 @@ export const BASE_URL = (process.env.BASE_URL || 'http://localhost:3000').replac
 export const LOCALES = ['uz', 'ru', 'en', 'ko'] as const;
 export type Locale = (typeof LOCALES)[number];
 
-export const DEFAULT_LOCALE: Locale = 'uz';
+export const DEFAULT_LOCALE: Locale = 'en';
 
 export const CANONICAL_DIRECTION_SLUGS = [
   'check-up',
