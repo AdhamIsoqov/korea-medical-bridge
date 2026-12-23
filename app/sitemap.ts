@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { prisma } from '@/lib/prisma';
-import { LOCALES } from '@/lib/i18n-helpers';
+import { DEFAULT_LOCALE, LOCALES } from '@/lib/i18n-helpers';
 import { getSiteBaseUrl } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
@@ -22,7 +22,7 @@ function buildAlternates(baseUrl: string, subPath: string) {
   for (const locale of LOCALES) {
     languages[locale] = `${baseUrl}/${locale}${subPath}`;
   }
-  languages['x-default'] = `${baseUrl}/uz${subPath}`;
+  languages['x-default'] = `${baseUrl}/${DEFAULT_LOCALE}${subPath}`;
   return { languages };
 }
 

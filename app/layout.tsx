@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Inter, Noto_Sans_KR } from 'next/font/google';
 import { headers } from 'next/headers';
 import './globals.css';
-import { DEFAULT_LOCALE, isValidLocale } from '@/lib/i18n-helpers';
+import { isValidLocale } from '@/lib/i18n-helpers';
 import { getSiteBaseUrl } from '@/lib/seo';
 
 const inter = Inter({
@@ -38,7 +38,8 @@ export default async function RootLayout({
 }>) {
   const headerStore = await headers();
   const headerLocale = headerStore.get('x-next-intl-locale');
-  const resolvedLocale = isValidLocale(headerLocale) ? headerLocale : DEFAULT_LOCALE;
+  // Only routes outside /[lang] (admin panel, root 404) lack the header; their UI is in Uzbek.
+  const resolvedLocale = isValidLocale(headerLocale) ? headerLocale : 'uz';
 
   return (
     <html

@@ -7,7 +7,7 @@ import { Link } from '@/i18n/routing';
 import { CANONICAL_DIRECTION_SLUGS } from '@/lib/i18n-helpers';
 import { normalizePhone, PHONE_REGEX } from '@/lib/validators';
 import { PhoneInput } from './PhoneInput';
-import { COUNTRIES, dialByCode } from '@/lib/countries';
+import { COUNTRIES, DEFAULT_COUNTRY, DEFAULT_PHONE_PREFIX, dialByCode } from '@/lib/countries';
 import { TurnstileWidget } from './TurnstileWidget';
 
 interface LeadFormProps {
@@ -44,14 +44,10 @@ export function LeadForm({
   const [step, setStep] = useState<1 | 2>(1);
   const [hydrated, setHydrated] = useState(false);
   const [name, setName] = useState('');
-  const [country, setCountry] = useState(
-    locale === 'ru' ? 'ru' : locale === 'ko' ? 'kr' : 'uz'
-  );
-  const [phone, setPhone] = useState(
-    locale === 'ru' ? '+7' : locale === 'ko' ? '+82' : '+998'
-  );
+  const [country, setCountry] = useState(DEFAULT_COUNTRY);
+  const [phone, setPhone] = useState(DEFAULT_PHONE_PREFIX);
   const [messenger, setMessenger] = useState<'telegram' | 'whatsapp' | 'kakaotalk' | 'call'>(
-    'telegram'
+    'kakaotalk'
   );
   const [direction, setDirection] = useState(initialDirection);
   const [message, setMessage] = useState('');
@@ -131,9 +127,9 @@ export function LeadForm({
   const resetForm = useCallback(() => {
     setStep(1);
     setName('');
-    setCountry(locale === 'ru' ? 'ru' : locale === 'ko' ? 'kr' : 'uz');
-    setPhone(locale === 'ru' ? '+7' : locale === 'ko' ? '+82' : '+998');
-    setMessenger('telegram');
+    setCountry(DEFAULT_COUNTRY);
+    setPhone(DEFAULT_PHONE_PREFIX);
+    setMessenger('kakaotalk');
     setDirection(initialDirection);
     setMessage('');
     setPrivacyAccepted(false);
@@ -141,7 +137,7 @@ export function LeadForm({
     setError('');
     setErrorField('');
     setIsSuccess(false);
-  }, [initialDirection, locale]);
+  }, [initialDirection]);
 
   useEffect(() => {
     if (!isSuccess) return;
