@@ -81,7 +81,7 @@ export function FeaturedReview({ review, ratingLabel, imagesLabel }: FeaturedRev
               </div>
             </div>
             <div className="text-right text-xs text-fg-muted">
-              <span>{review.country}</span>
+              <span>{review.countryLabel}</span>
               {review.reviewDateLabel ? <p>{review.reviewDateLabel}</p> : null}
             </div>
           </div>

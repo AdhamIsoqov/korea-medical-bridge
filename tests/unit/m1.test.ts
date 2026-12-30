@@ -28,6 +28,7 @@ import {
   sanitizePlainText,
 } from '@/lib/sanitize';
 import { signSessionEdge, verifySessionEdge } from '@/lib/session-edge';
+import { reviewCountryCode } from '@/lib/countries';
 import { prisma } from '@/lib/prisma';
 
 const ROOT_DIR = path.resolve(__dirname, '../..');
@@ -56,11 +57,20 @@ describe('M1 Foundation Unit & Seed Verification', () => {
 
   describe('1. i18n-helpers', () => {
     it('validates canonical locales', () => {
-      expect(LOCALES).toEqual(['uz', 'ru', 'en', 'ko']);
+      expect(LOCALES).toEqual(['en', 'ko', 'ru', 'uz']);
       expect(isValidLocale('uz')).toBe(true);
       expect(isValidLocale('ko')).toBe(true);
       expect(isValidLocale('fr')).toBe(false);
       expect(isValidLocale(null)).toBe(false);
+    });
+
+    it('maps review countries typed in Uzbek to message keys', () => {
+      expect(reviewCountryCode("O'zbekiston")).toBe('uz');
+      expect(reviewCountryCode('O‘zbekiston')).toBe('uz');
+      expect(reviewCountryCode("Qirg'iziston")).toBe('kg');
+      expect(reviewCountryCode('Rossiya ')).toBe('ru');
+      expect(reviewCountryCode('Mongolia')).toBeUndefined();
+      expect(reviewCountryCode('constructor')).toBeUndefined();
     });
 
     it('resolves localized fields with uz fallback chain', () => {
@@ -284,6 +294,10 @@ describe('M1 Foundation Unit & Seed Verification', () => {
       expect(clean).toContain('https://www.youtube-nocookie.com/embed/M7lc1UVf-VE');
       expect(sanitizeHtmlContent('<a href="//evil.com">x</a>')).toBe('<a>x</a>');
       expect(sanitizePlainText('<b>Hello</b> world!')).toBe('Hello world!');
+      expect(sanitizePlainText('Travel & Escort')).toBe('Travel & Escort');
+      expect(sanitizePlainText('Travel &amp; Escort')).toBe('Travel & Escort');
+      expect(sanitizePlainText('&lt;script&gt;')).not.toContain('<');
+      expect(sanitizePlainText('&amp;lt;script&amp;gt;')).not.toContain('<');
     });
 
     it('converts valid YouTube URLs to youtube-nocookie.com and rejects invalid ones', () => {

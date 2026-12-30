@@ -112,7 +112,11 @@ export function sanitizeHtmlContent(html: string): string {
 
 export function sanitizePlainText(text: string): string {
   if (!text || typeof text !== 'string') return '';
-  return sanitizeHtml(text, { allowedTags: [], allowedAttributes: {} }).trim();
+  // sanitize-html escapes "&", but plain text is escaped again when rendered, which
+  // showed "&amp;" on the page. "<" and ">" stay escaped.
+  return sanitizeHtml(text, { allowedTags: [], allowedAttributes: {} })
+    .replace(/&amp;/g, '&')
+    .trim();
 }
 
 export function resolveSafeImageSrc(

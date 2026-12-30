@@ -13,9 +13,9 @@ async function seedDirections() {
       name_uz: 'Kompleks tekshiruv (Check-up)',
       name_ru: 'Комплексное обследование (Check-up)',
       name_en: 'Comprehensive Check-up',
-      name_ko: '종합 건강검진 (Check-up)',
+      name_ko: '종합 건강검진(Check-up)',
       shortDesc_uz:
-        "Koreyaning yetakchi diagnostika markazlarida 1 kun ichida to'liq tibbiy ko'rik va shifokor xulosasi.",
+        "Koreyaning yetakchi diagnostika markazlarida 1 kun ichida to‘liq tibbiy ko‘rik va shifokor xulosasi.",
       shortDesc_ru:
         'Полное медицинское обследование и заключение врача за 1 день в ведущих центрах Кореи.',
       shortDesc_en:
@@ -23,13 +23,13 @@ async function seedDirections() {
       shortDesc_ko:
         '한국 주요 건강검진 센터에서 하루 만에 진행되는 정밀 종합검진 및 전문의 상담.',
       body_uz:
-        '<h2>Kompleks Check-up dasturi</h2><p>Janubiy Koreya shifoxonalari zamonaviy MRI, KT, endoskopiya va laboratoriya uskunalari yordamida qisqa muddatda keng qamrovli profilaktik tekshiruv o‘tkazish imkonini beradi.</p><ul><li>Bazaviy, kengaytirilgan va onko-skrinig paketlari</li><li>Tekshiruv davomida professional tibbiy tarjimon hamrohligi</li><li>Shifokor bilan natijalar tahlili va keyingi tavsiyalar</li></ul>',
+        '<h2>Kompleks Check-up dasturi</h2><p>Janubiy Koreya shifoxonalari zamonaviy MRT, KT, endoskopiya va laboratoriya uskunalari yordamida qisqa muddatda keng qamrovli profilaktik tekshiruv o‘tkazish imkonini beradi.</p><ul><li>Bazaviy, kengaytirilgan va onko-skrinig paketlari</li><li>Tekshiruv davomida professional tibbiy tarjimon hamrohligi</li><li>Shifokor bilan natijalar tahlili va keyingi tavsiyalar</li></ul>',
       body_ru:
-        '<h2>Программа комплексного Check-up</h2><p>Клиники Южной Кореи оснащены современным оборудованием МРТ, КТ и эндоскопии, позволяющим пройти профилактическую диагностику в сжатые сроки.</p><ul><li>Базовые, расширенные и онко-скрининговые программы</li><li>Сопровождение медицинского переводчика на всех этапах</li><li>Разбор результатов и рекомендации профильного врача</li></ul>',
+        '<h2>Программа комплексного Check-up</h2><p>Клиники Южной Кореи оснащены современным оборудованием МРТ, КТ и эндоскопии, позволяющим пройти профилактическую диагностику в сжатые сроки.</p><ul><li>Базовые, расширенные и онкоскрининговые программы</li><li>Сопровождение медицинского переводчика на всех этапах</li><li>Разбор результатов и рекомендации профильного врача</li></ul>',
       body_en:
         '<h2>Comprehensive Health Check-up</h2><p>Korean hospitals provide rapid preventive screening using advanced MRI, CT, endoscopy, and laboratory diagnostics in a structured 1-day or 2-day flow.</p><ul><li>Basic, executive, and cancer-screening programs</li><li>Dedicated medical interpreter support throughout testing</li><li>Specialist review of findings and follow-up guidance</li></ul>',
       body_ko:
-        '<h2>종합 건강검진 프로그램</h2><p>한국의 첨단 MRI, CT, 내시경 및 임상병리 장비를 통해 짧은 기간 내에 체계적인 예방 검진을 받을 수 있습니다.</p><ul><li>기본형, 정밀형, 암 특화 검진 패키지</li><li>전 과정 전문 의료 통역사 동행 지원</li><li>전문의 결과 상담 및 향후 건강 관리 안내</li></ul>',
+        '<h2>종합 건강검진 프로그램</h2><p>한국의 첨단 MRI, CT, 내시경 및 진단검사 장비를 통해 짧은 기간 내에 체계적인 예방 검진을 받을 수 있습니다.</p><ul><li>기본형, 정밀형, 암 특화 검진 패키지</li><li>전 과정 전문 의료 통역사 동행 지원</li><li>전문의 결과 상담 및 향후 건강 관리 안내</li></ul>',
       docsList_uz: JSON.stringify([
         'Xorijiy pasport nusxasi',
         'Avvalgi tibbiy ko‘rik natijalari (mavjud bo‘lsa)',
@@ -63,7 +63,7 @@ async function seedDirections() {
       metaTitle_en: 'Medical Check-up in South Korea | KMB',
       metaTitle_ko: '한국 종합 건강검진 안내 | KMB',
       metaDesc_uz: 'Janubiy Koreyada kompleks Check-up tekshiruvini tashkil etish va tarjimonlik xizmati.',
-      metaDesc_ru: 'Организация комплексного Check-up обследования в клиниках Южной Кореи.',
+      metaDesc_ru: 'Организация комплексного обследования Check-up в клиниках Южной Кореи.',
       metaDesc_en: 'Coordinated preventive health check-up programs in South Korea with interpreter support.',
       metaDesc_ko: '한국 주요 병원의 종합 건강검진 예약 및 통역 코디네이션 서비스.',
       faqs: JSON.stringify([
@@ -72,7 +72,7 @@ async function seedDirections() {
           answer_uz: 'Odatda asosiy ko‘riklar 3–5 soat, kengaytirilgan dasturlar esa 1–2 kun davom etadi.',
           question_ru: 'Сколько времени занимает Check-up?',
           answer_ru: 'Стандартная программа занимает 3–5 часов, расширенное обследование — 1–2 дня.',
-          question_en: 'How long does a Check-up take?',
+          question_en: 'How long does a check-up take?',
           answer_en: 'Standard screening usually takes 3–5 hours; executive programs take 1–2 days.',
           question_ko: '건강검진은 얼마나 걸리나요?',
           answer_ko: '기본 검진은 보통 3~5시간, 정밀 프로그램은 1~2일 정도 소요됩니다.',
@@ -107,7 +107,7 @@ async function seedDirections() {
       shortDesc_ko:
         'PET-CT 정밀 진단, 분자 분석 및 다학제 협진을 연계하는 한국 암 치료 코디네이션.',
       body_uz:
-        '<h2>Koreyada onkologik diagnostika va davolash</h2><p>KMB bemorlarga Janubiy Koreyaning ixtisoslashtirilgan onkologiya markazlari bilan tezkor bog‘lanish, dastlabki tibbiy hujjatlarni tarjima qilish va shifokor fikrini olishda ko‘maklashadi.</p><ul><li>PET-CT, biopsiya qayta ko‘rigi va genetik profil tahlili</li><li>Onkolog, jarroh va radiolog ishtirokidagi ko‘p tarmoqli yondashuv</li><li>Davolash rejasini bemorga tushunarli tilda yetkazish</li></ul>',
+        '<h2>Koreyada onkologik diagnostika va davolash</h2><p>KMB bemorlarga Janubiy Koreyaning ixtisoslashtirilgan onkologiya markazlari bilan tezkor bog‘lanish, dastlabki tibbiy hujjatlarni tarjima qilish va shifokor fikrini olishda ko‘maklashadi.</p><ul><li>PET-KT, biopsiya qayta ko‘rigi va genetik profil tahlili</li><li>Onkolog, jarroh va radiolog ishtirokidagi ko‘p tarmoqli yondashuv</li><li>Davolash rejasini bemorga tushunarli tilda yetkazish</li></ul>',
       body_ru:
         '<h2>Онкологическая диагностика и лечение в Корее</h2><p>KMB помогает пациентам с переводом медицинских документов, получением предварительного мнения специалистов и организацией приёма в профильных онкоцентрах Кореи.</p><ul><li>ПЭТ-КТ, пересмотр гистологии и молекулярное профилирование</li><li>Мультидисциплинарный подход с участием онколога, хирурга и радиолога</li><li>Сопровождение переводчика на всех консультациях</li></ul>',
       body_en:
@@ -319,7 +319,7 @@ async function seedDirections() {
       name_uz: 'Umumiy davolanish',
       name_ru: 'Общее лечение',
       name_en: 'General Treatment',
-      name_ko: '일반 진료 / 다과목 협진',
+      name_ko: '일반 진료 / 협진',
       shortDesc_uz:
         'Kardiologiya, nevrologiya, gastroenterologiya, urologiya va boshqa yo‘nalishlarda kompleks tibbiy yordam.',
       shortDesc_ru:
@@ -327,7 +327,7 @@ async function seedDirections() {
       shortDesc_en:
         'Cardiology, neurology, gastroenterology, urology, and internal medicine at Korean general hospitals.',
       shortDesc_ko:
-        '심장내과, 신경과, 소화기내과, 비뇨의학과 등 종합병원 다과목 진료 연계.',
+        '심장내과, 신경과, 소화기내과, 비뇨의학과 등 종합병원 여러 진료과의 진료 연계.',
       body_uz:
         '<h2>Ko‘p tarmoqli umumiy davolanish</h2><p>Murakkab yoki bir nechta mutaxassis ko‘rigini talab qiluvchi holatlarda Koreyaning yirik universitet shifoxonalarida bir joyda keng qamrovli tekshiruv va davolanish tashkil etiladi.</p><ul><li>Kardiologiya va qon-tomir tekshiruvlari</li><li>Nevrologiya, endokrinologiya va gastroenterologiya</li><li>Aniq tashxis qo‘yish va shifokorlar konsiliumi</li></ul>',
       body_ru:
@@ -335,7 +335,7 @@ async function seedDirections() {
       body_en:
         '<h2>Multidisciplinary General Treatment</h2><p>For complex internal medicine needs, Korea’s tertiary university hospitals coordinate specialists across cardiology, neurology, gastroenterology, and more.</p><ul><li>Cardiovascular and metabolic evaluations</li><li>Neurology, endocrinology, and GI care</li><li>Seamless appointment scheduling across departments</li></ul>',
       body_ko:
-        '<h2>종합병원 일반·다과목 진료</h2><p>복합 질환이나 다학제 진료가 필요한 경우 한국 대학병원의 여러 진료과 협진을 통해 체계적인 검사와 치료를 받을 수 있습니다.</p><ul><li>심장·혈관 및 내분비 정밀 진료</li><li>신경과 및 소화기내과 전문 상담</li><li>진료과 간 원스톱 예약 조율</li></ul>',
+        '<h2>종합병원 일반 진료 및 협진</h2><p>복합 질환이나 다학제 진료가 필요한 경우 한국 대학병원의 여러 진료과 협진을 통해 체계적인 검사와 치료를 받을 수 있습니다.</p><ul><li>심장·혈관 및 내분비 정밀 진료</li><li>신경과 및 소화기내과 전문 상담</li><li>진료과 간 원스톱 예약 조율</li></ul>',
       docsList_uz: JSON.stringify([
         'Xorijiy pasport nusxasi',
         'Shifokor ko‘chirmasi (epikriz)',
@@ -371,7 +371,7 @@ async function seedDirections() {
       metaDesc_uz: 'Koreya universitet shifoxonalarida kardiologiya, nevrologiya va boshqa davolash yo‘nalishlari.',
       metaDesc_ru: 'Организация лечения по кардиологии, неврологии и другим направлениям в Корее.',
       metaDesc_en: 'Multidisciplinary general medical coordination in South Korea.',
-      metaDesc_ko: '한국 대학병원 다과목 진료 예약 및 통역 지원.',
+      metaDesc_ko: '한국 대학병원 여러 진료과 예약 및 통역 지원.',
       faqs: JSON.stringify([
         {
           question_uz: 'Bir safarda bir nechta shifokor ko‘rigiga kirish mumkinmi?',
@@ -434,7 +434,7 @@ async function seedDirections() {
       docsList_ko: JSON.stringify([
         '여권 사본',
         '항공편 일정 정보',
-        '동반 보호자 인원 수',
+        '동반 보호자 인원수',
         '사전 병원 예약 확인 내용',
         '숙소 및 이동 관련 요청사항',
       ]),
@@ -454,7 +454,7 @@ async function seedDirections() {
           answer_ru: 'Да, мы организуем трансфер и размещение с учётом сопровождающих родственников.',
           question_en: 'Can family members accompany the patient?',
           answer_en: 'Yes, transfers and accommodation can be arranged for both patients and companions.',
-          question_ko: '보호자가 함께 동행할 수 있나요?',
+          question_ko: '보호자도 동행할 수 있나요?',
           answer_ko: '네, 환자와 보호자를 함께 고려해 차량 및 숙소 일정을 조율해 드립니다.',
         },
       ]),
@@ -483,7 +483,7 @@ async function seedTariffs() {
       desc_uz: 'Profilaktik tekshiruv va dastlabki shifokor ko‘rigi uchun qisqa muddatli paket.',
       desc_ru: 'Краткосрочный пакет для профилактической диагностики и консультации врача.',
       desc_en: 'Short-stay package for preventive screening and specialist consultation.',
-      desc_ko: '단기 체류 기반 예방 건강검진 및 전문의 상담 패키지.',
+      desc_ko: '단기 체류자를 위한 예방 건강검진 및 전문의 상담 패키지.',
       included_uz: JSON.stringify([
         'Diagnostika markaziga yozilish',
         'Tibbiy hujjatlarni dastlabki tarjima qilish',
@@ -576,10 +576,10 @@ async function seedTariffs() {
       included_ko: JSON.stringify([
         '병원 전문의 사전 검토 연계',
         '의료 비자 초청 서류 안내 지원',
-        '인천공항 픽업 및 샌딩 서비스',
+        '인천공항 픽업 및 배웅 서비스',
         '모든 병원 진료 시 전문 통역 동행',
         '병원 인근 숙소 예약 지원',
-        '퇴원 후 1개월 온라인 사후 연락 지원',
+        '퇴원 후 1개월간 온라인 사후 관리 지원',
       ]),
       excluded_uz: JSON.stringify([
         'Shifoxonaning bevosita tibbiy to‘lovlari',
@@ -594,7 +594,7 @@ async function seedTariffs() {
         'Airfare and personal expenses',
       ]),
       excluded_ko: JSON.stringify([
-        '병원 직접 진료 및 수술비',
+        '병원 진료비 및 수술비',
         '항공권 및 개인 체류 비용',
       ]),
       duration_uz: '7–14 kun',
@@ -617,7 +617,7 @@ async function seedTariffs() {
       desc_uz: 'Bemor va hamroh oila a’zolari uchun davolanish hamda madaniy safar uyg‘unlashgan dastur.',
       desc_ru: 'Программа для пациента и семьи: медицинский график, проживание и культурный досуг.',
       desc_en: 'Designed for patients traveling with family, combining care coordination and stay logistics.',
-      desc_ko: '환자와 가족 동반 방문을 위한 진료·숙박·여행 통합 코디네이션.',
+      desc_ko: '환자와 가족의 동반 방문을 위한 진료·숙박·여행 통합 코디네이션.',
       included_uz: JSON.stringify([
         'Oila a’zolari uchun qo‘shma Check-up rejalashtirish',
         'Keng oilaviy transfer va mehmonxona tanlovi',
@@ -633,7 +633,7 @@ async function seedTariffs() {
         'Помощь со связью и городским транспортом',
       ]),
       included_en: JSON.stringify([
-        'Coordinated family Check-up scheduling',
+        'Coordinated family check-up scheduling',
         'Family-sized airport transfer and lodging setup',
         'Medical interpretation for clinic visits',
         'Curated Seoul leisure guidance around appointments',
@@ -676,7 +676,7 @@ async function seedTariffs() {
       isPopular: false,
       isActive: true,
       name_uz: 'VIP Konsyerj',
-      name_ru: 'VIP Консьерж',
+      name_ru: 'VIP-консьерж',
       name_en: 'VIP Concierge',
       name_ko: 'VIP 컨시어지',
       desc_uz: 'Shaxsiy koordinator, premium transport va murakkab holatlarda ustuvor tashkiliy yordam.',
@@ -706,7 +706,7 @@ async function seedTariffs() {
       ]),
       included_ko: JSON.stringify([
         '24시간 전담 시니어 코디네이터 배정',
-        '비즈니스 클래스 전용 차량 및 기사 지원',
+        '비즈니스급 전용 차량 및 기사 지원',
         '복수 상급종합병원 협진 신속 조율',
         '전체 의무기록 전문 번역 제공',
         '맞춤형 숙소 및 식단 안내 지원',
@@ -769,7 +769,7 @@ async function seedArticles() {
       body_ru:
         '<h2>Этапы обследования</h2><p>Профилактический Check-up в Корее проходит по чёткому маршруту: утром пациент приходит натощак и вместе с переводчиком проходит все кабинеты за несколько часов.</p><h3>Рекомендации по подготовке</h3><ul><li>Воздержаться от еды за 8–10 часов до визита</li><li>Центр выдаёт удобную форму на время обследования</li><li>Итоги подробно разбираются с врачом</li></ul>',
       body_en:
-        '<h2>Step-by-Step Screening Flow</h2><p>Preventive Check-ups in South Korea follow an organized itinerary where patients complete imaging, blood work, and endoscopy efficiently with interpreter assistance.</p><ul><li>Fast for 8–10 hours prior to arrival</li><li>Comfortable center attire is provided on site</li><li>Results are reviewed clearly with a physician</li></ul>',
+        '<h2>Step-by-Step Screening Flow</h2><p>Preventive check-ups in South Korea follow an organized itinerary where patients complete imaging, blood work, and endoscopy efficiently with interpreter assistance.</p><ul><li>Fast for 8–10 hours prior to arrival</li><li>Comfortable center attire is provided on site</li><li>Results are reviewed clearly with a physician</li></ul>',
       body_ko:
         '<h2>건강검진 진행 절차</h2><p>한국의 건강검진 센터는 동선이 체계적으로 설계되어 있어, 통역사의 안내에 따라 반나절 내외로 주요 검사를 마칠 수 있습니다.</p><ul><li>방문 전 8~10시간 금식 유지</li><li>센터 내 전용 검진복 제공</li><li>검사 완료 후 전문의와 결과 상담 진행</li></ul>',
       metaTitle_uz: 'Koreyada Check-up qanday o‘tadi? | KMB Kutubxona',
@@ -777,7 +777,7 @@ async function seedArticles() {
       metaTitle_en: 'How Korean Health Check-ups Work | KMB',
       metaTitle_ko: '한국 종합검진 절차 안내 | KMB',
       metaDesc_uz: 'Koreya klinikalarida Check-up tayyorgarligi va bosqichlari haqida qo‘llanma.',
-      metaDesc_ru: 'Подробный гид по прохождению Check-up обследования в Южной Корее.',
+      metaDesc_ru: 'Подробный гид по прохождению обследования Check-up в Южной Корее.',
       metaDesc_en: 'Step-by-step guide to preparing for a preventive health check-up in South Korea.',
       metaDesc_ko: '한국 건강검진 준비 사항과 당일 진행 과정을 안내합니다.',
     },
@@ -825,7 +825,7 @@ async function seedArticles() {
       body_uz:
         '<h2>Safarga tayyorgarlik</h2><p>Koreyaga uchishdan oldin pasport amal qilish muddati kamida 6 oy bo‘lishi, bank kartalari xalqaro to‘lovlar uchun ochiq bo‘lishi va mavsumga mos kiyim tanlash zarur.</p><ul><li>T-money transport kartasi va mahalliy SIM-karta aeroportda olinadi</li><li>Shifoxonaga borish uchun 220V rozetka adapteri qulaylik beradi</li></ul>',
       body_ru:
-        '<h2>Подготовка к поездке</h2><p>Перед вылетом проверьте срок действия загранпаспорта (не менее 6 месяцев), подключите международные платежи на карте и уточните прогноз погоды в Сеуле.</p><ul><li>Транспортную карту T-money и SIM-карту удобно получить в аэропорту</li><li>Стандарт розеток в Корее — 220V (европейский тип C/F)</li></ul>',
+        '<h2>Подготовка к поездке</h2><p>Перед вылетом проверьте срок действия загранпаспорта (не менее 6 месяцев), подключите международные платежи на карте и уточните прогноз погоды в Сеуле.</p><ul><li>Транспортную карту T-money и SIM-карту удобно получить в аэропорту</li><li>Стандарт розеток в Корее — 220 В (европейский тип C/F)</li></ul>',
       body_en:
         '<h2>Before You Depart</h2><p>Verify at least 6 months of passport validity, enable international card transactions, and pack season-appropriate attire for Seoul and Gyeonggi-do.</p><ul><li>T-money transit cards and local eSIM/SIMs are available at Incheon Airport</li><li>Korea uses 220V Type C/F outlets</li></ul>',
       body_ko:
@@ -850,7 +850,7 @@ async function seedArticles() {
       title_uz: 'KMB bilan Koreyada tibbiy ko‘rikni tashkil etish jarayoni (Video)',
       title_ru: 'Как KMB организует медицинскую поездку в Корею (Видео)',
       title_en: 'How KMB Coordinates Your Medical Journey in Korea (Video)',
-      title_ko: 'KMB 한국 의료 코디네이션 진행 과정 (영상)',
+      title_ko: 'KMB 한국 의료 코디네이션 진행 과정(영상)',
       body_uz:
         '<h2>Video sharh</h2><p>Ushbu videoda dastlabki murojaatdan tortib Koreya shifoxonasidagi qabul, tarjimonlik va safardan keyingi aloqagacha bo‘lgan barcha 5 bosqich qisqacha tushuntirilgan.</p>',
       body_ru:
@@ -893,7 +893,7 @@ async function seedReviews() {
       isPublished: true,
       sortOrder: 1,
       reviewText_uz:
-        "Toshkentdan Seulga ota-onam uchun kompleks Check-up tashkil qildik. Incheon aeroportida kutib olishdan tortib shifoxonadagi har bir tahlilgacha KMB tarjimoni yonimizda bo'ldi. Natijalar bir kunda tushunarli qilib tushuntirildi.",
+        'Toshkentdan Seulga ota-onam uchun kompleks Check-up tashkil qildik. Incheon aeroportida kutib olishdan tortib shifoxonadagi har bir tahlilgacha KMB tarjimoni yonimizda bo‘ldi. Natijalar bir kunda tushunarli qilib tushuntirildi.',
       reviewText_ru:
         'Организовали комплексное обследование Check-up для родителей. От встречи в аэропорту Инчхон до каждого кабинета в клинике нас сопровождал переводчик KMB. Всё прошло спокойно и без очередей.',
       reviewText_en:
@@ -913,7 +913,7 @@ async function seedReviews() {
       isPublished: true,
       sortOrder: 2,
       reviewText_uz:
-        "Koreyaga uchishdan avval barcha MRT va biopsiya hujjatlarimiz tarjima qilinib, shifokorlardan dastlabki xulosa olindi. Bu bizga aniq reja va xotirjamlik berdi. Maxfiyligimiz to'liq saqlandi.",
+        'Koreyaga uchishdan avval barcha MRT va biopsiya hujjatlarimiz tarjima qilinib, shifokorlardan dastlabki xulosa olindi. Bu bizga aniq reja va xotirjamlik berdi. Maxfiyligimiz to‘liq saqlandi.',
       reviewText_ru:
         'Ещё до вылета наши снимки МРТ и гистологию перевели и передали специалистам для предварительного разбора. Конфиденциальность была полностью соблюдена, всё организовано чётко.',
       reviewText_en:
@@ -933,7 +933,7 @@ async function seedReviews() {
       isPublished: true,
       sortOrder: 3,
       reviewText_uz:
-        "Tizza bo'g'imi muammosi bilan Seuldagi ortopediya markaziga bordim. KMB jamoasi konsultatsiya, reabilitatsiya mashg'ulotlari va mehmonxona masalasini aniq jadvalga solib berdi.",
+        'Tizza bo‘g‘imi muammosi bilan Seuldagi ortopediya markaziga bordim. KMB jamoasi konsultatsiya, reabilitatsiya mashg‘ulotlari va mehmonxona masalasini aniq jadvalga solib berdi.',
       reviewText_ru:
         'Обращался в ортопедический центр в Сеуле по поводу коленного сустава. Команда KMB заранее согласовала приём, реабилитацию и удобный трансфер без лишних задержек.',
       reviewText_en:
@@ -953,7 +953,7 @@ async function seedReviews() {
       isPublished: true,
       sortOrder: 4,
       reviewText_uz:
-        "Kardiologiya va endokrinologiya bo'yicha ikki xil mutaxassis ko'rigini bitta safarda o'tkazishga yordam berishdi. Tarjima sifati juda yaxshi, shifokor tavsiyalarini yozma ravishda ham oldik.",
+        'Kardiologiya va endokrinologiya bo‘yicha ikki xil mutaxassis ko‘rigini bitta safarda o‘tkazishga yordam berishdi. Tarjima sifati juda yaxshi, shifokor tavsiyalarini yozma ravishda ham oldik.',
       reviewText_ru:
         'Помогли совместить консультации кардиолога и эндокринолога за одну поездку. Отличный перевод и понятные письменные рекомендации после приёма.',
       reviewText_en:
@@ -973,7 +973,7 @@ async function seedReviews() {
       isPublished: true,
       sortOrder: 5,
       reviewText_uz:
-        "Birinchi marta Koreyaga borganimiz uchun til va yo'ldan xavotir bor edi. KMB vakili aeroportda kutib olib, SIM-karta va shifoxona yo'lini ko'rsatib, har kuni holimizdan xabar olib turdi.",
+        'Birinchi marta Koreyaga borganimiz uchun til va yo‘ldan xavotir bor edi. KMB vakili aeroportda kutib olib, SIM-karta va shifoxona yo‘lini ko‘rsatib, har kuni holimizdan xabar olib turdi.',
       reviewText_ru:
         'Впервые летели в Корею и переживали из-за языка. Представитель KMB встретил в аэропорту, помог с SIM-картой, трансфером и сопровождал на приёмах.',
       reviewText_en:
@@ -1153,7 +1153,7 @@ async function seedSiteSettings() {
     work_hours_uz: 'Dushanba–Juma, 09:00–18:00 (KST) / 04:00–13:00 (UZT)',
     work_hours_ru: 'Пн–Пт, 09:00–18:00 (KST) / 04:00–13:00 (UZT)',
     work_hours_en: 'Mon–Fri, 09:00–18:00 (KST) / 04:00–13:00 (UZT)',
-    work_hours_ko: '월–금, 09:00–18:00 (KST) / 04:00–13:00 (UZT)',
+    work_hours_ko: '월~금, 09:00~18:00(KST) / 04:00~13:00(UZT)',
     telegram_url: 'https://t.me/koreamedicalbridge',
     whatsapp_url: 'https://wa.me/821067805101',
     kakao_url: 'https://open.kakao.com/o/koreamedicalbridge',
@@ -1211,14 +1211,14 @@ async function seedSiteSettings() {
         label_uz: 'Yillik tajriba',
         label_ru: 'Лет опыта',
         label_en: 'Years of Experience',
-        label_ko: '년 코디네이션 경력',
+        label_ko: '코디네이션 경력(년)',
       },
       {
         value: '6+',
         label_uz: 'Davlatdan bemorlar',
         label_ru: 'Стран обращения',
         label_en: 'Countries Served',
-        label_ko: '주요 대상 국가',
+        label_ko: '환자 출신 국가',
       },
     ]),
     team_visible: 'true',

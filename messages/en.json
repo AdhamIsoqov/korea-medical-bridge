@@ -48,7 +48,7 @@
   },
   "nav": {
     "home": "Home",
-    "directions": "Medical Directions",
+    "directions": "Medical Specialties",
     "tariffs": "Packages",
     "library": "Medical Library",
     "reviews": "Reviews",
@@ -96,12 +96,12 @@
     "subtitle": "Leave your contact details — our coordinator in South Korea will reach out shortly.",
     "closeAria": "Close modal",
     "preselectedTariff": "Selected Package",
-    "preselectedDirection": "Selected Direction"
+    "preselectedDirection": "Selected Specialty"
   },
   "forms": {
     "stepOf": "Step {step} of {total}",
     "step1Title": "Contact Details",
-    "step2Title": "Direction & Details",
+    "step2Title": "Specialty & Details",
     "name": "Your Name",
     "namePlaceholder": "Enter your full name",
     "country": "Country",
@@ -111,8 +111,8 @@
     "phoneHint": "Use international format (+998, +7, +82)",
     "messenger": "Preferred Messenger",
     "messengerPlaceholder": "Select messenger",
-    "direction": "Medical Direction",
-    "directionPlaceholder": "Select direction",
+    "direction": "Medical Specialty",
+    "directionPlaceholder": "Select specialty",
     "message": "Message / Condition",
     "messagePlaceholder": "Briefly describe your symptoms, question, or travel plans",
     "privacyLabel": "I agree to the processing of my personal data",
@@ -153,11 +153,11 @@
     }
   },
   "home": {
-    "heroBadge": "Officially Registered by the Korean Ministry of Health and Welfare (보건복지부)",
+    "heroBadge": "Officially Registered with the Korean Ministry of Health and Welfare (보건복지부)",
     "heroTitle": "Quality Healthcare and Trusted Coordination in South Korea",
     "heroSubtitle": "K-Travel Agency | Korea Medical Bridge (KMB) transparently coordinates health check-ups, hospital appointments, and interpretation services across Korea.",
     "heroCtaPrimary": "Get Free Consultation",
-    "heroCtaSecondary": "Explore Directions",
+    "heroCtaSecondary": "Explore Specialties",
     "advantagesTitle": "Why Choose KMB?",
     "advantages": {
       "1": { "title": "Official Registration", "desc": "Licensed foreign patient facilitator under the Korean Ministry of Health and Welfare." },
@@ -167,14 +167,14 @@
       "5": { "title": "Full Travel Logistics", "desc": "Medical invitation support, Incheon Airport transfers, and hotel booking." },
       "6": { "title": "Strict Privacy", "desc": "Patient information protected in line with Korea PIPA standards." }
     },
-    "finderTitle": "Find the Right Medical Direction",
+    "finderTitle": "Find the Right Medical Specialty",
     "finderSubtitle": "Answer three quick questions to navigate to the best-fit program.",
     "finderQ1": "What is your primary goal?",
     "finderQ2": "Which specialty interests you?",
     "finderQ3": "Do you need travel escort support?",
-    "finderOpenDirection": "Open Direction Page",
+    "finderOpenDirection": "Open Specialty Page",
     "finderOpenModal": "Request Custom Plan",
-    "directionsTitle": "Medical Directions",
+    "directionsTitle": "Medical Specialties",
     "processTitle": "How It Works — 5 Steps",
     "steps": {
       "1": { "title": "Inquiry", "desc": "Submit a brief request via our form or messenger." },
@@ -198,18 +198,18 @@
     "stepLabel": "Step"
   },
   "directions": {
-    "title": "Medical Directions",
+    "title": "Medical Specialties",
     "subtitle": "Core medical specialties and coordination programs available across South Korean partner hospitals.",
     "detailsBtn": "View Details",
-    "quickFormTitle": "Need help choosing a direction?",
+    "quickFormTitle": "Need help choosing a specialty?",
     "breadcrumbHome": "Home",
-    "breadcrumbList": "Medical Directions",
+    "breadcrumbList": "Medical Specialties",
     "partnerClinicsTitle": "Partner Hospitals for This Specialty",
     "requiredDocsTitle": "Required Documents Checklist",
     "docsPrivacyNote": "Do not upload medical files to the website — after connecting with your coordinator, records are shared via a secure channel.",
     "faqTitle": "Frequently Asked Questions",
-    "directionFormTitle": "Inquire About This Direction",
-    "otherDirectionsTitle": "Other Medical Directions"
+    "directionFormTitle": "Inquire About This Specialty",
+    "otherDirectionsTitle": "Other Medical Specialties"
   },
   "tariffs": {
     "title": "Packages & Coordination Tiers",
@@ -255,7 +255,7 @@
       "directions": "Specialties"
     },
     "filters": {
-      "allDirections": "All Directions",
+      "allDirections": "All Specialties",
       "allCountries": "All Countries",
       "sortNewest": "Newest First",
       "sortHighest": "Highest Rated",
@@ -382,8 +382,8 @@
   },
   "seo": {
     "homeTitle": "K-Travel Agency | Korea Medical Bridge (KMB)",
-    "homeDesc": "Official medical tourism agency in South Korea coordinating Check-ups, hospital appointments, and interpretation.",
-    "directionsTitle": "Medical Directions | Korea Medical Bridge",
+    "homeDesc": "Official medical tourism agency in South Korea coordinating check-ups, hospital appointments, and interpretation.",
+    "directionsTitle": "Medical Specialties | Korea Medical Bridge",
     "directionsDesc": "Check-up, oncology, orthopedics, plastic surgery, and university hospital care in South Korea.",
     "tariffsTitle": "Service Packages & Tiers | KMB",
     "tariffsDesc": "Check-up, treatment, family, and VIP concierge coordination packages in South Korea. Individual quotes.",

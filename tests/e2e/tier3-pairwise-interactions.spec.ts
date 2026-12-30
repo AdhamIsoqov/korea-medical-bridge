@@ -148,7 +148,7 @@ test.describe('Tier 3 — Cross-Feature Pairwise Interactions (18 tests)', () =>
 
     await page
       .locator('main button')
-      .filter({ hasText: /Narx hisoblatish|Tanlash/i })
+      .filter({ hasText: /Narx(?:ni)? hisoblatish|Tanlash/i })
       .first()
       .click();
     const modal = layoutLocators.leadModal(page);

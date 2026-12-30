@@ -137,6 +137,28 @@ export const countryByCode = (code: string): CountryEntry | undefined =>
 export const dialByCode = (code: string): string =>
   countryByCode(code)?.dial ?? '';
 
+/** Uzbek country names typed in the admin review form → `common.countries` message keys. */
+const REVIEW_COUNTRY_CODES = {
+  ozbekiston: 'uz',
+  rossiya: 'ru',
+  qozogiston: 'kz',
+  qirgiziston: 'kg',
+  tojikiston: 'tj',
+  koreya: 'kr',
+  'janubiy koreya': 'kr',
+} as const;
+
+export type ReviewCountryCode =
+  (typeof REVIEW_COUNTRY_CODES)[keyof typeof REVIEW_COUNTRY_CODES];
+
+/** Message key for a review's free-text country, undefined when it is not a known name. */
+export function reviewCountryCode(country: string): ReviewCountryCode | undefined {
+  const key = country.trim().toLowerCase().replace(/['‘’ʻʼ`]/g, '');
+  return Object.hasOwn(REVIEW_COUNTRY_CODES, key)
+    ? REVIEW_COUNTRY_CODES[key as keyof typeof REVIEW_COUNTRY_CODES]
+    : undefined;
+}
+
 /** Auto-detect table — longest dial prefixes first. */
 export const DIAL_DETECT: Array<[string, string]> = [...COUNTRIES]
   .sort((a, b) => b.dial.length - a.dial.length)

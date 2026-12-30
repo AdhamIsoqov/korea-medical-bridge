@@ -117,7 +117,7 @@ export const formLocators = {
   submitButton: (scope: Page | Locator): Locator =>
     scope
       .locator('button[type="submit"], button')
-      .filter({ hasText: /Yuborish|Ariza yuborish|Отправить|Submit|Send|신청|문의/i })
+      .filter({ hasText: /Yuborish|Yuborilmoqda|Ariza yuborish|Отправить|Отправка|Submit|Send|신청|문의/i })
       .last(),
 };
 
