@@ -625,7 +625,7 @@ test.describe('Tier 2 — F5: Tariffs Boundary & Out-of-Scope Tests', () => {
 
     const buttons = page
       .locator('main button')
-      .filter({ hasText: /Narx hisoblatish|Tanlash|Рассчитать/i });
+      .filter({ hasText: /Narx(?:ni)? hisoblatish|Tanlash|Рассчитать/i });
     const count = await buttons.count();
     expect(count).toBeGreaterThanOrEqual(2);
 

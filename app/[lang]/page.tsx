@@ -17,11 +17,13 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
 import { prisma } from '@/lib/prisma';
 import {
+  LOCALES,
   formatLocalizedDate,
   getLocalizedField,
   isValidLocale,
   type Locale,
 } from '@/lib/i18n-helpers';
+import { reviewCountryCode } from '@/lib/countries';
 import { getSiteSettingsSafe } from '@/lib/site-settings';
 import { parseFaqs, parseStringArray, type StatItem } from '@/lib/serializers';
 import type { SerializedReviewItem } from '@/components/public/ReviewsCatalog';
@@ -146,11 +148,14 @@ export default async function HomePage({
         ? tc(`directions.${rev.directionSlug}`)
         : rev.directionSlug);
 
+    const countryCode = reviewCountryCode(rev.country);
+
     return {
       id: rev.id,
       displayName: rev.isAnonymous ? tr('anonymousPatient') : rev.patientName,
       isAnonymous: rev.isAnonymous,
       country: rev.country,
+      countryLabel: countryCode ? tc(`countries.${countryCode}`) : rev.country,
       rating: rev.rating,
       directionSlug: rev.directionSlug,
       directionLabel: dirLabel,
@@ -211,7 +216,7 @@ export default async function HomePage({
         '@type': 'ContactPoint',
         telephone: settings.mobile_phone,
         contactType: 'customer service',
-        availableLanguage: ['uz', 'ru', 'en', 'ko'],
+        availableLanguage: [...LOCALES],
       },
     ],
   };
@@ -440,7 +445,7 @@ export default async function HomePage({
                     <ReviewCard
                       key={rev.id}
                       name={rev.displayName}
-                      country={rev.country}
+                      country={rev.countryLabel}
                       directionLabel={rev.directionLabel}
                       excerpt={excerpt}
                       rating={rev.rating}

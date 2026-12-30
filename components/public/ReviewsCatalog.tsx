@@ -12,7 +12,10 @@ export interface SerializedReviewItem {
   id: number;
   displayName: string;
   isAnonymous: boolean;
+  /** Raw value from the admin panel — the filter key. */
   country: string;
+  /** Country name in the page language. */
+  countryLabel: string;
   rating: number;
   directionSlug: string;
   directionLabel: string;
@@ -63,11 +66,11 @@ export function ReviewsCatalog({ reviews, directionLabels }: ReviewsCatalogProps
   }, [reviews]);
 
   const countryOptions = useMemo(() => {
-    const set = new Set<string>();
+    const labels = new Map<string, string>();
     for (const r of reviews) {
-      if (r.country) set.add(r.country);
+      if (r.country) labels.set(r.country, r.countryLabel);
     }
-    return Array.from(set);
+    return Array.from(labels);
   }, [reviews]);
 
   const filtered = useMemo(() => {
@@ -161,9 +164,9 @@ export function ReviewsCatalog({ reviews, directionLabels }: ReviewsCatalogProps
           className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-[#1E293B] outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/20"
         >
           <option value="all">{t('filters.allCountries')}</option>
-          {countryOptions.map((c) => (
-            <option key={c} value={c}>
-              {c}
+          {countryOptions.map(([value, label]) => (
+            <option key={value} value={value}>
+              {label}
             </option>
           ))}
         </select>
@@ -216,7 +219,7 @@ export function ReviewsCatalog({ reviews, directionLabels }: ReviewsCatalogProps
                     <div>
                       <h2 className="text-base font-bold text-[#1E293B]">{nameLabel}</h2>
                       <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-[#64748B]">
-                        <span>{review.country}</span>
+                        <span>{review.countryLabel}</span>
                         <span>·</span>
                         <span>{review.reviewDateLabel}</span>
                       </div>

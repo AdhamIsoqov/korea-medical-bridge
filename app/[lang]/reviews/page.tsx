@@ -8,6 +8,7 @@ import {
   isValidLocale,
   type Locale,
 } from '@/lib/i18n-helpers';
+import { reviewCountryCode } from '@/lib/countries';
 import { getYouTubeNoCookieUrl } from '@/lib/sanitize';
 import { parseStringArray } from '@/lib/serializers';
 import { buildPageMetadata } from '@/lib/seo';
@@ -75,12 +76,15 @@ export default async function ReviewsPage({
         ? tc(`directions.${rev.directionSlug}`)
         : rev.directionSlug);
 
+    const countryCode = reviewCountryCode(rev.country);
+
     return {
       id: rev.id,
       // Strict privacy protection: never serialize raw patientName when isAnonymous is true
       displayName: rev.isAnonymous ? '' : rev.patientName,
       isAnonymous: rev.isAnonymous,
       country: rev.country,
+      countryLabel: countryCode ? tc(`countries.${countryCode}`) : rev.country,
       rating: rev.rating,
       directionSlug: rev.directionSlug,
       directionLabel: dirLabel,

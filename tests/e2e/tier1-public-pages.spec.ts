@@ -397,7 +397,7 @@ test.describe('Tier 1 — F5: Tariffs & Packages Page', () => {
 
     const calcBtn = page
       .locator('main button')
-      .filter({ hasText: /Narx hisoblatish|Tanlash|Рассчитать/i })
+      .filter({ hasText: /Narx(?:ni)? hisoblatish|Tanlash|Рассчитать/i })
       .first();
     await expect(calcBtn).toBeVisible();
     await calcBtn.click();

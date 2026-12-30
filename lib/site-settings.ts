@@ -47,7 +47,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsData = {
   work_hours_uz: 'Dushanba–Juma, 09:00–18:00 (KST) / 04:00–13:00 (UZT)',
   work_hours_ru: 'Пн–Пт, 09:00–18:00 (KST) / 04:00–13:00 (UZT)',
   work_hours_en: 'Mon–Fri, 09:00–18:00 (KST) / 04:00–13:00 (UZT)',
-  work_hours_ko: '월–금, 09:00–18:00 (KST) / 04:00–13:00 (UZT)',
+  work_hours_ko: '월~금, 09:00~18:00(KST) / 04:00~13:00(UZT)',
   telegram_url: 'https://t.me/koreamedicalbridge',
   whatsapp_url: 'https://wa.me/821067805101',
   kakao_url: 'https://open.kakao.com/o/koreamedicalbridge',

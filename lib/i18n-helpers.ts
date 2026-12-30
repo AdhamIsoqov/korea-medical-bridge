@@ -1,6 +1,7 @@
 import { parseStringArray } from './serializers';
 
-export const LOCALES = ['uz', 'ru', 'en', 'ko'] as const;
+// Display order in every language list: English, Korean, Russian, Uzbek.
+export const LOCALES = ['en', 'ko', 'ru', 'uz'] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = 'en';
 
